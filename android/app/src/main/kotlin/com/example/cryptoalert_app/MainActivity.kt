@@ -1,4 +1,4 @@
-package com.example.cryptoalert_app
+package com.devawsoftware.cryptoalert_app
 
 import io.flutter.embedding.android.FlutterActivity
 
