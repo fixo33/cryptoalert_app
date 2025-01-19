@@ -1,6 +1,6 @@
 {
-    "name": "cryptoalert_app",
-    "short_name": "cryptoalert_app",
+    "name": "crypto_alert",
+    "short_name": "crypto_alert",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

@@ -1,4 +1,4 @@
-# cryptoalert_app
+# crypto_alert
 
 A new Flutter project.
 
