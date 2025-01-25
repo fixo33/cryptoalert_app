@@ -29,7 +29,7 @@ class AlertsPage extends StatelessWidget {
             context: context,
             isScrollControlled: true,
             builder: (BuildContext context) {
-              return const CreateAlertPage();
+              return CreateAlertPage();
             },
           );
         },
