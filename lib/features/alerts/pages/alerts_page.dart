@@ -28,6 +28,7 @@ class AlertsPage extends StatelessWidget {
           showModalBottomSheet(
             context: context,
             isScrollControlled: true,
+            useSafeArea: true,
             builder: (BuildContext context) {
               return CreateAlertPage();
             },
