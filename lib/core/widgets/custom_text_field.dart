@@ -1,3 +1,4 @@
+import 'package:crypto_alert/core/styles/styles.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_styles.dart';
 
@@ -15,11 +16,15 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      decoration: AppStyles.textFieldDecoration.copyWith(
-        hintText: hintText,
-        labelText: labelText,
+    return SizedBox(
+      height: 40.0,
+      child: TextField(
+        controller: controller,
+        decoration: textFieldDecoration.copyWith(
+          hintText: hintText,
+          labelText: labelText,
+        ),
+        style: dropdownTextStyle,
       ),
     );
   }

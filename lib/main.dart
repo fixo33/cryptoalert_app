@@ -1,14 +1,12 @@
-import 'package:crypto_alert/api/firebase_api.dart';
 import 'package:crypto_alert/core/theme/app_theme.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:crypto_alert/features/alerts/pages/alerts_page.dart';
 import 'package:crypto_alert/features/settings/pages/settings_page.dart'; // Importar la nueva página de configuración
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  await FirebaseApi().initNotifications();
+  // await Firebase.initializeApp();
+  // await FirebaseApi().initNotifications();
   runApp(const MyApp());
 }
 
