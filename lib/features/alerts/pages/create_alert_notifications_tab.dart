@@ -1,3 +1,4 @@
+import 'package:crypto_alert/features/alerts/pages/create_alert_page.dart';
 import 'package:flutter/material.dart';
 
 class CreateAlertNotificationsTab extends StatefulWidget {
@@ -15,6 +16,20 @@ class _CreateAlertNotificationsTabState
   bool webhookNotifications = false;
   bool telegramNotifications = false;
   bool slackNotifications = false;
+
+  void _updateNotificationCount() {
+    int count = [
+      pushNotifications,
+      emailNotifications,
+      webhookNotifications,
+      telegramNotifications,
+      slackNotifications
+    ].where((notification) => notification).length;
+
+    // Notificar al CreateAlertPage sobre el cambio en el contador
+    (context.findAncestorStateOfType<CreateAlertPageState>())
+        ?.updateNotificationCount(count);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +51,7 @@ class _CreateAlertNotificationsTabState
           onChanged: (bool? value) {
             setState(() {
               pushNotifications = value ?? false;
+              _updateNotificationCount();
             });
           },
           activeColor: Colors.blue,
@@ -50,6 +66,7 @@ class _CreateAlertNotificationsTabState
           onChanged: (bool? value) {
             setState(() {
               emailNotifications = value ?? false;
+              _updateNotificationCount();
             });
           },
           activeColor: Colors.blue,
@@ -63,6 +80,7 @@ class _CreateAlertNotificationsTabState
           onChanged: (bool? value) {
             setState(() {
               webhookNotifications = value ?? false;
+              _updateNotificationCount();
             });
           },
           activeColor: Colors.blue,
@@ -76,6 +94,7 @@ class _CreateAlertNotificationsTabState
           onChanged: (bool? value) {
             setState(() {
               telegramNotifications = value ?? false;
+              _updateNotificationCount();
             });
           },
           activeColor: Colors.blue,
@@ -89,6 +108,7 @@ class _CreateAlertNotificationsTabState
           onChanged: (bool? value) {
             setState(() {
               slackNotifications = value ?? false;
+              _updateNotificationCount();
             });
           },
           activeColor: Colors.blue,

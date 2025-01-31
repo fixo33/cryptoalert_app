@@ -2,6 +2,9 @@ import 'package:crypto_alert/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:crypto_alert/features/alerts/pages/alerts_page.dart';
 import 'package:crypto_alert/features/settings/pages/settings_page.dart'; // Importar la nueva página de configuración
+import 'package:crypto_alert/features/settings/pages/account_settings_page.dart';
+import 'package:crypto_alert/features/settings/pages/general_settings_page.dart';
+import 'package:crypto_alert/features/settings/pages/notification_settings_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,8 +27,10 @@ class MyApp extends StatelessWidget {
       home: const MainPage(), // Cambiar la página inicial a MainPage
       routes: {
         '/alerts': (context) => const AlertsPage(),
-        '/settings': (context) =>
-            const SettingsPage(), // Añadir ruta para SettingsPage
+        '/settings': (context) => const SettingsPage(), // Añadir ruta para SettingsPage
+        '/account_settings': (context) => const AccountSettingsPage(),
+        '/general_settings': (context) => const GeneralSettingsPage(),
+        '/notification_settings': (context) => const NotificationSettingsPage(),
       },
     );
   }

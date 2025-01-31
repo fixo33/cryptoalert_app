@@ -10,13 +10,20 @@ class CreateAlertPage extends StatefulWidget {
   CreateAlertPage({super.key});
 
   @override
-  _CreateAlertPageState createState() => _CreateAlertPageState();
+  CreateAlertPageState createState() => CreateAlertPageState();
 }
 
-class _CreateAlertPageState extends State<CreateAlertPage>
+class CreateAlertPageState extends State<CreateAlertPage>
     with SingleTickerProviderStateMixin {
   AlertType? selectedCondition = AlertType.PRICE;
   late TabController _tabController;
+  int notificationCount = 0;
+
+  void updateNotificationCount(int count) {
+    setState(() {
+      notificationCount = count;
+    });
+  }
 
   @override
   void initState() {
@@ -55,9 +62,9 @@ class _CreateAlertPageState extends State<CreateAlertPage>
             dividerHeight: 3.0,
             indicatorSize: TabBarIndicatorSize.values[1],
             controller: _tabController,
-            tabs: const [
-              Tab(text: 'General'),
-              Tab(text: 'Notificaciones'),
+            tabs: [
+              const Tab(text: 'General'),
+              Tab(text: 'Notificaciones ($notificationCount)'),
             ],
           ),
         ),
