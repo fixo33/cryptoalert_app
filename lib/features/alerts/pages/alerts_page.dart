@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'create_alert_page.dart'; // Importar la nueva página de creación de alerta
+import '../widgets/alert_list_item.dart'; // Import the new widget
 
 class AlertsPage extends StatelessWidget {
   const AlertsPage({Key? key}) : super(key: key);
@@ -25,17 +26,12 @@ class AlertsPage extends StatelessWidget {
       body: ListView.builder(
         itemCount: alertExamples.length,
         itemBuilder: (context, index) {
-          return Card(
-            margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-            child: ListTile(
-              title: Text(alertExamples[index]['title']!,
-                  style: const TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: Text(alertExamples[index]['description']!),
-              trailing: const Icon(Icons.arrow_forward_ios),
-              onTap: () {
-                // Acción al tocar una alerta
-              },
-            ),
+          return AlertListItem(
+            title: alertExamples[index]['title']!,
+            description: alertExamples[index]['description']!,
+            onTap: () {
+              // Acción al tocar una alerta
+            },
           );
         },
       ),
