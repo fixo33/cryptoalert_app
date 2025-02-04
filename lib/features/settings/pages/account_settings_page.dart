@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'change_password_page.dart'; // Importar la nueva página
 
 class AccountSettingsPage extends StatelessWidget {
   const AccountSettingsPage({super.key});
@@ -30,7 +31,10 @@ class AccountSettingsPage extends StatelessWidget {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
-                // Acción para cambiar contraseña
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const ChangePasswordPage()),
+                );
               },
               child: const Text('Cambiar Contraseña'),
             ),
