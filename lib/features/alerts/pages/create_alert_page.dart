@@ -1,7 +1,4 @@
-import 'package:crypto_alert/core/styles/styles.dart';
-import 'package:crypto_alert/core/widgets/custom_dropdown_button_form_field.dart';
 import 'package:crypto_alert/core/enums/alert_enums.dart';
-import 'package:crypto_alert/core/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'create_alert_general_tab.dart';
 import 'create_alert_notifications_tab.dart';
