@@ -15,6 +15,10 @@ class FirebaseApi {
     print("FCM Token: $fCMToken");
     FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
 
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      print(
+          "Mensaje recibido en primer plano: ${message.notification?.title} - ${message.notification?.body}");
+    });
     /* _firebaseMessaging.configure(
       onMessage: (Map<String, dynamic> message) async {
         print("onMessage: $message");

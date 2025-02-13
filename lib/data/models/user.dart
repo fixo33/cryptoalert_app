@@ -1,23 +1,26 @@
 // domain/entities/user.dart
 class User {
-  final String id;
-  final String email;
-  final DateTime createdAt;
-  final bool acceptedTerms;
+  final String? id;
+  final String? email;
+  final DateTime? createdAt;
+  final bool? acceptedTerms;
 
   const User({
-    required this.id,
-    required this.email,
-    required this.createdAt,
-    required this.acceptedTerms,
+    this.id,
+    this.email,
+    this.createdAt,
+    this.acceptedTerms,
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
-      id: json['id'] as String,
+      id: json['_id'] as String,
       email: json['email'] as String,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      acceptedTerms: json['acceptedTerms'] as bool,
+      createdAt: json['createdAt'] != null
+          ? DateTime.parse(json['createdAt'] as String)
+          : null,
+      acceptedTerms:
+          json['acceptedTerms'] != null ? json['acceptedTerms'] as bool : null,
     );
   }
 }

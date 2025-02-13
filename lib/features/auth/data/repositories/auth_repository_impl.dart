@@ -1,0 +1,38 @@
+import 'package:crypto_alert/core/network/error/exceptions.dart';
+import 'package:crypto_alert/core/network/error/failures.dart';
+import 'package:crypto_alert/data/models/auth_response.dart';
+import 'package:crypto_alert/features/auth/data/data_sources/abstract_auth_api.dart';
+import 'package:crypto_alert/features/auth/domain/repositories/auth_repository.dart';
+import 'package:dartz/dartz.dart';
+
+class AuthRepositoryImpl implements AuthRepository {
+  final AbstractAuthApi _authApi;
+
+  AuthRepositoryImpl(this._authApi);
+
+  @override
+  Future<Either<Failure, AuthResponse>> login(
+      String email, String password) async {
+    try {
+      final result = await _authApi.login(email, password);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    } on CancelTokenException catch (e) {
+      return Left(CancelTokenFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AuthResponse>> register(
+      String email, String password, bool acceptedTerms) async {
+    try {
+      final result = await _authApi.register(email, password, acceptedTerms);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    } on CancelTokenException catch (e) {
+      return Left(CancelTokenFailure(e.message, e.statusCode));
+    }
+  }
+}

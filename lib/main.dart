@@ -1,19 +1,24 @@
+import 'package:crypto_alert/api/firebase_api.dart';
 import 'package:crypto_alert/core/di/injector.dart';
 import 'package:crypto_alert/core/theme/app_theme.dart';
-import 'package:crypto_alert/features/history/pages/history_alert_page.dart';
-import 'package:crypto_alert/features/login/pages/login_page.dart';
+import 'package:crypto_alert/features/auth/domain/usecases/login_usecase.dart';
+import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:crypto_alert/features/auth/presentation/bloc/blocs/login_bloc.dart';
+import 'package:crypto_alert/features/history/presentation/pages/history_alert_page.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:crypto_alert/features/alerts/pages/alerts_page.dart';
-import 'package:crypto_alert/features/settings/pages/settings_page.dart'; // Importar la nueva página de configuración
-import 'package:crypto_alert/features/settings/pages/account_settings_page.dart';
-import 'package:crypto_alert/features/settings/pages/general_settings_page.dart';
-import 'package:crypto_alert/features/settings/pages/notification_settings_page.dart';
-import 'package:crypto_alert/features/menu/pages/menu_page.dart'; // Importar la nueva página de menú
+import 'package:crypto_alert/features/alerts/presentation/pages/alerts_page.dart';
+import 'package:crypto_alert/features/settings/presentation/pages/settings_page.dart'; // Importar la nueva página de configuración
+import 'package:crypto_alert/features/settings/presentation/pages/account_settings_page.dart';
+import 'package:crypto_alert/features/settings/presentation/pages/general_settings_page.dart';
+import 'package:crypto_alert/features/settings/presentation/pages/notification_settings_page.dart';
+import 'package:crypto_alert/features/menu/presentation/pages/menu_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart'; // Importar la nueva página de menú
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // await Firebase.initializeApp();
-  // await FirebaseApi().initNotifications();
+  await Firebase.initializeApp();
+  await FirebaseApi().initNotifications();
   setupDependencies();
   runApp(const MyApp());
 }
@@ -23,21 +28,32 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Crypto Alert',
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
-      debugShowCheckedModeBanner: false,
-      home: const MainPage(), // Cambiar la página inicial a MainPage
-      routes: {
-        '/alerts': (context) => const AlertsPage(),
-        '/settings': (context) =>
-            const SettingsPage(), // Añadir ruta para SettingsPage
-        '/account_settings': (context) => const AccountSettingsPage(),
-        '/general_settings': (context) => const GeneralSettingsPage(),
-        '/notification_settings': (context) => const NotificationSettingsPage(),
-      },
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<AuthBloc>(
+          create: (context) => sl<AuthBloc>(),
+        ),
+        BlocProvider<LoginBloc>(
+          create: (context) => LoginBloc(loginUseCase: sl<LoginUseCase>()),
+        ),
+      ],
+      child: MaterialApp(
+        title: 'Crypto Alert',
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: ThemeMode.system,
+        debugShowCheckedModeBanner: false,
+        home: const MainPage(), // Cambiar la página inicial a MainPage
+        routes: {
+          '/alerts': (context) => const AlertsPage(),
+          '/settings': (context) =>
+              const SettingsPage(), // Añadir ruta para SettingsPage
+          '/account_settings': (context) => const AccountSettingsPage(),
+          '/general_settings': (context) => const GeneralSettingsPage(),
+          '/notification_settings': (context) =>
+              const NotificationSettingsPage(),
+        },
+      ),
     );
   }
 }

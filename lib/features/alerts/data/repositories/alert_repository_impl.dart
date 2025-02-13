@@ -1,0 +1,62 @@
+import 'package:crypto_alert/core/network/error/exceptions.dart';
+import 'package:crypto_alert/core/network/error/failures.dart';
+import 'package:crypto_alert/data/models/alert.dart';
+import 'package:crypto_alert/features/alerts/data/data_sources/abstract_alert_api.dart';
+import 'package:crypto_alert/features/alerts/domain/repositories/abstract_alert_repository.dart';
+import 'package:dartz/dartz.dart';
+
+class AlertRepositoryImpl implements AbstractAlertRepository {
+  final AbstractAlertApi _alertApi;
+
+  AlertRepositoryImpl(this._alertApi);
+
+  @override
+  Future<Either<Failure, void>> createAlert(Alert alert) async {
+    try {
+      await _alertApi.createAlert(alert);
+      return const Right(null);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<Alert>>> getAllAlerts() async {
+    try {
+      final result = await _alertApi.getAllAlerts();
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Alert>> getAlertById(String id) async {
+    try {
+      final result = await _alertApi.getAlertById(id);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateAlert(String id, Alert alert) async {
+    try {
+      await _alertApi.updateAlert(id, alert);
+      return const Right(null);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteAlert(String id) async {
+    try {
+      await _alertApi.deleteAlert(id);
+      return const Right(null);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
+}

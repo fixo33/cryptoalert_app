@@ -14,8 +14,8 @@ class CustomDropdownButtonFormField<T> extends StatelessWidget {
     required this.onChanged,
     required this.decoration,
     required this.dropdownColor,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {
