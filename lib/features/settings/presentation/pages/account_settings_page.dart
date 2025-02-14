@@ -2,7 +2,6 @@ import 'package:crypto_alert/core/di/injector.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'change_password_page.dart'; // Importar la nueva página
 
 class AccountSettingsPage extends StatelessWidget {
