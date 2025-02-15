@@ -1,6 +1,6 @@
 import 'package:crypto_alert/core/network/error/exceptions.dart';
 import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/data/models/alert.dart';
+import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
 import 'package:crypto_alert/features/alerts/data/data_sources/abstract_alert_api.dart';
 import 'package:crypto_alert/features/alerts/domain/repositories/abstract_alert_repository.dart';
 import 'package:dartz/dartz.dart';

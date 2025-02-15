@@ -33,11 +33,10 @@ enum NotificationType {
 
 class Alert {
   final String id;
-  final double? price;
   final String userId;
   final AlertType alertType;
   final List<NotificationType> notifications;
-  final String brokerName;
+  final String? brokerName;
   final String symbol;
   final AlertConditionType alertCondition;
   final double? indicatorValue;
@@ -54,11 +53,10 @@ class Alert {
 
   Alert({
     required this.id,
-    this.price,
     required this.userId,
     required this.alertType,
     required this.notifications,
-    required this.brokerName,
+    this.brokerName,
     required this.symbol,
     required this.alertCondition,
     this.indicatorValue,
@@ -77,13 +75,12 @@ class Alert {
   factory Alert.fromJson(Map<String, dynamic> json) {
     return Alert(
       id: json['_id'] as String,
-      price: json['price'] as double?,
       userId: json['userId'] as String,
       alertType: AlertType.values.firstWhere((e) => e.toString() == 'AlertType.${json['alertType']}'),
       notifications: (json['notifications'] as List)
           .map((e) => NotificationType.values.firstWhere((nt) => nt.toString() == 'NotificationType.$e'))
           .toList(),
-      brokerName: json['brokerName'] as String,
+      brokerName: json['brokerName'] as String?,
       symbol: json['symbol'] as String,
       alertCondition: AlertConditionType.values.firstWhere((e) => e.toString() == 'AlertConditionType.${json['alertCondition']}'),
       indicatorValue: json['indicatorValue'] as double?,
@@ -103,7 +100,6 @@ class Alert {
   Map<String, dynamic> toJson() {
     return {
       '_id': id,
-      'price': price,
       'userId': userId,
       'alertType': alertType.toString().split('.').last,
       'notifications': notifications.map((e) => e.toString().split('.').last).toList(),

@@ -1,5 +1,5 @@
 import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/data/models/alert.dart';
+import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class AbstractAlertRepository {

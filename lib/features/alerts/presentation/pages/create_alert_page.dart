@@ -1,7 +1,7 @@
 import 'package:crypto_alert/core/enums/alert_enums.dart';
 import 'package:flutter/material.dart';
-import 'create_alert_general_tab.dart';
-import 'create_alert_notifications_tab.dart';
+import '../widgets/create_alert_general_tab.dart';
+import '../widgets/create_alert_notifications_tab.dart';
 
 class CreateAlertPage extends StatefulWidget {
   const CreateAlertPage({super.key});

@@ -1,4 +1,4 @@
-import 'package:crypto_alert/data/models/alert.dart';
+import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
 
 abstract class AbstractAlertApi {
   Future<void> createAlert(Alert alert);
