@@ -1,38 +1,7 @@
-enum AlertType {
-  PRICE,
-  PERCENTAGE,
-  VOLUME,
-  RSI,
-  EMA,
-}
-
-enum AlertConditionType {
-  CROSS_UP,
-  CROSS_DOWN,
-  GREATER_THAN,
-  LESS_THAN,
-  ENTERING_CHANNEL,
-  EXITING_CHANNEL,
-  UPWARD_MOVEMENT,
-  DOWNWARD_MOVEMENT,
-  UPWARD_PERCENTAGE_MOVEMENT,
-  PERCENTAGE_MOVEMENT,
-  PERCENTAGE_CHANGE,
-  PERCENTAGE_GOES_UP,
-  PERCENTAGE_GOES_DOWN,
-}
-
-enum NotificationType {
-  PUSH,
-  EMAIL,
-  SMS,
-  WEBHOOK,
-  TELEGRAM,
-  SLACK,
-}
+import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
 
 class Alert {
-  final String id;
+  final String? id;
   final String userId;
   final AlertType alertType;
   final List<NotificationType> notifications;

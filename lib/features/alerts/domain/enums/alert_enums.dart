@@ -4,7 +4,6 @@ enum AlertType {
   VOLUME,
   RSI,
   EMA,
-  // Agregar más tipos de alertas aquí en el futuro
 }
 
 extension AlertTypeExtension on AlertType {
@@ -20,8 +19,6 @@ extension AlertTypeExtension on AlertType {
         return 'rsi';
       case AlertType.EMA:
         return 'ema';
-      default:
-        return '';
     }
   }
 
@@ -37,8 +34,6 @@ extension AlertTypeExtension on AlertType {
         return 'RSI';
       case AlertType.EMA:
         return 'EMA';
-      default:
-        return '';
     }
   }
 }
@@ -54,6 +49,9 @@ enum AlertConditionType {
   DOWNWARD_MOVEMENT,
   UPWARD_PERCENTAGE_MOVEMENT,
   PERCENTAGE_MOVEMENT,
+  PERCENTAGE_CHANGE,
+  PERCENTAGE_GOES_UP,
+  PERCENTAGE_GOES_DOWN,
 }
 
 extension AlertConditionTypeExtension on AlertConditionType {
@@ -111,3 +109,48 @@ extension AlertConditionTypeExtension on AlertConditionType {
     }
   }
 }
+
+enum NotificationType {
+  PUSH,
+  EMAIL,
+  SMS,
+  WEBHOOK,
+  TELEGRAM,
+  SLACK,
+}
+
+Map<AlertType, List<AlertConditionType>> alertTypeConditionMap = {
+  AlertType.PRICE: AlertConditionType.values
+      .where((element) => !([
+            AlertConditionType.PERCENTAGE_CHANGE,
+            AlertConditionType.PERCENTAGE_GOES_UP,
+            AlertConditionType.PERCENTAGE_GOES_DOWN
+          ].contains(element)))
+      .toList(),
+  AlertType.PERCENTAGE: [
+    AlertConditionType.PERCENTAGE_CHANGE,
+    AlertConditionType.PERCENTAGE_GOES_UP,
+    AlertConditionType.PERCENTAGE_GOES_DOWN,
+  ],
+  AlertType.VOLUME: AlertConditionType.values
+      .where((element) => !([
+            AlertConditionType.PERCENTAGE_CHANGE,
+            AlertConditionType.PERCENTAGE_GOES_UP,
+            AlertConditionType.PERCENTAGE_GOES_DOWN
+          ].contains(element)))
+      .toList(),
+  AlertType.RSI: AlertConditionType.values
+      .where((element) => !([
+            AlertConditionType.PERCENTAGE_CHANGE,
+            AlertConditionType.PERCENTAGE_GOES_UP,
+            AlertConditionType.PERCENTAGE_GOES_DOWN
+          ].contains(element)))
+      .toList(),
+  AlertType.EMA: AlertConditionType.values
+      .where((element) => !([
+            AlertConditionType.PERCENTAGE_CHANGE,
+            AlertConditionType.PERCENTAGE_GOES_UP,
+            AlertConditionType.PERCENTAGE_GOES_DOWN
+          ].contains(element)))
+      .toList(),
+};

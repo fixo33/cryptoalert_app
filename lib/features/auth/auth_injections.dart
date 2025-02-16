@@ -17,5 +17,6 @@ initAuthInjections() {
   sl.registerSingleton<LoginUseCase>(
     LoginUseCase(sl<AuthRepository>()),
   );
-  sl.registerFactory<AuthBloc>(() => AuthBloc());
+  final authBloc = AuthBloc(); // Crea la instancia de AuthBloc
+  sl.registerSingleton<AuthBloc>(authBloc);
 }

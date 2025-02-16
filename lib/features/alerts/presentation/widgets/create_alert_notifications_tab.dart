@@ -1,3 +1,4 @@
+import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
 import 'package:crypto_alert/features/alerts/presentation/pages/create_alert_page.dart';
 import 'package:flutter/material.dart';
 
@@ -29,6 +30,17 @@ class _CreateAlertNotificationsTabState
     // Notificar al CreateAlertPage sobre el cambio en el contador
     (context.findAncestorStateOfType<CreateAlertPageState>())
         ?.updateNotificationCount(count);
+  }
+
+  // Método para extraer las notificaciones seleccionadas
+  List<NotificationType> getSelectedNotifications() {
+    final List<NotificationType> notifications = [];
+    if (pushNotifications) notifications.add(NotificationType.PUSH);
+    if (emailNotifications) notifications.add(NotificationType.EMAIL);
+    if (webhookNotifications) notifications.add(NotificationType.WEBHOOK);
+    if (telegramNotifications) notifications.add(NotificationType.TELEGRAM);
+    if (slackNotifications) notifications.add(NotificationType.SLACK);
+    return notifications;
   }
 
   @override

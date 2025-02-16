@@ -59,7 +59,7 @@ class AccountSettingsPage extends StatelessWidget {
                 // Actualiza el estado global de autenticación a no autenticado
                 sl<AuthBloc>().add(AuthLoggedOut());
                 // Redirige a la pantalla de login
-                Navigator.pushReplacementNamed(context, '/alerts');
+                Navigator.pushReplacementNamed(context, '/');
               },
               child: const Text('Cerrar Sesión'),
             ),

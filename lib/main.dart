@@ -43,8 +43,9 @@ class MyApp extends StatelessWidget {
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.system,
         debugShowCheckedModeBanner: false,
-        home: const MainPage(), // Cambiar la página inicial a MainPage
+        initialRoute: '/',
         routes: {
+          '/': (context) => const MainPage(),
           '/alerts': (context) => const AlertsPage(),
           '/settings': (context) =>
               const SettingsPage(), // Añadir ruta para SettingsPage

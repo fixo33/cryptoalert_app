@@ -25,7 +25,7 @@ class _LoginPageState extends State<LoginPage> {
         if (state is Authenticated) {
           if (ModalRoute.of(context)?.isCurrent ?? false) {
             Future.microtask(() {
-              Navigator.pushReplacementNamed(context, '/alerts');
+              Navigator.pushReplacementNamed(context, '/');
             });
           }
         }

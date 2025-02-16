@@ -133,7 +133,7 @@ class AlertsPage extends StatelessWidget {
             isScrollControlled: true,
             useSafeArea: true,
             builder: (BuildContext context) {
-              return CreateAlertPage();
+              return CreateAlertPage.builder(context);
             },
           );
         },
