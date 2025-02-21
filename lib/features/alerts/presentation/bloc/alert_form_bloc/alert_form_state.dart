@@ -5,7 +5,6 @@ class AlertFormState extends Equatable {
   final bool isSubmitting;
   final bool isSuccess;
   final bool isFailure;
-
   final String selectedBroker;
   final String selectedSymbol;
   final AlertType? selectedType;
@@ -17,6 +16,7 @@ class AlertFormState extends Equatable {
   final TextEditingController? conditionValue2Controller;
   final String? selectedActivation;
   final List<NotificationType> selectedNotifications;
+  final String? editingAlertId; // NUEVA PROPIEDAD
 
   const AlertFormState({
     this.isSubmitting = false,
@@ -24,7 +24,7 @@ class AlertFormState extends Equatable {
     this.isFailure = false,
     this.errorMessage = '',
     this.selectedBroker = 'Binance',
-    this.selectedSymbol = 'BTCUSDT',
+    this.selectedSymbol = 'BTCUSD',
     this.selectedType = AlertType.PRICE,
     this.indicatorValueController,
     this.selectedVolume = '5x',
@@ -34,6 +34,7 @@ class AlertFormState extends Equatable {
     this.selectedActivation = 'Once',
     this.selectedNotifications = const [],
     this.selectedInterval = '1h',
+    this.editingAlertId, // por defecto null
   });
 
   @override
@@ -53,6 +54,7 @@ class AlertFormState extends Equatable {
         selectedActivation,
         selectedNotifications,
         selectedInterval,
+        editingAlertId,
       ];
 
   AlertFormState copyWith({
@@ -64,7 +66,6 @@ class AlertFormState extends Equatable {
     String? selectedSymbol,
     AlertType? selectedType,
     TextEditingController? indicatorValueController,
-    //TextEditingController( text: selectedType == AlertType.RSI ? '14' : '20')
     String? selectedVolume,
     AlertConditionType? selectedCondition,
     TextEditingController? conditionValueController,
@@ -72,6 +73,7 @@ class AlertFormState extends Equatable {
     String? selectedActivation,
     List<NotificationType>? selectedNotifications,
     String? selectedInterval,
+    String? editingAlertId,
   }) {
     return AlertFormState(
       errorMessage: errorMessage ?? this.errorMessage,
@@ -93,6 +95,7 @@ class AlertFormState extends Equatable {
       selectedNotifications:
           selectedNotifications ?? this.selectedNotifications,
       selectedInterval: selectedInterval ?? this.selectedInterval,
+      editingAlertId: editingAlertId ?? this.editingAlertId,
     );
   }
 }

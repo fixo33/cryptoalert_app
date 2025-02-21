@@ -1,4 +1,5 @@
-import 'package:crypto_alert/core/widgets/custom_alert_dialogs.dart';
+import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
+import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:crypto_alert/features/auth/presentation/pages/login_page.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,28 @@ class AlertsPage extends StatelessWidget {
             condition: '> \$50,000',
             image:
                 'https://www.criptonoticias.com/wp-content/uploads/2023/10/BC_Logo_.png' // New image parameter
-            )
+            ),
+        'alert': Alert(
+          id: '1',
+          userId: 'currentUser',
+          alertType: AlertType.PRICE,
+          notifications: [NotificationType.PUSH],
+          brokerName: 'Binance',
+          symbol: 'BTCUSD',
+          alertCondition:
+              AlertConditionType.CROSS_UP, // Reemplazar según definición
+          indicatorValue: 0,
+          conditionValue: 50000,
+          conditionValue2: 0,
+          interval: '1h',
+          volumeMultiplier: '5x',
+          cooldown: null,
+          note: null,
+          createdAt: DateTime.now(),
+          updatedAt: DateTime.now(),
+          userCreated: null,
+          userUpdated: null,
+        ),
       },
       {
         'title': 'Alerta de Porcentaje',
@@ -118,9 +140,15 @@ class AlertsPage extends StatelessWidget {
             alertDetails: alertExamples[index]['alertDetails']
                 as AlertDetails, // Pass the AlertDetails object
             onTap: () {
-              CustomAlertDialogs.showInfoDialog(
-                  context, alertExamples[index]['title']!, null);
-              // Acción al tocar una alerta
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => CreateAlertPage.builder(
+                    context,
+                    alert: alertExamples[index]['alert'] as Alert,
+                  ),
+                ),
+              );
             },
           );
         },

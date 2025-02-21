@@ -15,25 +15,9 @@ class CreateAlertGeneralTab extends StatefulWidget {
 }
 
 class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
-  // Map<String, String>? selectedSymbol;
-  AlertConditionType? selectedAlertCondition;
-
   @override
   void initState() {
     super.initState();
-    selectedAlertCondition = AlertConditionType.CROSS_UP;
-  }
-
-  // Getter para extraer los datos relevantes del formulario
-  Map<String, dynamic> getAlertGeneralData() {
-    final symbol = 'BTCUSD';
-    return {
-      // 'brokerName': selectedBroker,
-      'symbol': symbol,
-      'alertType': context.read<AlertFormBloc>().state.selectedType,
-      'alertCondition': selectedAlertCondition,
-      // ...otros campos si es necesario...
-    };
   }
 
   @override
@@ -41,6 +25,8 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
     return BlocBuilder<AlertFormBloc, AlertFormState>(
       builder: (context, state) {
         final selectedType = state.selectedType;
+        print('Selected type: $selectedType');
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -52,11 +38,16 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildSymbolsSection(selectedType, state),
+                    _buildSymbolsSection(selectedType),
                     const SizedBox(height: 10),
-                    Text(
-                      'Precio actual: \$${getCurrentPrice(state.selectedSymbol)}',
-                      style: const TextStyle(color: Colors.white),
+                    BlocSelector<AlertFormBloc, AlertFormState, String?>(
+                      selector: (state) => state.selectedSymbol,
+                      builder: (context, selectedSymbol) {
+                        return Text(
+                          'Precio actual: \$${getCurrentPrice(selectedSymbol ?? 'BTCUSD')}',
+                          style: const TextStyle(color: Colors.white),
+                        );
+                      },
                     ),
                     const SizedBox(height: 20),
                     _buildAlertTypeSection(selectedType),
@@ -104,7 +95,9 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                     .toList(),
                 onChanged: (value) {
                   if (value != null) {
-                    sl<AlertFormBloc>().add(BrokerChangedEvent(value));
+                    context
+                        .read<AlertFormBloc>()
+                        .add(BrokerChangedEvent(value));
                   }
                 },
               ),
@@ -113,7 +106,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
         });
   }
 
-  Widget _buildSymbolsSection(AlertType? selectedType, AlertFormState state) {
+  Widget _buildSymbolsSection(AlertType? selectedType) {
     final List<Map<String, String>> simbolos = [
       {'symbol': 'BTCUSD', 'image': 'assets/images/btc.png'},
       {'symbol': 'ETHUSD', 'image': 'assets/images/eth.png'},
@@ -146,55 +139,66 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: CustomDropdownButtonFormField<String>(
-                decoration: dropdownDecoration,
-                dropdownColor: const Color(0xFF424242),
-                value: state.selectedSymbol,
-                items: simbolos.map((Map<String, String> value) {
-                  return DropdownMenuItem<String>(
-                    value: value['symbol']!,
-                    child: Row(
-                      children: [
-                        Image.asset(
-                          value['image']!,
-                          width: 24,
-                          height: 24,
-                        ),
-                        const SizedBox(width: 10),
-                        Text(value['symbol']!,
-                            style: const TextStyle(color: Colors.white)),
-                      ],
-                    ),
-                  );
-                }).toList(),
-                onChanged: (value) {
-                  if (value != null) {
-                    sl<AlertFormBloc>().add(SymbolChangedEvent(value));
-                  }
-                },
-              ),
+              child: BlocSelector<AlertFormBloc, AlertFormState, String?>(
+                  selector: (state) => state.selectedSymbol,
+                  builder: (context, selectedSymbol) {
+                    return CustomDropdownButtonFormField<String>(
+                      decoration: dropdownDecoration,
+                      dropdownColor: const Color(0xFF424242),
+                      value: selectedSymbol,
+                      items: simbolos.map((Map<String, String> value) {
+                        return DropdownMenuItem<String>(
+                          value: value['symbol']!,
+                          child: Row(
+                            children: [
+                              Image.asset(
+                                value['image']!,
+                                width: 24,
+                                height: 24,
+                              ),
+                              const SizedBox(width: 10),
+                              Text(value['symbol']!,
+                                  style: const TextStyle(color: Colors.white)),
+                            ],
+                          ),
+                        );
+                      }).toList(),
+                      onChanged: (value) {
+                        if (value != null) {
+                          context
+                              .read<AlertFormBloc>()
+                              .add(SymbolChangedEvent(value));
+                        }
+                      },
+                    );
+                  }),
             ),
             if (selectedType != AlertType.PRICE) ...[
               const SizedBox(width: 10),
               SizedBox(
                 width: 90,
-                child: CustomDropdownButtonFormField<String>(
-                  decoration: dropdownDecoration,
-                  dropdownColor: const Color(0xFF424242),
-                  value: state.selectedInterval,
-                  items: timeIntervals.map((String value) {
-                    return DropdownMenuItem<String>(
-                      value: value,
-                      child: Text(value,
-                          style: const TextStyle(color: Colors.white)),
-                    );
-                  }).toList(),
-                  onChanged: (value) {
-                    // Puede despachar otro evento de intervalo si lo requiere
-                    sl<AlertFormBloc>()
-                        .add(IntervalChangedEvent(value ?? '1h'));
-                  },
-                ),
+                child: BlocSelector<AlertFormBloc, AlertFormState, String?>(
+                    selector: (state) => state.selectedInterval,
+                    builder: (context, selectedInterval) {
+                      return CustomDropdownButtonFormField<String>(
+                        decoration: dropdownDecoration,
+                        dropdownColor: const Color(0xFF424242),
+                        value: selectedInterval,
+                        items: timeIntervals.map((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value,
+                                style: const TextStyle(color: Colors.white)),
+                          );
+                        }).toList(),
+                        onChanged: (value) {
+                          // Puede despachar otro evento de intervalo si lo requiere
+                          context
+                              .read<AlertFormBloc>()
+                              .add(IntervalChangedEvent(value ?? '1h'));
+                        },
+                      );
+                    }),
               ),
             ],
           ],
@@ -229,7 +233,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           }).toList(),
           onChanged: (value) {
             if (value != null) {
-              sl<AlertFormBloc>().add(AlertTypeChangedEvent(value));
+              context.read<AlertFormBloc>().add(AlertTypeChangedEvent(value));
             }
           },
         ),
@@ -283,7 +287,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
             }).toList(),
             onChanged: (value) {
               if (value != null) {
-                sl<AlertFormBloc>().add(VolumeChangedEvent(value));
+                context.read<AlertFormBloc>().add(VolumeChangedEvent(value));
               }
             },
           );
@@ -306,7 +310,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
             }).toList(),
             onChanged: (value) {
               if (value != null) {
-                sl<AlertFormBloc>().add(ConditionChangedEvent(value));
+                context.read<AlertFormBloc>().add(ConditionChangedEvent(value));
               }
             },
           );
@@ -329,7 +333,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
             }).toList(),
             onChanged: (value) {
               if (value != null) {
-                sl<AlertFormBloc>().add(ConditionChangedEvent(value));
+                context.read<AlertFormBloc>().add(ConditionChangedEvent(value));
               }
             },
           );
@@ -400,16 +404,14 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                   ChoiceChip(
                     label: const Text('Sólo una vez',
                         style: TextStyle(color: Colors.white)),
-                    selected: selectedActivation == 'Sólo una vez',
+                    selected: selectedActivation == 'Once',
                     onSelected: selectedType == AlertType.PRICE
                         ? null
                         : (bool selected) {
                             if (selected) {
-                              sl<AlertFormBloc>()
-                                  .add(ActivationChangedEvent('Sólo una vez'));
-                              setState(() {
-                                selectedActivation = 'Sólo una vez';
-                              });
+                              context
+                                  .read<AlertFormBloc>()
+                                  .add(ActivationChangedEvent('Once'));
                             }
                           },
                     backgroundColor: const Color(0xFF616161),
@@ -419,14 +421,12 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                     ChoiceChip(
                       label: const Text('Al cierre de barra',
                           style: TextStyle(color: Colors.white)),
-                      selected: selectedActivation == 'Al cierre de barra',
+                      selected: selectedActivation == 'CloseBar',
                       onSelected: (bool selected) {
                         if (selected) {
-                          sl<AlertFormBloc>().add(
-                              ActivationChangedEvent('Al cierre de barra'));
-                          setState(() {
-                            selectedActivation = 'Al cierre de barra';
-                          });
+                          context
+                              .read<AlertFormBloc>()
+                              .add(ActivationChangedEvent('CloseBar'));
                         }
                       },
                       backgroundColor: const Color(0xFF616161),

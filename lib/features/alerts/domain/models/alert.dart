@@ -15,13 +15,13 @@ class Alert {
   final String? volumeMultiplier;
   final String? cooldown;
   final String? note;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
   final String? userCreated;
   final String? userUpdated;
 
   Alert({
-    required this.id,
+    this.id,
     required this.userId,
     required this.alertType,
     required this.notifications,
@@ -35,8 +35,8 @@ class Alert {
     this.volumeMultiplier,
     this.cooldown,
     this.note,
-    required this.createdAt,
-    required this.updatedAt,
+    this.createdAt,
+    this.updatedAt,
     this.userCreated,
     this.userUpdated,
   });
@@ -45,13 +45,16 @@ class Alert {
     return Alert(
       id: json['_id'] as String,
       userId: json['userId'] as String,
-      alertType: AlertType.values.firstWhere((e) => e.toString() == 'AlertType.${json['alertType']}'),
+      alertType: AlertType.values
+          .firstWhere((e) => e.toString() == 'AlertType.${json['alertType']}'),
       notifications: (json['notifications'] as List)
-          .map((e) => NotificationType.values.firstWhere((nt) => nt.toString() == 'NotificationType.$e'))
+          .map((e) => NotificationType.values
+              .firstWhere((nt) => nt.toString() == 'NotificationType.$e'))
           .toList(),
       brokerName: json['brokerName'] as String?,
       symbol: json['symbol'] as String,
-      alertCondition: AlertConditionType.values.firstWhere((e) => e.toString() == 'AlertConditionType.${json['alertCondition']}'),
+      alertCondition: AlertConditionType.values.firstWhere((e) =>
+          e.toString() == 'AlertConditionType.${json['alertCondition']}'),
       indicatorValue: json['indicatorValue'] as double?,
       conditionValue: json['conditionValue'] as double?,
       conditionValue2: json['conditionValue2'] as double?,
@@ -59,8 +62,12 @@ class Alert {
       volumeMultiplier: json['volumeMultiplier'] as String?,
       cooldown: json['cooldown'] as String?,
       note: json['note'] as String?,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      createdAt: json['createdAt'] != null
+          ? DateTime.parse(json['createdAt'] as String)
+          : null,
+      updatedAt: json['updatedAt'] != null
+          ? DateTime.parse(json['updatedAt'] as String)
+          : null,
       userCreated: json['userCreated'] as String?,
       userUpdated: json['userUpdated'] as String?,
     );
@@ -71,7 +78,8 @@ class Alert {
       '_id': id,
       'userId': userId,
       'alertType': alertType.toString().split('.').last,
-      'notifications': notifications.map((e) => e.toString().split('.').last).toList(),
+      'notifications':
+          notifications.map((e) => e.toString().split('.').last).toList(),
       'brokerName': brokerName,
       'symbol': symbol,
       'alertCondition': alertCondition.toString().split('.').last,
@@ -82,8 +90,8 @@ class Alert {
       'volumeMultiplier': volumeMultiplier,
       'cooldown': cooldown,
       'note': note,
-      'createdAt': createdAt.toIso8601String(),
-      'updatedAt': updatedAt.toIso8601String(),
+      'createdAt': createdAt?.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
       'userCreated': userCreated,
       'userUpdated': userUpdated,
     };

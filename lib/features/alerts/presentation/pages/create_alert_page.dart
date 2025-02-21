@@ -1,24 +1,35 @@
 import 'package:crypto_alert/core/di/injector.dart';
 import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
-import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
 import 'package:crypto_alert/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
 import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_event.dart';
+import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../widgets/create_alert_general_tab.dart';
 import '../widgets/create_alert_notifications_tab.dart';
+import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
 
 class CreateAlertPage extends StatefulWidget {
-  const CreateAlertPage({super.key});
+  final Alert? alert;
+  const CreateAlertPage({super.key, this.alert});
 
   @override
   CreateAlertPageState createState() => CreateAlertPageState();
 
-  static Widget builder(BuildContext context) {
+  static Widget builder(BuildContext context, {Alert? alert}) {
     return BlocProvider<AlertFormBloc>(
-      create: (context) => sl<AlertFormBloc>()..add(AlertInitialEvent()),
-      child: const CreateAlertPage(),
+      create: (context) {
+        final bloc = sl<AlertFormBloc>();
+        if (bloc.state is AlertFormInitial) {
+          bloc.add(AlertInitialEvent());
+        }
+        // Si se pasa alerta, cargar datos para editar
+        if (alert != null) {
+          bloc.add(LoadAlertToEditEvent(alert: alert));
+        }
+        return bloc;
+      },
+      child: CreateAlertPage(alert: alert),
     );
   }
 }
@@ -28,7 +39,6 @@ class CreateAlertPageState extends State<CreateAlertPage>
   late TabController _tabController;
   int notificationCount = 0;
   // Obtener la lista filtrada de AlertConditionType
-  
 
   // final GlobalKey<_CreateAlertGeneralTabState> generalTabKey = GlobalKey();
   // final GlobalKey<_CreateAlertNotificationsTabState> notificationsTabKey = GlobalKey();
@@ -78,7 +88,13 @@ class CreateAlertPageState extends State<CreateAlertPage>
             controller: _tabController,
             tabs: [
               const Tab(text: 'General'),
-              Tab(text: 'Notificaciones ($notificationCount)'),
+              BlocSelector<AlertFormBloc, AlertFormState,
+                      List<NotificationType>>(
+                  selector: (state) => state.selectedNotifications,
+                  builder: (context, notifications) {
+                    return Tab(
+                        text: 'Notificaciones (${notifications.length})');
+                  }),
             ],
           ),
         ),
@@ -117,62 +133,20 @@ class CreateAlertPageState extends State<CreateAlertPage>
                             style: TextStyle(color: Colors.white)),
                       ),
                       const SizedBox(width: 8),
-                      ElevatedButton(
-                        onPressed: () {
-                          // Extraer datos del formulario general
-                          // final generalData =
-                          // generalTabKey.currentState?.getAlertGeneralData();
-                          // Extraer notificaciones seleccionadas
-                          // final notifications = notificationsTabKey.currentState
-                          // ?.getSelectedNotifications() ??
-                          [];
-
-                          final generalData = {
-                            'alertType': AlertType.PRICE,
-                            'brokerName': 'Binance',
-                            'symbol': 'BTCUSDT',
-                            'alertCondition': AlertConditionType.GREATER_THAN,
-                          };
-
-                          if (generalData != null) {
-                            // Construir el objeto Alert (valores dummy para id, userId, createdAt, etc.)
-                            final alert = Alert(
-                              id: DateTime.now()
-                                  .millisecondsSinceEpoch
-                                  .toString(),
-                              userId:
-                                  'currentUser', // Reemplazar según convenga
-                              alertType: generalData['alertType'] as AlertType,
-                              notifications: [],
-                              brokerName: generalData['brokerName'] as String?,
-                              symbol: generalData['symbol'] as String,
-                              alertCondition: generalData['alertCondition']
-                                  as AlertConditionType,
-                              indicatorValue: null,
-                              conditionValue: null,
-                              conditionValue2: null,
-                              interval: null,
-                              volumeMultiplier: null,
-                              cooldown: null,
-                              note: null,
-                              createdAt: DateTime.now(),
-                              updatedAt: DateTime.now(),
-                              userCreated: null,
-                              userUpdated: null,
-                            );
-                            // Ejecutar el evento de creación de alerta
-                            // El uso del BlocProvider depende de la implementación actual
-                            // Se asume:
-                            // context.read<AlertsBloc>().add(CreateAlert(alert));
-                            Navigator.of(context).pop();
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF303030),
-                        ),
-                        child: const Text('Guardar',
-                            style: TextStyle(color: Colors.white)),
-                      ),
+                      BlocBuilder<AlertsBloc, AlertsState>(
+                          builder: (context, state) {
+                        return ElevatedButton(
+                          onPressed:
+                              state is AlertSavingLoading ? null : _onSave,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF303030),
+                          ),
+                          child: state is AlertSavingLoading
+                              ? const CircularProgressIndicator()
+                              : const Text('Guardar',
+                                  style: TextStyle(color: Colors.white)),
+                        );
+                      }),
                     ],
                   ),
                 ],
@@ -182,5 +156,10 @@ class CreateAlertPageState extends State<CreateAlertPage>
         ),
       ),
     );
+  }
+
+  _onSave() {
+    // Emitir el evento para guardar y crear alerta
+    context.read<AlertFormBloc>().add(SaveAlertFormEvent());
   }
 }

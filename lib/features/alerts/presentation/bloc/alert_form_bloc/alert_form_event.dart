@@ -71,3 +71,28 @@ class IntervalChangedEvent extends AlertFormEvent {
   @override
   List<Object> get props => [interval];
 }
+
+class NotificationsChangedEvent extends AlertFormEvent {
+  final List<NotificationType> notifications;
+  const NotificationsChangedEvent(this.notifications);
+
+  @override
+  List<Object> get props => [notifications];
+}
+
+// NUEVO: Agregar el evento para guardar la alerta
+class SaveAlertFormEvent extends AlertFormEvent {
+  const SaveAlertFormEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
+// NUEVO: Evento para cargar datos de alerta para edición.
+class LoadAlertToEditEvent extends AlertFormEvent {
+  final Alert alert;
+  const LoadAlertToEditEvent({required this.alert});
+
+  @override
+  List<Object> get props => [alert];
+}

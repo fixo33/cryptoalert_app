@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+import 'package:crypto_alert/features/auth/presentation/pages/login_page.dart';
+import 'package:crypto_alert/features/auth/presentation/pages/signup_page.dart';
+import 'package:crypto_alert/features/reset_password/presentation/pages/reset_password_page.dart';
+import 'package:crypto_alert/features/alerts/presentation/pages/alerts_page.dart';
+import 'package:crypto_alert/features/settings/presentation/pages/settings_page.dart';
+// Importar las demás páginas según corresponda
+
+class Routes {
+  static const String login = '/login';
+  static const String signup = '/signup';
+  static const String resetPassword = '/reset_password';
+  static const String alerts = '/alerts';
+  static const String settings = '/settings';
+  static const String main = '/'; // Ruta principal
+  // Agregar más rutas según se necesite
+
+  static Route<dynamic>? generateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case login:
+        return MaterialPageRoute(builder: (_) => const LoginPage());
+      case signup:
+        return MaterialPageRoute(builder: (_) => const SignUpPage());
+      case resetPassword:
+        return MaterialPageRoute(builder: (_) => const ResetPasswordPage());
+      case alerts:
+        return MaterialPageRoute(builder: (_) => const AlertsPage());
+      case Routes.settings:
+        return MaterialPageRoute(builder: (_) => const SettingsPage());
+      default:
+        return MaterialPageRoute(
+          builder: (_) => const Scaffold(
+            body: Center(child: Text('Ruta no definida')),
+          ),
+        );
+    }
+  }
+}
+
+// routes: {
+//   '/': (context) => const MainPage(),
+//   '/alerts': (context) => const AlertsPage(),
+//   '/settings': (context) =>
+//       const SettingsPage(), // Añadir ruta para SettingsPage
+//   '/account_settings': (context) => const AccountSettingsPage(),
+//   '/general_settings': (context) => const GeneralSettingsPage(),
+//   '/notification_settings': (context) =>
+//       const NotificationSettingsPage(),
+// },

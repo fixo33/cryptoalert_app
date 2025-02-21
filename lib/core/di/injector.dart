@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
 
-void setupDependencies() async {
+setupDependencies() async {
   await initSharedPrefsInjections();
   await initAppInjections();
   // Registra DioClient como singleton

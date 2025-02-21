@@ -35,3 +35,14 @@ class AlertCreated extends AlertsState {}
 class AlertUpdated extends AlertsState {}
 
 class AlertDeleted extends AlertsState {}
+
+class AlertSavingLoading extends AlertsState {}
+
+class AlertSavingFailure extends AlertsState {
+  final String message;
+
+  const AlertSavingFailure(this.message);
+
+  @override
+  List<Object> get props => [message];
+}

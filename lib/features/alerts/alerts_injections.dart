@@ -5,6 +5,11 @@ import 'package:crypto_alert/features/alerts/data/data_sources/alert_impl_api.da
 import 'package:crypto_alert/features/alerts/data/repositories/alert_repository_impl.dart';
 import 'package:crypto_alert/features/alerts/domain/repositories/abstract_alert_repository.dart';
 import 'package:crypto_alert/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
+import 'package:crypto_alert/features/alerts/domain/usecases/create_alert_usecase.dart';
+import 'package:crypto_alert/features/alerts/domain/usecases/get_all_alerts_usecase.dart';
+import 'package:crypto_alert/features/alerts/domain/usecases/delete_alert_usecase.dart';
+import 'package:crypto_alert/features/alerts/domain/usecases/update_alert_usecase.dart';
+import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
 
 initAlertInjections() {
   sl.registerLazySingleton<AbstractAlertRepository>(
@@ -13,5 +18,23 @@ initAlertInjections() {
   sl.registerLazySingleton<AbstractAlertApi>(
       () => AlertImplApi(sl<DioClient>()));
 
+  // Agregar inyección para casos de uso de alerts
+  sl.registerLazySingleton<CreateAlertUseCase>(
+      () => CreateAlertUseCase(sl<AbstractAlertRepository>()));
+  sl.registerLazySingleton<GetAllAlertsUseCase>(
+      () => GetAllAlertsUseCase(sl<AbstractAlertRepository>()));
+  sl.registerLazySingleton<DeleteAlertUseCase>(
+      () => DeleteAlertUseCase(sl<AbstractAlertRepository>()));
+  sl.registerLazySingleton<UpdateAlertUseCase>(
+      () => UpdateAlertUseCase(sl<AbstractAlertRepository>()));
+
   sl.registerFactory<AlertFormBloc>(() => AlertFormBloc());
+
+  // Agregar inyección para AlertsBloc
+  sl.registerLazySingleton<AlertsBloc>(() => AlertsBloc(
+        createAlertUseCase: sl<CreateAlertUseCase>(),
+        getAllAlertsUseCase: sl<GetAllAlertsUseCase>(),
+        deleteAlertUseCase: sl<DeleteAlertUseCase>(),
+        updateAlertUseCase: sl<UpdateAlertUseCase>(),
+      ));
 }

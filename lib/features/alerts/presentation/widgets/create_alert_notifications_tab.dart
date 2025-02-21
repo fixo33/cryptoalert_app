@@ -1,6 +1,7 @@
 import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
-import 'package:crypto_alert/features/alerts/presentation/pages/create_alert_page.dart';
+import 'package:crypto_alert/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CreateAlertNotificationsTab extends StatefulWidget {
   const CreateAlertNotificationsTab({super.key});
@@ -12,121 +13,90 @@ class CreateAlertNotificationsTab extends StatefulWidget {
 
 class _CreateAlertNotificationsTabState
     extends State<CreateAlertNotificationsTab> {
-  bool pushNotifications = false;
-  bool emailNotifications = false;
-  bool webhookNotifications = false;
-  bool telegramNotifications = false;
-  bool slackNotifications = false;
-
-  void _updateNotificationCount() {
-    int count = [
-      pushNotifications,
-      emailNotifications,
-      webhookNotifications,
-      telegramNotifications,
-      slackNotifications
-    ].where((notification) => notification).length;
-
-    // Notificar al CreateAlertPage sobre el cambio en el contador
-    (context.findAncestorStateOfType<CreateAlertPageState>())
-        ?.updateNotificationCount(count);
-  }
-
-  // Método para extraer las notificaciones seleccionadas
-  List<NotificationType> getSelectedNotifications() {
-    final List<NotificationType> notifications = [];
-    if (pushNotifications) notifications.add(NotificationType.PUSH);
-    if (emailNotifications) notifications.add(NotificationType.EMAIL);
-    if (webhookNotifications) notifications.add(NotificationType.WEBHOOK);
-    if (telegramNotifications) notifications.add(NotificationType.TELEGRAM);
-    if (slackNotifications) notifications.add(NotificationType.SLACK);
-    return notifications;
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Notificaciones',
-          style: TextStyle(color: Colors.white, fontSize: 18),
-        ),
-        const SizedBox(height: 20),
-        CheckboxListTile(
-          title: const Text('Notificaciones Push',
-              style: TextStyle(color: Colors.white)),
-          subtitle: const Text(
+    return BlocBuilder<AlertFormBloc, AlertFormState>(
+      builder: (context, state) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Notificaciones',
+              style: TextStyle(color: Colors.white, fontSize: 18),
+            ),
+            const SizedBox(height: 20),
+            _buildNotificationCheckbox(
+              context,
+              NotificationType.PUSH,
+              'Notificaciones Push',
               'Recibe notificaciones directamente en tu dispositivo.',
-              style: TextStyle(color: Colors.white70)),
-          value: pushNotifications,
-          onChanged: (bool? value) {
-            setState(() {
-              pushNotifications = value ?? false;
-              _updateNotificationCount();
-            });
-          },
-          activeColor: Colors.blue,
-          checkColor: Colors.white,
-        ),
-        CheckboxListTile(
-          title:
-              const Text('Enviar Email', style: TextStyle(color: Colors.white)),
-          subtitle: const Text('Recibe alertas por correo electrónico.',
-              style: TextStyle(color: Colors.white70)),
-          value: emailNotifications,
-          onChanged: (bool? value) {
-            setState(() {
-              emailNotifications = value ?? false;
-              _updateNotificationCount();
-            });
-          },
-          activeColor: Colors.blue,
-          checkColor: Colors.white,
-        ),
-        CheckboxListTile(
-          title: const Text('Webhook', style: TextStyle(color: Colors.white)),
-          subtitle: const Text('Envía alertas a una URL específica.',
-              style: TextStyle(color: Colors.white70)),
-          value: webhookNotifications,
-          onChanged: (bool? value) {
-            setState(() {
-              webhookNotifications = value ?? false;
-              _updateNotificationCount();
-            });
-          },
-          activeColor: Colors.blue,
-          checkColor: Colors.white,
-        ),
-        CheckboxListTile(
-          title: const Text('Telegram', style: TextStyle(color: Colors.white)),
-          subtitle: const Text('Recibe alertas en tu cuenta de Telegram.',
-              style: TextStyle(color: Colors.white70)),
-          value: telegramNotifications,
-          onChanged: (bool? value) {
-            setState(() {
-              telegramNotifications = value ?? false;
-              _updateNotificationCount();
-            });
-          },
-          activeColor: Colors.blue,
-          checkColor: Colors.white,
-        ),
-        CheckboxListTile(
-          title: const Text('Slack', style: TextStyle(color: Colors.white)),
-          subtitle: const Text('Recibe alertas en tu canal de Slack.',
-              style: TextStyle(color: Colors.white70)),
-          value: slackNotifications,
-          onChanged: (bool? value) {
-            setState(() {
-              slackNotifications = value ?? false;
-              _updateNotificationCount();
-            });
-          },
-          activeColor: Colors.blue,
-          checkColor: Colors.white,
-        ),
-      ],
+              state.selectedNotifications.contains(NotificationType.PUSH),
+            ),
+            _buildNotificationCheckbox(
+              context,
+              NotificationType.EMAIL,
+              'Notificaciones Email',
+              'Recibe notificaciones por correo electrónico.',
+              state.selectedNotifications.contains(NotificationType.EMAIL),
+            ),
+            _buildNotificationCheckbox(
+              context,
+              NotificationType.WEBHOOK,
+              'Notificaciones Webhook',
+              'Recibe notificaciones a través de webhook.',
+              state.selectedNotifications.contains(NotificationType.WEBHOOK),
+            ),
+            _buildNotificationCheckbox(
+              context,
+              NotificationType.TELEGRAM,
+              'Notificaciones Telegram',
+              'Recibe notificaciones en Telegram.',
+              state.selectedNotifications.contains(NotificationType.TELEGRAM),
+            ),
+            _buildNotificationCheckbox(
+              context,
+              NotificationType.SLACK,
+              'Notificaciones Slack',
+              'Recibe notificaciones en Slack.',
+              state.selectedNotifications.contains(NotificationType.SLACK),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildNotificationCheckbox(
+    BuildContext context,
+    NotificationType type,
+    String title,
+    String subtitle,
+    bool isSelected,
+  ) {
+    return CheckboxListTile(
+      title: Text(title, style: const TextStyle(color: Colors.white)),
+      subtitle: Text(subtitle, style: const TextStyle(color: Colors.white70)),
+      value: isSelected,
+      onChanged: (value) {
+        if (value != null) {
+          final currentState = context.read<AlertFormBloc>().state;
+          final updatedNotifications = List<NotificationType>.from(
+            currentState.selectedNotifications,
+          );
+
+          if (value) {
+            updatedNotifications.add(type);
+          } else {
+            updatedNotifications.remove(type);
+          }
+
+          context.read<AlertFormBloc>().add(
+                NotificationsChangedEvent(updatedNotifications),
+              );
+        }
+      },
+      activeColor: Colors.blue,
+      checkColor: Colors.white,
     );
   }
 }

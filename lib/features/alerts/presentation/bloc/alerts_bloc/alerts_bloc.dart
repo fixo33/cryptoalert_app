@@ -38,31 +38,31 @@ class AlertsBloc extends Bloc<AlertsEvent, AlertsState> {
   Future<void> _onCreateAlert(
       CreateAlert event, Emitter<AlertsState> emit) async {
     emit(
-        AlertsLoading()); // Opcional: Mostrar un estado de carga mientras se crea la alerta
+        AlertSavingLoading()); // Opcional: Mostrar un estado de carga mientras se crea la alerta
     final failureOrVoid = await createAlertUseCase(event.alert);
     failureOrVoid.fold(
-      (failure) => emit(AlertsError(failure.errorMessage)),
+      (failure) => emit(AlertSavingFailure(failure.errorMessage)),
       (_) => emit(AlertCreated()), // Emitir un estado de éxito
     );
   }
 
   Future<void> _onUpdateAlert(
       UpdateAlert event, Emitter<AlertsState> emit) async {
-    emit(AlertsLoading());
+    emit(AlertSavingLoading());
     final failureOrVoid = await updateAlertUseCase(
         UpdateAlertParams(id: event.id, alert: event.alert));
     failureOrVoid.fold(
-      (failure) => emit(AlertsError(failure.errorMessage)),
+      (failure) => emit(AlertSavingFailure(failure.errorMessage)),
       (_) => emit(AlertUpdated()),
     );
   }
 
   Future<void> _onDeleteAlert(
       DeleteAlert event, Emitter<AlertsState> emit) async {
-    emit(AlertsLoading());
+    emit(AlertSavingLoading());
     final failureOrVoid = await deleteAlertUseCase(event.id);
     failureOrVoid.fold(
-      (failure) => emit(AlertsError(failure.errorMessage)),
+      (failure) => emit(AlertSavingFailure(failure.errorMessage)),
       (_) => emit(AlertDeleted()),
     );
   }
