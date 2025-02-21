@@ -96,3 +96,6 @@ class LoadAlertToEditEvent extends AlertFormEvent {
   @override
   List<Object> get props => [alert];
 }
+
+// NUEVO: Evento para limpiar el mensaje de error
+class ClearErrorMessageEvent extends AlertFormEvent {}

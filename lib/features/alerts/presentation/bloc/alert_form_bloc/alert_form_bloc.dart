@@ -23,6 +23,7 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
     on<NotificationsChangedEvent>(_onNotificationsChanged);
     on<LoadAlertToEditEvent>(_onLoadAlertToEdit); // NUEVO EVENTO
     on<SaveAlertFormEvent>(_onSaveAlert);
+    on<ClearErrorMessageEvent>(_onClearErrorMessage);
   }
 
   void _onInitialize(AlertInitialEvent event, Emitter<AlertFormState> emit) {
@@ -110,6 +111,44 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
 
   void _onSaveAlert(SaveAlertFormEvent event, Emitter<AlertFormState> emit) {
     final currentState = state;
+    // Validaciones obligatorias siempre
+    if (currentState.selectedBroker.trim().isEmpty ||
+        currentState.selectedSymbol.trim().isEmpty ||
+        currentState.selectedType == null ||
+        currentState.selectedActivation == null ||
+        currentState.selectedInterval == null) {
+      emit(state.copyWith(
+          errorMessage: "Complete todos los campos obligatorios."));
+      return;
+    }
+    if (currentState.selectedNotifications.isEmpty) {
+      emit(state.copyWith(
+          errorMessage: "Seleccione al menos una notificación."));
+      return;
+    }
+
+    // Validaciones condicionales para tipos que requieren condición y valor
+    final typesRequireCondition = [
+      AlertType.PRICE,
+      AlertType.PERCENTAGE,
+      AlertType.RSI,
+      AlertType.EMA,
+    ];
+    if (typesRequireCondition.contains(currentState.selectedType)) {
+      if (currentState.selectedCondition == null) {
+        emit(
+            state.copyWith(errorMessage: "El campo condición es obligatorio."));
+        return;
+      }
+      if (currentState.conditionValueController?.text.trim().isEmpty ?? true) {
+        emit(state.copyWith(
+            errorMessage: "El campo valor de condición es obligatorio."));
+        return;
+      }
+    }
+
+    // ...existing validations o reset de errorMessage si es necesario...
+
     final alert = Alert(
       id: currentState.editingAlertId,
       userId: 'currentUser',
@@ -141,6 +180,11 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
     } else {
       sl<AlertsBloc>().add(CreateAlert(alert));
     }
+  }
+
+  void _onClearErrorMessage(
+      ClearErrorMessageEvent event, Emitter<AlertFormState> emit) {
+    emit(state.copyWith(errorMessage: ''));
   }
 
   @override

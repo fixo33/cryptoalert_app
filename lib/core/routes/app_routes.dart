@@ -1,3 +1,4 @@
+import 'package:crypto_alert/main.dart';
 import 'package:flutter/material.dart';
 import 'package:crypto_alert/features/auth/presentation/pages/login_page.dart';
 import 'package:crypto_alert/features/auth/presentation/pages/signup_page.dart';
@@ -27,6 +28,8 @@ class Routes {
         return MaterialPageRoute(builder: (_) => const AlertsPage());
       case Routes.settings:
         return MaterialPageRoute(builder: (_) => const SettingsPage());
+      case Routes.main:
+        return MaterialPageRoute(builder: (_) => const MainPage());
       default:
         return MaterialPageRoute(
           builder: (_) => const Scaffold(
