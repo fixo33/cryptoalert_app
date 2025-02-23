@@ -61,6 +61,7 @@ dependencies:
   mockito: ^5.4.5
   test_cov_console: ^0.2.2
   bloc: ^9.0.0
+  dropdown_search: ^6.0.2
 
 dev_dependencies:
   flutter_test:

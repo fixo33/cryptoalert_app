@@ -111,44 +111,12 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
 
   void _onSaveAlert(SaveAlertFormEvent event, Emitter<AlertFormState> emit) {
     final currentState = state;
-    // Validaciones obligatorias siempre
-    if (currentState.selectedBroker.trim().isEmpty ||
-        currentState.selectedSymbol.trim().isEmpty ||
-        currentState.selectedType == null ||
-        currentState.selectedActivation == null ||
-        currentState.selectedInterval == null) {
-      emit(state.copyWith(
-          errorMessage: "Complete todos los campos obligatorios."));
+    final validationError = _validateForm(currentState);
+    if (validationError != null) {
+      emit(state.copyWith(errorMessage: validationError));
       return;
     }
-    if (currentState.selectedNotifications.isEmpty) {
-      emit(state.copyWith(
-          errorMessage: "Seleccione al menos una notificación."));
-      return;
-    }
-
-    // Validaciones condicionales para tipos que requieren condición y valor
-    final typesRequireCondition = [
-      AlertType.PRICE,
-      AlertType.PERCENTAGE,
-      AlertType.RSI,
-      AlertType.EMA,
-    ];
-    if (typesRequireCondition.contains(currentState.selectedType)) {
-      if (currentState.selectedCondition == null) {
-        emit(
-            state.copyWith(errorMessage: "El campo condición es obligatorio."));
-        return;
-      }
-      if (currentState.conditionValueController?.text.trim().isEmpty ?? true) {
-        emit(state.copyWith(
-            errorMessage: "El campo valor de condición es obligatorio."));
-        return;
-      }
-    }
-
-    // ...existing validations o reset de errorMessage si es necesario...
-
+    // ...existing código para crear y enviar Alert...
     final alert = Alert(
       id: currentState.editingAlertId,
       userId: 'currentUser',
@@ -173,13 +141,48 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       userCreated: null,
       userUpdated: null,
     );
-    // Si editingAlertId existe, actualizamos; sino, creamos
     if (currentState.editingAlertId != null) {
       sl<AlertsBloc>()
           .add(UpdateAlert(id: currentState.editingAlertId!, alert: alert));
     } else {
       sl<AlertsBloc>().add(CreateAlert(alert));
     }
+  }
+
+  String? _validateForm(AlertFormState state) {
+    if (state.selectedBroker.trim().isEmpty) {
+      return "Selecciona un broker.";
+    }
+    if (state.selectedSymbol.trim().isEmpty) {
+      return "Selecciona un simbolo.";
+    }
+    if (state.selectedType == null) {
+      return "Selecciona un tipo de alerta.";
+    }
+    if (state.selectedActivation == null) {
+      return "El campo Activación es obligatorio.";
+    }
+    if (state.selectedType != AlertType.PRICE && state.selectedInterval == null) {
+      return "Selecciona un intervalo.";
+    }
+    if (state.selectedNotifications.isEmpty) {
+      return "Seleccione al menos una notificación.";
+    }
+    const typesRequireCondition = [
+      AlertType.PRICE,
+      AlertType.PERCENTAGE,
+      AlertType.RSI,
+      AlertType.EMA,
+    ];
+    if (typesRequireCondition.contains(state.selectedType)) {
+      if (state.selectedCondition == null) {
+        return "Selecciona una condición.";
+      }
+      if (state.conditionValueController?.text.trim().isEmpty ?? true) {
+        return "Ingresa un valor para la condición.";
+      }
+    }
+    return null;
   }
 
   void _onClearErrorMessage(

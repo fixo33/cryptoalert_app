@@ -1,6 +1,7 @@
 import 'package:crypto_alert/core/network/error/exceptions.dart';
 import 'package:crypto_alert/core/network/error/failures.dart';
 import 'package:crypto_alert/data/models/auth_response.dart';
+import 'package:crypto_alert/data/models/user.dart';
 import 'package:crypto_alert/features/auth/data/data_sources/abstract_auth_api.dart';
 import 'package:crypto_alert/features/auth/domain/repositories/auth_repository.dart';
 import 'package:dartz/dartz.dart';
@@ -33,6 +34,18 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(ServerFailure(e.message, e.statusCode));
     } on CancelTokenException catch (e) {
       return Left(CancelTokenFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, User>> getSession() async {
+    try {
+      final result = await _authApi.getSession();
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    } catch (e) {
+      return Left(ServerFailure(e.toString(), null));
     }
   }
 }

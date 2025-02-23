@@ -77,8 +77,14 @@ extension AlertConditionTypeExtension on AlertConditionType {
         return 'upward percentage movement';
       case AlertConditionType.PERCENTAGE_MOVEMENT:
         return 'percentage movement';
-      default:
-        return '';
+      case AlertConditionType.PERCENTAGE_CHANGE:
+        return 'percentage change';
+      case AlertConditionType.PERCENTAGE_GOES_UP:
+        return 'percentage goes up';
+      case AlertConditionType.PERCENTAGE_GOES_DOWN:
+        return 'percentage goes down';
+      // default:
+      // return '';
     }
   }
 
@@ -102,10 +108,16 @@ extension AlertConditionTypeExtension on AlertConditionType {
         return 'Movimiento descendente';
       case AlertConditionType.UPWARD_PERCENTAGE_MOVEMENT:
         return 'Movimiento porcentual ascendente';
+      case AlertConditionType.PERCENTAGE_CHANGE:
+        return 'Cambio porcentual';
+      case AlertConditionType.PERCENTAGE_GOES_UP:
+        return 'Porcentaje sube';
+      case AlertConditionType.PERCENTAGE_GOES_DOWN:
+        return 'Porcentaje baja';
       case AlertConditionType.PERCENTAGE_MOVEMENT:
         return 'Movimiento porcentual';
-      default:
-        return '';
+      // default:
+      // return '';
     }
   }
 }

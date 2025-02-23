@@ -1,6 +1,7 @@
 import 'package:crypto_alert/core/network/dio_client.dart';
 import 'package:crypto_alert/core/network/error/exceptions.dart';
 import 'package:crypto_alert/data/models/auth_response.dart';
+import 'package:crypto_alert/data/models/user.dart';
 import 'package:crypto_alert/features/auth/data/data_sources/abstract_auth_api.dart';
 import 'package:dio/dio.dart';
 
@@ -18,7 +19,8 @@ class AuthImplApi extends AbstractAuthApi {
       );
       return AuthResponse.fromJson(response.data);
     } on DioException catch (e) {
-      throw ServerException(e.response?.data['message'], e.response?.statusCode);
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
     } on ServerException {
       rethrow;
     } catch (e) {
@@ -40,7 +42,23 @@ class AuthImplApi extends AbstractAuthApi {
       );
       return AuthResponse.fromJson(response.data);
     } on DioException catch (e) {
-      throw ServerException(e.response?.data['message'], e.response?.statusCode);
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
+    } on ServerException {
+      rethrow;
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+
+  @override
+  Future<User> getSession() async {
+    try {
+      final response = await _dioClient.dio.get('/auth/session');
+      return User.fromJson(response.data);
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
     } on ServerException {
       rethrow;
     } catch (e) {

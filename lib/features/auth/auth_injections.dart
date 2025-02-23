@@ -5,7 +5,9 @@ import 'package:crypto_alert/features/auth/data/data_sources/auth_impl_api.dart'
 import 'package:crypto_alert/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:crypto_alert/features/auth/domain/repositories/auth_repository.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/login_usecase.dart';
+import 'package:crypto_alert/features/auth/domain/usecases/get_session_usecase.dart'; // Agregada
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
 
 initAuthInjections() {
   sl.registerSingleton<AbstractAuthApi>(
@@ -17,13 +19,16 @@ initAuthInjections() {
   sl.registerSingleton<LoginUseCase>(
     LoginUseCase(sl<AuthRepository>()),
   );
-  // final authBloc = AuthBloc(); // Crea la instancia de AuthBloc
-  // sl.registerSingleton<AuthBloc>(authBloc);
-
-  // sl.registerFactory<AuthBloc>(() => AuthBloc());
-
-  // Blocs
+  // Registro de GetSessionUseCase
+  sl.registerLazySingleton<GetSessionUseCase>(
+    () => GetSessionUseCase(sl<AuthRepository>()),
+  );
+  // Inyección del AuthBloc con sus dependencias
   sl.registerLazySingleton<AuthBloc>(
-    () => AuthBloc(),
+    () => AuthBloc(
+      tokenRepository:
+          sl<TokenRepository>(), // Se asume que TokenRepository está registrado
+      getSessionUseCase: sl<GetSessionUseCase>(),
+    ),
   );
 }

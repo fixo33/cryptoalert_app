@@ -31,7 +31,8 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthBloc>(
-          create: (context) => sl<AuthBloc>(), // Usar la instancia de GetIt
+          create: (context) => sl<AuthBloc>()
+            ..add(AuthCheckRequested()), // Usar la instancia de GetIt
         ),
         BlocProvider<LoginBloc>(
           create: (context) => LoginBloc(loginUseCase: sl<LoginUseCase>()),

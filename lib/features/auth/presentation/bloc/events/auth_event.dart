@@ -16,3 +16,5 @@ class AuthLoggedIn extends AuthEvent {
 }
 
 class AuthLoggedOut extends AuthEvent {}
+
+class AuthCheckRequested extends AuthEvent {}
