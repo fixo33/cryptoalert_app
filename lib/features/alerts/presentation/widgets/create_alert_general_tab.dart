@@ -1,8 +1,11 @@
+import 'package:crypto_alert/core/di/injector.dart';
 import 'package:crypto_alert/core/styles/styles.dart';
 import 'package:crypto_alert/core/widgets/custom_dropdown_button_form_field.dart';
 import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
 import 'package:crypto_alert/core/widgets/custom_text_field.dart';
 import 'package:crypto_alert/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
+import 'package:crypto_alert/features/brokers/presentation/bloc/broker_select_options_cubit.dart';
+import 'package:crypto_alert/features/brokers/presentation/widgets/broker_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -81,24 +84,17 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
             children: [
               const Text('Broker', style: TextStyle(color: Colors.white)),
               const SizedBox(height: 5),
-              CustomDropdownButtonFormField<String>(
-                decoration: dropdownDecoration,
-                dropdownColor: const Color(0xFF424242),
-                value: selectedBroker,
-                items: ['Binance', 'Coinbase', 'Kraken', 'Bitfinex']
-                    .map((String value) => DropdownMenuItem<String>(
-                          value: value,
-                          child: Text(value,
-                              style: const TextStyle(color: Colors.white)),
-                        ))
-                    .toList(),
-                onChanged: (value) {
-                  if (value != null) {
+              BlocProvider<BrokerSelectOptionsCubit>(
+                create: (context) => sl<BrokerSelectOptionsCubit>(),
+                child: BrokerDropdown(
+                  selectedBroker: selectedBroker,
+                  onChanged: (broker) {
+                    // manejar la selección del broker
                     context
                         .read<AlertFormBloc>()
-                        .add(BrokerChangedEvent(value));
-                  }
-                },
+                        .add(BrokerChangedEvent(broker?.value ?? ''));
+                  },
+                ),
               ),
             ],
           );
