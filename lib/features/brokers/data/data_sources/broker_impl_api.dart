@@ -85,7 +85,7 @@ class BrokerImplApi implements AbstractBrokerApi {
   }
 
   @override
-  Future<String> getBrokerImageByName(String name) async {
+  String getBrokerImageByName(String name) {
     try {
       final baseUrl = _dioClient.dio.options.baseUrl;
       return '$baseUrl/brokers/name/$name/image';

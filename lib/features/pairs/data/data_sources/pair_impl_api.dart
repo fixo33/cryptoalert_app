@@ -1,0 +1,62 @@
+import 'package:crypto_alert/core/network/dio_client.dart';
+import 'package:crypto_alert/core/network/error/exceptions.dart';
+import 'package:crypto_alert/features/pairs/domain/models/pair.dart';
+import 'package:crypto_alert/features/pairs/data/data_sources/abstract_pair_api.dart';
+import 'package:dio/dio.dart';
+
+class PairImplApi implements AbstractPairApi {
+  final DioClient _dioClient;
+
+  PairImplApi(this._dioClient);
+
+  @override
+  Future<List<Pair>> findAllPairs() async {
+    try {
+      final response = await _dioClient.dio.get('/pairs');
+      return (response.data as List)
+          .map((pairJson) => Pair.fromJson(pairJson))
+          .toList();
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+
+  @override
+  Future<Pair> findPairById(String id) async {
+    try {
+      final response = await _dioClient.dio.get('/pairs/$id');
+      return Pair.fromJson(response.data);
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+
+  @override
+  Future<Pair> findPairByPair(String pairValue) async {
+    try {
+      final response = await _dioClient.dio.get('/pairs/pair/$pairValue');
+      return Pair.fromJson(response.data);
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+
+  @override
+  String getAssetImageByName(String assetName) {
+    try {
+      final baseUrl = _dioClient.dio.options.baseUrl;
+      return '$baseUrl/asset/bySymbol/$assetName/image';
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+}

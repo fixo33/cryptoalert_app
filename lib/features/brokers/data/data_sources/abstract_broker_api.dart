@@ -7,5 +7,5 @@ abstract class AbstractBrokerApi {
   Future<Broker> getBrokerByName(String name);
   Future<List<BrokerSelectOptionDto>> getBrokerSelectOptions();
   Future<String> getBrokerImageById(String id);
-  Future<String> getBrokerImageByName(String name);
+  String getBrokerImageByName(String name);
 }

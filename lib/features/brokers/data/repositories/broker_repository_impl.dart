@@ -65,7 +65,7 @@ class BrokerRepositoryImpl implements AbstractBrokerRepository {
   @override
   Future<Either<Failure, String>> getBrokerImageByName(String name) async {
     try {
-      final result = await _brokerApi.getBrokerImageByName(name);
+      final result = _brokerApi.getBrokerImageByName(name);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message, e.statusCode));
