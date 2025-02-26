@@ -54,7 +54,7 @@ class PairImplApi implements AbstractPairApi {
   String getAssetImageByName(String assetName) {
     try {
       final baseUrl = _dioClient.dio.options.baseUrl;
-      return '$baseUrl/asset/bySymbol/$assetName/image';
+      return '$baseUrl/assets/bySymbol/$assetName/image';
     } catch (e) {
       throw ServerException(e.toString(), null);
     }

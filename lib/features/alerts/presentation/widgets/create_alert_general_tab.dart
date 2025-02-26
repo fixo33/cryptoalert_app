@@ -6,6 +6,8 @@ import 'package:crypto_alert/core/widgets/custom_text_field.dart';
 import 'package:crypto_alert/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
 import 'package:crypto_alert/features/brokers/presentation/bloc/broker_select_options_cubit.dart';
 import 'package:crypto_alert/features/brokers/presentation/widgets/broker_dropdown.dart';
+import 'package:crypto_alert/features/pairs/presentation/bloc/pair_select_options_cubit.dart';
+import 'package:crypto_alert/features/pairs/presentation/widgets/pair_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -102,10 +104,6 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
   }
 
   Widget _buildSymbolsSection(AlertType? selectedType) {
-    final List<Map<String, String>> simbolos = [
-      {'symbol': 'BTCUSD', 'image': 'assets/images/btc.png'},
-      {'symbol': 'ETHUSD', 'image': 'assets/images/eth.png'},
-    ];
     final List<String> timeIntervals = [
       '1m',
       '3m',
@@ -134,39 +132,22 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: BlocSelector<AlertFormBloc, AlertFormState, String?>(
+              child: BlocProvider<PairSelectOptionsCubit>(
+                create: (context) => sl<PairSelectOptionsCubit>(),
+                child: BlocSelector<AlertFormBloc, AlertFormState, String?>(
                   selector: (state) => state.selectedSymbol,
                   builder: (context, selectedSymbol) {
-                    return CustomDropdownButtonFormField<String>(
-                      decoration: dropdownDecoration,
-                      dropdownColor: const Color(0xFF424242),
-                      value: selectedSymbol,
-                      items: simbolos.map((Map<String, String> value) {
-                        return DropdownMenuItem<String>(
-                          value: value['symbol']!,
-                          child: Row(
-                            children: [
-                              Image.asset(
-                                value['image']!,
-                                width: 24,
-                                height: 24,
-                              ),
-                              const SizedBox(width: 10),
-                              Text(value['symbol']!,
-                                  style: const TextStyle(color: Colors.white)),
-                            ],
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        if (value != null) {
-                          context
-                              .read<AlertFormBloc>()
-                              .add(SymbolChangedEvent(value));
-                        }
+                    return PairDropdown(
+                      selectedPair: selectedSymbol,
+                      onChanged: (pairDto) {
+                        context
+                            .read<AlertFormBloc>()
+                            .add(SymbolChangedEvent(pairDto?.pair.pair ?? ''));
                       },
                     );
-                  }),
+                  },
+                ),
+              ),
             ),
             if (selectedType != AlertType.PRICE) ...[
               const SizedBox(width: 10),
