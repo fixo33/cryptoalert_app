@@ -23,9 +23,9 @@ class AlertsPage extends StatelessWidget {
             type: 'Price',
             status: 'Active',
             condition: '> \$50,000',
-            image:
-                'https://www.criptonoticias.com/wp-content/uploads/2023/10/BC_Logo_.png' // New image parameter
-            ),
+            // image:
+            // 'https://www.criptonoticias.com/wp-content/uploads/2023/10/BC_Logo_.png' // New image parameter
+            image: "http://192.168.100.184:3000/assets/bySymbol/BTC/image"),
         'alert': Alert(
           id: '1',
           userId: 'currentUser',
@@ -58,7 +58,7 @@ class AlertsPage extends StatelessWidget {
             status: 'Active',
             condition: 'sube 5%',
             image:
-                'https://www.criptonoticias.com/wp-content/uploads/2023/10/BC_Logo_.png' // New image parameter
+                "http://192.168.100.184:3000/assets/bySymbol/BTC/image" // New image parameter
             )
       },
       {
@@ -71,7 +71,7 @@ class AlertsPage extends StatelessWidget {
             status: 'Active',
             condition: 'volumen 10x',
             image:
-                'https://www.criptonoticias.com/wp-content/uploads/2023/10/BC_Logo_.png' // New image parameter
+                "http://192.168.100.184:3000/assets/bySymbol/BTC/image" // New image parameter
             )
       },
       {
@@ -84,7 +84,7 @@ class AlertsPage extends StatelessWidget {
             status: 'Active',
             condition: '> 70',
             image:
-                'https://www.criptonoticias.com/wp-content/uploads/2023/10/BC_Logo_.png' // New image parameter
+                "http://192.168.100.184:3000/assets/bySymbol/BTC/image" // New image parameter
             )
       },
       {
@@ -97,10 +97,9 @@ class AlertsPage extends StatelessWidget {
             status: 'Active',
             condition: 'cruza hacia arriba',
             image:
-                'https://w7.pngwing.com/pngs/268/1013/png-transparent-ethereum-eth-hd-logo.png' // New image parameter
+                "http://192.168.100.184:3000/assets/bySymbol/ETH/image" // New image parameter
             )
       },
-      // ...agregar más ejemplos según las combinaciones de creación de alertas
     ];
 
     return Scaffold(

@@ -88,6 +88,20 @@ class SaveAlertFormEvent extends AlertFormEvent {
   List<Object> get props => [];
 }
 
+class DeleteAlertEvent extends AlertFormEvent {
+  const DeleteAlertEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
+class UpdateAlertEvent extends AlertFormEvent {
+  const UpdateAlertEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
 // NUEVO: Evento para cargar datos de alerta para edición.
 class LoadAlertToEditEvent extends AlertFormEvent {
   final Alert alert;
