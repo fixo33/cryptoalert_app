@@ -14,5 +14,3 @@ class GetSessionUseCase extends UseCase<User, NoParams> {
     return await authRepository.getSession();
   }
 }
-
-class NoParams {}

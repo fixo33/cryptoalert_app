@@ -1,5 +1,4 @@
 import 'package:crypto_alert/core/utils/usecases/usecase.dart';
-import 'package:crypto_alert/data/models/plan.dart';
 import 'package:crypto_alert/features/plans/domain/usecases/get_plans_usecases.dart';
 import 'package:crypto_alert/features/plans/presentation/bloc/plans_event.dart';
 import 'package:crypto_alert/features/plans/presentation/bloc/plans_state.dart';

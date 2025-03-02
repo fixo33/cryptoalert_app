@@ -29,4 +29,10 @@ class NavigatorService {
     return navigatorKey.currentState
         ?.popAndPushNamed(routeName, arguments: arguments);
   }
+
+   static Future<dynamic>? pushReplacementNamed(String routeName,
+    {dynamic arguments}) {
+      return navigatorKey.currentState
+      ?.pushReplacementNamed(routeName, arguments: arguments);
+    }
 }

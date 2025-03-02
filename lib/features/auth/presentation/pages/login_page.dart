@@ -21,20 +21,40 @@ class _LoginPageState extends State<LoginPage> {
   bool _keepMeLoggedIn = false;
 
   @override
+  void initState() {
+    super.initState();
+    // Verificar si el usuario ya está autenticado al iniciar la página
+    _checkAuthentication();
+  }
+
+  void _checkAuthentication() {
+    final authBloc = BlocProvider.of<AuthBloc>(context);
+    if (authBloc.state is Authenticated) {
+      // Si está autenticado, redirigir a la página principal
+      NavigatorService.pushReplacementNamed(Routes.main);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is Authenticated) {
-          if (ModalRoute.of(context)?.isCurrent ?? false) {
-            Future.microtask(() {
-              NavigatorService.pushNamed(Routes.main);
-            });
-          }
+          // No es necesario el ModalRoute check aquí, ya que _checkAuthentication se encarga de la redirección inicial
+          Future.microtask(() {
+            NavigatorService.pushNamedAndRemoveUntil(Routes.main);
+          });
         }
       },
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Login'),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () {
+              NavigatorService.pushNamedAndRemoveUntil(Routes.main);
+            },
+          ),
         ),
         body: Padding(
           padding: const EdgeInsets.all(16.0),

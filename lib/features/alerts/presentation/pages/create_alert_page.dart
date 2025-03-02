@@ -69,11 +69,11 @@ class CreateAlertPageState extends State<CreateAlertPage>
     return SafeArea(
       child: BlocListener<AlertFormBloc, AlertFormState>(
         listener: (context, state) {
-          if (state.errorMessage?.isNotEmpty ?? false) {
+          if (state.errorMessage.isNotEmpty) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  state.errorMessage!,
+                  state.errorMessage,
                   style: const TextStyle(color: Colors.white),
                 ),
                 backgroundColor: Colors.red,

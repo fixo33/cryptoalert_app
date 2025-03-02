@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:crypto_alert/core/utils/usecases/usecase.dart';
 import 'package:equatable/equatable.dart';
 import 'package:crypto_alert/data/models/auth_response.dart';
 import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';

@@ -50,7 +50,7 @@ class _PairDropdownState extends State<PairDropdown> {
             dropdownBuilder: _customDropDown,
             itemAsString: (item) => item.pair.pair,
             compareFn: (item, selectedItem) =>
-                item.pair.pair == selectedItem?.pair.pair,
+                item.pair.pair == selectedItem.pair.pair,
             decoratorProps: DropDownDecoratorProps(
               decoration: dropdownDecoration,
             ),
