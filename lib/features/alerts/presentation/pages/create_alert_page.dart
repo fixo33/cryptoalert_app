@@ -11,6 +11,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../widgets/create_alert_general_tab.dart';
 import '../widgets/create_alert_notifications_tab.dart';
 import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
+import 'package:crypto_alert/core/utils/snackbar_helper.dart';
 
 class CreateAlertPage extends StatefulWidget {
   final Alert? alert;
@@ -70,25 +71,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
       child: BlocListener<AlertFormBloc, AlertFormState>(
         listener: (context, state) {
           if (state.errorMessage.isNotEmpty) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  state.errorMessage,
-                  style: const TextStyle(color: Colors.white),
-                ),
-                backgroundColor: Colors.red,
-                behavior: SnackBarBehavior.floating,
-                margin: const EdgeInsets.all(16),
-                duration: const Duration(seconds: 3),
-                action: SnackBarAction(
-                  label: 'Cerrar',
-                  textColor: Colors.white,
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                  },
-                ),
-              ),
-            );
+            SnackbarHelper.showErrorSnackbar(context, state.errorMessage);
             // Limpiar el mensaje de error
             context.read<AlertFormBloc>().add(ClearErrorMessageEvent());
           }

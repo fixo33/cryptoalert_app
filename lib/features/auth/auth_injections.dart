@@ -6,7 +6,9 @@ import 'package:crypto_alert/features/auth/data/repositories/auth_repository_imp
 import 'package:crypto_alert/features/auth/domain/repositories/auth_repository.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/login_usecase.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/get_session_usecase.dart'; // Agregada
+import 'package:crypto_alert/features/auth/domain/usecases/register_usecase.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:crypto_alert/features/auth/presentation/bloc/blocs/signup_bloc.dart';
 import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
 
 initAuthInjections() {
@@ -31,4 +33,9 @@ initAuthInjections() {
       getSessionUseCase: sl<GetSessionUseCase>(),
     ),
   );
+  sl.registerSingleton<RegisterUseCase>(
+    RegisterUseCase(sl<AuthRepository>()),
+  );
+
+  sl.registerFactory(() => SignupBloc(registerUseCase: sl()));
 }

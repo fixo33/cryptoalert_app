@@ -37,17 +37,14 @@ class AuthImplApi extends AbstractAuthApi {
         data: {
           'email': email,
           'password': password,
-          'acceptedTerms': acceptedTerms,
+          'accepted_terms': acceptedTerms,
         },
       );
       return AuthResponse.fromJson(response.data);
     } on DioException catch (e) {
-      throw ServerException(
-          e.response?.data['message'], e.response?.statusCode);
-    } on ServerException {
-      rethrow;
-    } catch (e) {
-      throw ServerException(e.toString(), null);
+      throw ServerException(e.response?.data['message'] ?? 'Error de servidor',
+          e.response?.statusCode,
+          error: e.response?.data['error']);
     }
   }
 
