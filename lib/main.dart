@@ -1,4 +1,4 @@
-import 'package:crypto_alert/api/firebase_api.dart';
+import 'package:crypto_alert/core/service/firebase_service.dart';
 import 'package:crypto_alert/core/di/injector.dart';
 import 'package:crypto_alert/core/routes/app_routes.dart';
 import 'package:crypto_alert/core/theme/app_theme.dart';
@@ -19,9 +19,9 @@ import 'package:flutter_bloc/flutter_bloc.dart'; // Importar la nueva página de
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  await FirebaseApi().initNotifications();
   await setupDependencies();
+  await Firebase.initializeApp();
+  await sl<FirebaseService>().init();
   runApp(const MyApp());
 }
 

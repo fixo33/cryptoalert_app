@@ -3,6 +3,7 @@ import 'package:crypto_alert/core/network/error/exceptions.dart';
 import 'package:crypto_alert/data/models/auth_response.dart';
 import 'package:crypto_alert/data/models/user.dart';
 import 'package:crypto_alert/features/auth/data/data_sources/abstract_auth_api.dart';
+import 'package:crypto_alert/features/auth/domain/models/create_device_token_dto.dart';
 import 'package:dio/dio.dart';
 
 class AuthImplApi extends AbstractAuthApi {
@@ -56,6 +57,24 @@ class AuthImplApi extends AbstractAuthApi {
     } on DioException catch (e) {
       throw ServerException(
           e.response?.data['message'], e.response?.statusCode);
+    } on ServerException {
+      rethrow;
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+
+  @override
+  Future<void> registerDeviceToken(CreateDeviceTokenDto deviceTokenDto) async {
+    try {
+      await _dioClient.dio.post(
+        '/device-token/register',
+        data: deviceTokenDto.toJson(),
+      );
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'] ?? 'Error al registrar token',
+          e.response?.statusCode);
     } on ServerException {
       rethrow;
     } catch (e) {

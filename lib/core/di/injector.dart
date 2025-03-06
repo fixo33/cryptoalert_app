@@ -1,6 +1,8 @@
 // lib/core/di/injector.dart
+import 'package:crypto_alert/core/service/firebase_service.dart';
 import 'package:crypto_alert/features/alerts/alerts_injections.dart';
 import 'package:crypto_alert/features/auth/auth_injections.dart';
+import 'package:crypto_alert/features/auth/domain/usecases/register_firebase_token_usecase.dart';
 import 'package:crypto_alert/features/brokers/broker_injections.dart';
 import 'package:crypto_alert/features/pairs/pair_injections.dart';
 import 'package:crypto_alert/features/plans/plans_injections.dart';
@@ -25,6 +27,9 @@ setupDependencies() async {
   initBrokerInjections();
   initPairInjections();
   initSettingsInjections();
+
+  sl.registerLazySingleton<FirebaseService>(() => FirebaseService(
+      registerFirebaseTokenUseCase: sl<RegisterFirebaseTokenUseCase>()));
 }
 
 initSharedPrefsInjections() async {
