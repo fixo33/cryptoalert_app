@@ -1,43 +1,41 @@
 class PricingOption {
   final String id;
-  // final int duration;
-  final double monthly;
-  final double annually;
-  // final String type;
-  // final DateTime createdAt;
-  // final DateTime updatedAt;
+  final int duration;
+  final double price;
+  final String type; // e.g., 'monthly', 'annually', 'quarterly'
+  final DateTime createdAt;
+  final DateTime updatedAt;
 
   PricingOption({
     required this.id,
-    // required this.duration,
-    required this.monthly,
-    required this.annually,
-    // required this.type,
-    // required this.createdAt,
-    // required this.updatedAt,
+    required this.duration,
+    required this.price,
+    required this.type,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
   factory PricingOption.fromJson(Map<String, dynamic> json) {
     return PricingOption(
       id: json['_id'] as String,
-      // // duration: json['duration'] as int,
-      monthly: (json['monthly'] is int)
-          ? (json['monthly'] as int).toDouble()
-          : json['monthly'] as double,
-      annually: (json['annually'] is int)
-          ? (json['annually'] as int).toDouble()
-          : json['annually'] as double,
-      // type: json['type'] as String,
-      // // createdAt: DateTime.parse(json['createdAt'] as String),
-      // updatedAt: DateTime.parse(json['updatedAt'] as String),
+      duration: json['duration'] as int,
+      price: (json['price'] is int)
+          ? (json['price'] as int).toDouble()
+          : json['price'] as double,
+      type: json['type'] as String,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      updatedAt: DateTime.parse(json['updatedAt'] as String),
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       '_id': id,
-      'monthly': monthly,
-      'annually': annually,
+      'duration': duration,
+      'price': price,
+      'type': type,
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt.toIso8601String(),
     };
   }
 }

@@ -6,6 +6,8 @@ import 'package:crypto_alert/features/plans/data/repositories/plan_repository_im
 import 'package:crypto_alert/features/plans/domain/repositories/plan_repository.dart';
 import 'package:crypto_alert/features/plans/domain/usecases/get_plans_usecases.dart';
 import 'package:crypto_alert/features/plans/presentation/bloc/plans_bloc.dart';
+import 'package:crypto_alert/features/subscriptions/domain/usecases/change_plan_usecase.dart';
+import 'package:crypto_alert/features/subscriptions/domain/usecases/get_current_subscription_usecase.dart';
 
 initPlanInjections() {
   // Register the PlanRepository as a singleton in the injector
@@ -14,5 +16,9 @@ initPlanInjections() {
       PlanRepositoryImpl(sl<AbstractPlanApi>()));
 
   sl.registerFactory(() => GetPlansUseCase(sl<PlanRepository>()));
-  sl.registerFactory(() => PlansBloc(getPlansUseCase: sl<GetPlansUseCase>()));
+  sl.registerFactory(() => PlansBloc(
+        getPlansUseCase: sl<GetPlansUseCase>(),
+        getCurrentSubscriptionUseCase: sl<GetCurrentSubscriptionUseCase>(),
+        changePlanUseCase: sl<ChangePlanUseCase>(),
+      ));
 }

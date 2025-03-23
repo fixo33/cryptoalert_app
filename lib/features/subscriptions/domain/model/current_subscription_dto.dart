@@ -34,7 +34,7 @@ class PopulatedSubscription {
       id: json['_id'] as String,
       userId: json['userId'] as String,
       plan: Plan.fromJson(
-          json['plan'] as Map<String, dynamic>), // se utiliza Plan.fromJson
+          json['planId'] as Map<String, dynamic>), // se utiliza Plan.fromJson
       currentMonth: json['currentMonth'] as String,
       alertLimit: json['alertLimit'] as int,
       notificationLimit: json['notificationLimit'] as int,
@@ -51,7 +51,7 @@ class PopulatedSubscription {
     return {
       '_id': id,
       'userId': userId,
-      'plan': plan.toJson(), // serialización de Plan
+      'planId': plan.toJson(), // serialización de Plan
       'currentMonth': currentMonth,
       'alertLimit': alertLimit,
       'notificationLimit': notificationLimit,

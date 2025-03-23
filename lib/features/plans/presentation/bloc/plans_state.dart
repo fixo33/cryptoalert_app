@@ -17,11 +17,16 @@ class PlansLoaded extends PlansState {
   final List<Plan> plans;
   final CurrentSubscriptionDto?
       currentSubscription; // null => usuario no logueado o sin suscripción
+  final String? message; // mensaje opcional de éxito o error
 
-  const PlansLoaded(this.plans, {this.currentSubscription});
+  const PlansLoaded(
+    this.plans, {
+    this.currentSubscription,
+    this.message,
+  });
 
   @override
-  List<Object?> get props => [plans, currentSubscription];
+  List<Object?> get props => [plans, currentSubscription, message];
 }
 
 class PlansError extends PlansState {

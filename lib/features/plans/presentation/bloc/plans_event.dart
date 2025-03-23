@@ -8,3 +8,18 @@ abstract class PlansEvent extends Equatable {
 }
 
 class LoadPlans extends PlansEvent {}
+
+class ChangePlan extends PlansEvent {
+  final String newPlanId;
+  final String pricingId;
+  final String paymentMethod;
+
+  const ChangePlan({
+    required this.newPlanId,
+    required this.pricingId,
+    required this.paymentMethod,
+  });
+
+  @override
+  List<Object> get props => [newPlanId, pricingId, paymentMethod];
+}
