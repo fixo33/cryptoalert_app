@@ -27,8 +27,8 @@ class EmailNotificationBloc
 
     result.fold(
       (failure) => emit(EmailNotificationError(
-          message:
-              failure.message ?? 'Error al obtener los datos del usuario')),
+          message: failure.firstMessage ??
+              'Error al obtener los datos del usuario')),
       (user) => emit(UserSessionLoaded(user: user)),
     );
   }
@@ -42,7 +42,7 @@ class EmailNotificationBloc
 
     result.fold(
       (failure) => emit(EmailNotificationError(
-          message: failure.message ?? 'Error al enviar email de prueba')),
+          message: failure.firstMessage ?? 'Error al enviar email de prueba')),
       (_) => emit(EmailNotificationSendSuccess()),
     );
   }

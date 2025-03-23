@@ -29,14 +29,49 @@ class _PlansPageState extends State<PlansPage> {
               return Center(child: Text('Error: ${state.message}'));
             } else if (state is PlansLoaded) {
               final plans = state.plans;
+              final subscription = state.currentSubscription;
               return ListView.builder(
                 itemCount: plans.length,
                 itemBuilder: (context, index) {
                   final plan = plans[index];
+                  final isCurrentPlan = subscription != null &&
+                      subscription.subscription.plan.name ==
+                          plan.name; // Compara por identificador o nombre
+                  String buttonText = 'Elegir';
+                  VoidCallback? onPressed;
+
+                  if (subscription != null) {
+                    if (isCurrentPlan) {
+                      if (subscription.isActive) {
+                        buttonText = 'Suscrito';
+                        onPressed = null;
+                      } else {
+                        buttonText = 'Renovar';
+                        onPressed = () {
+                          // Lógica para renovar el plan
+                        };
+                      }
+                    } else {
+                      buttonText = 'Cambiar';
+                      onPressed = () {
+                        // Lógica para cambiar de plan
+                      };
+                    }
+                  } else {
+                    buttonText = 'Elegir';
+                    onPressed = () {
+                      // Lógica para elegir plan
+                    };
+                  }
+
                   return ListTile(
                     title: Text(plan.name),
                     subtitle: Text(
                         'Alerts: ${plan.alertLimit}, Notifications: ${plan.notificationLimit}'),
+                    trailing: ElevatedButton(
+                      onPressed: onPressed,
+                      child: Text(buttonText),
+                    ),
                   );
                 },
               );

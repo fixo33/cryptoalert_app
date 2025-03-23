@@ -30,4 +30,16 @@ class Plan {
       createdAt: DateTime.parse(json['createdAt'] as String),
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'alertLimit': alertLimit,
+      'notificationLimit': notificationLimit,
+      'pricing': pricing.toJson(),
+      'public': isPublic,
+      'features': features,
+      'createdAt': createdAt.toIso8601String(),
+    };
+  }
 }

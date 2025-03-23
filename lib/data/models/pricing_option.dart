@@ -32,4 +32,12 @@ class PricingOption {
       // updatedAt: DateTime.parse(json['updatedAt'] as String),
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      '_id': id,
+      'monthly': monthly,
+      'annually': annually,
+    };
+  }
 }
