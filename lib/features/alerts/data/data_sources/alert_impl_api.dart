@@ -2,6 +2,7 @@ import 'package:crypto_alert/core/network/dio_client.dart';
 import 'package:crypto_alert/core/network/error/exceptions.dart';
 import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
 import 'package:crypto_alert/features/alerts/data/data_sources/abstract_alert_api.dart';
+import 'package:crypto_alert/shared/domain/models/data_request_params.dart';
 import 'package:dio/dio.dart';
 
 class AlertImplApi implements AbstractAlertApi {
@@ -17,7 +18,8 @@ class AlertImplApi implements AbstractAlertApi {
         data: alert.toJson(),
       );
     } on DioException catch (e) {
-      throw ServerException(e.response?.data['message'], e.response?.statusCode);
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
     } on ServerException {
       rethrow;
     } catch (e) {
@@ -33,7 +35,8 @@ class AlertImplApi implements AbstractAlertApi {
           .map((alert) => Alert.fromJson(alert))
           .toList();
     } on DioException catch (e) {
-      throw ServerException(e.response?.data['message'], e.response?.statusCode);
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
     } on ServerException {
       rethrow;
     } catch (e) {
@@ -47,7 +50,8 @@ class AlertImplApi implements AbstractAlertApi {
       final response = await _dioClient.dio.get('/alerts/$id');
       return Alert.fromJson(response.data);
     } on DioException catch (e) {
-      throw ServerException(e.response?.data['message'], e.response?.statusCode);
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
     } on ServerException {
       rethrow;
     } catch (e) {
@@ -63,7 +67,8 @@ class AlertImplApi implements AbstractAlertApi {
         data: alert.toJson(),
       );
     } on DioException catch (e) {
-      throw ServerException(e.response?.data['message'], e.response?.statusCode);
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
     } on ServerException {
       rethrow;
     } catch (e) {
@@ -76,9 +81,69 @@ class AlertImplApi implements AbstractAlertApi {
     try {
       await _dioClient.dio.delete('/alerts/$id');
     } on DioException catch (e) {
-      throw ServerException(e.response?.data['message'], e.response?.statusCode);
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
     } on ServerException {
       rethrow;
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+
+  @override
+  Future<PageListResponseDto<Alert>> getUserActiveAlertsPaginated(
+      PaginationQueryDto paginationQueryDto) async {
+    try {
+      final response = await _dioClient.dio.get(
+        '/alerts/active',
+        queryParameters: {
+          'page': paginationQueryDto.page,
+          'limit': paginationQueryDto.limit,
+        },
+      );
+      final alerts = (response.data['data'] as List)
+          .map((alert) => Alert.fromJson(alert))
+          .toList();
+      return PageListResponseDto<Alert>(
+        data: alerts,
+        total: response.data['total'],
+        page: response.data['page'],
+        limit: response.data['limit'],
+        totalPages: response.data['totalPages'],
+      );
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+
+  @override
+  Future<PageListResponseDto<Alert>> getUserHistoryAlertsPaginated(
+      PaginationQueryDto paginationQueryDto) async {
+    try {
+      final response = await _dioClient.dio.get(
+        '/alerts/history',
+        queryParameters: {
+          // 'userId': paginationQueryDto.userId,
+          'page': paginationQueryDto.page,
+          'limit': paginationQueryDto.limit,
+        },
+      );
+      final alerts = (response.data['data'] as List)
+          .map((alert) => Alert.fromJson(alert))
+          .toList();
+      return PageListResponseDto<Alert>(
+        data: alerts,
+        total: response.data['total'],
+        page: response.data['page'],
+        limit: response.data['limit'],
+        totalPages: response.data['totalPages'],
+      );
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
     } catch (e) {
       throw ServerException(e.toString(), null);
     }

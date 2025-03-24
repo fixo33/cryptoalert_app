@@ -13,3 +13,33 @@ class DataRequestParams<T> {
     this.filter,
   });
 }
+
+class PageListResponseDto<T> {
+  final List<T> data;
+  final int total;
+  final int page;
+  final int limit;
+  final int totalPages;
+
+  PageListResponseDto({
+    required this.data,
+    required this.total,
+    required this.page,
+    required this.limit,
+    required this.totalPages,
+  });
+}
+
+class PaginationQueryDto {
+  final int page;
+  final int limit;
+  final String sortBy;
+  final String direction;
+
+  PaginationQueryDto({
+    this.page = 1,
+    this.limit = 10,
+    this.sortBy = 'createdAt',
+    this.direction = 'desc',
+  });
+}

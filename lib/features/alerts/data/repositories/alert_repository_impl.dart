@@ -3,6 +3,7 @@ import 'package:crypto_alert/core/network/error/failures.dart';
 import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
 import 'package:crypto_alert/features/alerts/data/data_sources/abstract_alert_api.dart';
 import 'package:crypto_alert/features/alerts/domain/repositories/abstract_alert_repository.dart';
+import 'package:crypto_alert/shared/domain/models/data_request_params.dart';
 import 'package:dartz/dartz.dart';
 
 class AlertRepositoryImpl implements AbstractAlertRepository {
@@ -55,6 +56,32 @@ class AlertRepositoryImpl implements AbstractAlertRepository {
     try {
       await _alertApi.deleteAlert(id);
       return const Right(null);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PageListResponseDto<Alert>>>
+      getUserActiveAlertsPaginated(
+          PaginationQueryDto paginationQueryDto) async {
+    try {
+      final response =
+          await _alertApi.getUserActiveAlertsPaginated(paginationQueryDto);
+      return Right(response);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PageListResponseDto<Alert>>>
+      getUserHistoryAlertsPaginated(
+          PaginationQueryDto paginationQueryDto) async {
+    try {
+      final response =
+          await _alertApi.getUserHistoryAlertsPaginated(paginationQueryDto);
+      return Right(response);
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message, e.statusCode));
     }

@@ -16,6 +16,8 @@ import 'package:crypto_alert/features/alerts/presentation/pages/alerts_page.dart
 import 'package:crypto_alert/features/settings/presentation/pages/settings_page.dart'; // Importar la nueva página de configuración
 import 'package:crypto_alert/features/menu/presentation/pages/menu_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart'; // Importar la nueva página de menú
+import 'package:crypto_alert/features/alerts/domain/usecases/get_user_active_alerts_paginated_usecase.dart';
+import 'package:crypto_alert/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_bloc.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,6 +47,13 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<AlertsBloc>(
           create: (context) => sl<AlertsBloc>(),
+        ),
+        // Inyección del ActiveAlertsBloc
+        BlocProvider<ActiveAlertsBloc>(
+          create: (context) => ActiveAlertsBloc(
+            getUserActiveAlertsPaginatedUseCase:
+                sl<GetUserActiveAlertsPaginatedUseCase>(),
+          ),
         ),
       ],
       child: MaterialApp(

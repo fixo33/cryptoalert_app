@@ -7,149 +7,129 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'create_alert_page.dart'; // Importar la nueva página de creación de alerta
 import '../widgets/alert_list_item.dart'; // Import the new widget
 import '../../domain/models/alert_details.dart'; // Import the new AlertDetails class
+import 'package:crypto_alert/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_bloc.dart';
+import 'package:crypto_alert/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_event.dart';
+import 'package:crypto_alert/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_state.dart';
 
-class AlertsPage extends StatelessWidget {
+class AlertsPage extends StatefulWidget {
   const AlertsPage({super.key});
+  @override
+  State<AlertsPage> createState() => _AlertsPageState();
+}
+
+class _AlertsPageState extends State<AlertsPage> {
+  final ScrollController _scrollController = ScrollController();
+  late ActiveAlertsBloc _activeAlertsBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _activeAlertsBloc = BlocProvider.of<ActiveAlertsBloc>(context);
+    _activeAlertsBloc.add(LoadActiveAlerts());
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 100) {
+        final state = _activeAlertsBloc.state;
+        if (state is ActiveAlertsLoaded && !state.hasReachedMax) {
+          _activeAlertsBloc
+              .add(LoadMoreActiveAlerts(page: state.currentPage + 1));
+        }
+      }
+    });
+  }
+
+  Future<void> _onRefresh() async {
+    _activeAlertsBloc.add(RefreshActiveAlerts());
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> alertExamples = [
-      {
-        'title': 'Alerta de Precio',
-        'description': 'BTCUSD > \$50,000',
-        'alertDetails': AlertDetails(
-            symbol: 'BTCUSD',
-            interval: '1h',
-            type: 'Price',
-            status: 'Active',
-            condition: '> \$50,000',
-            // image:
-            // 'https://www.criptonoticias.com/wp-content/uploads/2023/10/BC_Logo_.png' // New image parameter
-            image: "http://192.168.100.184:3000/assets/bySymbol/BTC/image"),
-        'alert': Alert(
-          id: '1',
-          userId: 'currentUser',
-          alertType: AlertType.PRICE,
-          notifications: [NotificationType.PUSH],
-          brokerName: 'Binance',
-          symbol: 'BTCUSD',
-          alertCondition:
-              AlertConditionType.CROSS_UP, // Reemplazar según definición
-          indicatorValue: 0,
-          conditionValue: 50000,
-          conditionValue2: 0,
-          interval: '1h',
-          volumeMultiplier: '5x',
-          cooldown: null,
-          note: null,
-          createdAt: DateTime.now(),
-          updatedAt: DateTime.now(),
-          userCreated: null,
-          userUpdated: null,
-        ),
-      },
-      {
-        'title': 'Alerta de Porcentaje',
-        'description': 'ETHUSD sube 5% en 1h',
-        'alertDetails': AlertDetails(
-            symbol: 'ETHUSD',
-            interval: '1h',
-            type: 'Percentage',
-            status: 'Active',
-            condition: 'sube 5%',
-            image:
-                "http://192.168.100.184:3000/assets/bySymbol/BTC/image" // New image parameter
-            )
-      },
-      {
-        'title': 'Alerta de Volumen',
-        'description': 'BTCUSD volumen 10x',
-        'alertDetails': AlertDetails(
-            symbol: 'BTCUSD',
-            interval: '1h',
-            type: 'Volume',
-            status: 'Active',
-            condition: 'volumen 10x',
-            image:
-                "http://192.168.100.184:3000/assets/bySymbol/BTC/image" // New image parameter
-            )
-      },
-      {
-        'title': 'Alerta de RSI',
-        'description': 'RSI de BTCUSD > 70',
-        'alertDetails': AlertDetails(
-            symbol: 'BTCUSD',
-            interval: '1h',
-            type: 'RSI',
-            status: 'Active',
-            condition: '> 70',
-            image:
-                "http://192.168.100.184:3000/assets/bySymbol/BTC/image" // New image parameter
-            )
-      },
-      {
-        'title': 'Alerta de EMA',
-        'description': 'EMA de ETHUSD cruza hacia arriba',
-        'alertDetails': AlertDetails(
-            symbol: 'ETHUSD',
-            interval: '1h',
-            type: 'EMA',
-            status: 'Active',
-            condition: 'cruza hacia arriba',
-            image:
-                "http://192.168.100.184:3000/assets/bySymbol/ETH/image" // New image parameter
-            )
-      },
-    ];
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Alertas'),
+        title: const Text('Alertas Activas'),
         actions: <Widget>[
-          BlocBuilder<AuthBloc, AuthState>(builder: (context, state) {
-            print('AuthState: $state');
-            return state is Unauthenticated || state is AuthInitial
-                ? TextButton(
-                    onPressed: () {
+          BlocBuilder<AuthBloc, dynamic>(
+            builder: (context, state) {
+              return ((state is Unauthenticated) || (state is AuthInitial))
+                  ? TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const LoginPage()),
+                        );
+                      },
+                      child: Text(
+                        'Login',
+                        style: TextStyle(
+                          color: Theme.of(context).brightness == Brightness.dark
+                              ? Colors.white
+                              : Colors.grey,
+                        ),
+                      ),
+                    )
+                  : Container();
+            },
+          ),
+        ],
+      ),
+      body: BlocBuilder<ActiveAlertsBloc, ActiveAlertsState>(
+        builder: (context, state) {
+          if (state is ActiveAlertsLoading) {
+            return const Center(child: CircularProgressIndicator());
+          } else if (state is ActiveAlertsError) {
+            return Center(child: Text(state.message));
+          } else if (state is ActiveAlertsLoaded) {
+            final alerts = state.alerts;
+            return RefreshIndicator(
+              onRefresh: _onRefresh,
+              child: ListView.builder(
+                controller: _scrollController,
+                itemCount: alerts.length + 1,
+                itemBuilder: (context, index) {
+                  if (index >= alerts.length) {
+                    return state.hasReachedMax
+                        ? const SizedBox.shrink()
+                        : const Padding(
+                            padding: EdgeInsets.all(8.0),
+                            child: Center(child: CircularProgressIndicator()),
+                          );
+                  }
+                  final alert = alerts[index];
+                  final alertDetails = AlertDetails(
+                    symbol: alert.symbol,
+                    interval: alert.interval ?? '',
+                    type: alert.alertType.toString().split('.').last,
+                    status: 'Active',
+                    condition: alert.alertCondition.toString().split('.').last,
+                    image:
+                        "http://192.168.100.184:3000/assets/bySymbol/${alert.symbol}/image",
+                  );
+                  return AlertListItem(
+                    title: alertDetails.symbol,
+                    description: 'Detalle de alerta',
+                    alertDetails: alertDetails,
+                    onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => const LoginPage()),
+                          builder: (context) =>
+                              CreateAlertPage.builder(context, alert: alert),
+                        ),
                       );
                     },
-                    child: Text(
-                      'Login',
-                      style: TextStyle(
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? Colors.white
-                            : Colors.grey,
-                      ),
-                    ),
-                  )
-                : Container();
-          }),
-        ],
-      ),
-      body: ListView.builder(
-        itemCount: alertExamples.length,
-        itemBuilder: (context, index) {
-          return AlertListItem(
-            title: alertExamples[index]['title']!,
-            description: alertExamples[index]['description']!,
-            alertDetails: alertExamples[index]['alertDetails']
-                as AlertDetails, // Pass the AlertDetails object
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => CreateAlertPage.builder(
-                    context,
-                    alert: alertExamples[index]['alert'] as Alert,
-                  ),
-                ),
-              );
-            },
-          );
+                  );
+                },
+              ),
+            );
+          }
+          return const SizedBox.shrink();
         },
       ),
       floatingActionButton: FloatingActionButton(
