@@ -5,6 +5,7 @@ import 'package:crypto_alert/features/auth/presentation/pages/signup_page.dart';
 import 'package:crypto_alert/features/reset_password/presentation/pages/reset_password_page.dart';
 import 'package:crypto_alert/features/alerts/presentation/pages/alerts_page.dart';
 import 'package:crypto_alert/features/settings/presentation/pages/settings_page.dart';
+import 'package:crypto_alert/features/contact/presentation/pages/contact_us_page.dart';
 // Importar las demás páginas según corresponda
 
 class Routes {
@@ -14,6 +15,7 @@ class Routes {
   static const String alerts = '/alerts';
   static const String settings = '/settings';
   static const String main = '/'; // Ruta principal
+  static const String contact = '/contact'; // Nueva ruta para Contact Us
   // Agregar más rutas según se necesite
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
@@ -30,6 +32,8 @@ class Routes {
         return MaterialPageRoute(builder: (_) => const SettingsPage());
       case Routes.main:
         return MaterialPageRoute(builder: (_) => const MainPage());
+      case Routes.contact:
+        return MaterialPageRoute(builder: (_) => const ContactUsPage());
       default:
         return MaterialPageRoute(
           builder: (_) => const Scaffold(

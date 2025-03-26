@@ -9,6 +9,8 @@ import 'package:crypto_alert/features/auth/domain/usecases/register_usecase.dart
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/login_bloc.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/signup_bloc.dart';
+import 'package:crypto_alert/features/contact/domain/usecases/send_contact_email_usecase.dart';
+import 'package:crypto_alert/features/contact/presentation/blocs/contact_bloc.dart';
 import 'package:crypto_alert/features/history/presentation/pages/history_alert_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -54,6 +56,10 @@ class MyApp extends StatelessWidget {
             getUserActiveAlertsPaginatedUseCase:
                 sl<GetUserActiveAlertsPaginatedUseCase>(),
           ),
+        ),
+        BlocProvider<ContactBloc>(
+          create: (context) => ContactBloc(
+              sendContactEmailUseCase: sl<SendContactEmailUseCase>()),
         ),
       ],
       child: MaterialApp(

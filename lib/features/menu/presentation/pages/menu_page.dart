@@ -1,3 +1,6 @@
+import 'package:crypto_alert/core/routes/app_routes.dart';
+import 'package:crypto_alert/core/utils/navigator_service.dart';
+import 'package:crypto_alert/features/contact/presentation/pages/contact_us_page.dart';
 import 'package:crypto_alert/features/plans/presentation/pages/plans_page.dart';
 import 'package:flutter/material.dart';
 
@@ -22,19 +25,21 @@ class MenuPage extends StatelessWidget {
             },
           ),
           ListTile(
-            title: Text('FAQ'),
+            title: const Text('FAQ'),
             onTap: null, // Añadir funcionalidad de navegación si es necesario
           ),
           ListTile(
-            title: Text('Contact Us'),
+            title: const Text('Contact Us'),
+            onTap: () {
+              NavigatorService.pushNamed(Routes.contact);
+            },
+          ),
+          ListTile(
+            title: const Text('Terms of Service'),
             onTap: null, // Añadir funcionalidad de navegación si es necesario
           ),
           ListTile(
-            title: Text('Terms of Service'),
-            onTap: null, // Añadir funcionalidad de navegación si es necesario
-          ),
-          ListTile(
-            title: Text('Privacy Policy'),
+            title: const Text('Privacy Policy'),
             onTap: null, // Añadir funcionalidad de navegación si es necesario
           ),
         ],
