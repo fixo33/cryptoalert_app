@@ -57,10 +57,10 @@ class MyApp extends StatelessWidget {
                 sl<GetUserActiveAlertsPaginatedUseCase>(),
           ),
         ),
-        BlocProvider<ContactBloc>(
+        /* BlocProvider<ContactBloc>(
           create: (context) => ContactBloc(
               sendContactEmailUseCase: sl<SendContactEmailUseCase>()),
-        ),
+        ), */
       ],
       child: MaterialApp(
         title: 'Crypto Alert',
