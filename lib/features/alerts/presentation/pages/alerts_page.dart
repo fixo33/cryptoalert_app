@@ -108,8 +108,7 @@ class _AlertsPageState extends State<AlertsPage> {
                     type: alert.alertType.toString().split('.').last,
                     status: 'Active',
                     condition: alert.alertCondition.toString().split('.').last,
-                    image:
-                        "http://192.168.100.184:3000/assets/bySymbol/${alert.symbol}/image",
+                    image: alert.baseImageUrl,
                   );
                   return AlertListItem(
                     title: alertDetails.symbol,

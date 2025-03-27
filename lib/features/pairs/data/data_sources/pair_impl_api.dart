@@ -6,8 +6,9 @@ import 'package:dio/dio.dart';
 
 class PairImplApi implements AbstractPairApi {
   final DioClient _dioClient;
+  final String baseUrl;
 
-  PairImplApi(this._dioClient);
+  PairImplApi(this._dioClient) : baseUrl = _dioClient.dio.options.baseUrl;
 
   @override
   Future<List<Pair>> findAllPairs() async {
@@ -53,10 +54,20 @@ class PairImplApi implements AbstractPairApi {
   @override
   String getAssetImageByName(String assetName) {
     try {
-      final baseUrl = _dioClient.dio.options.baseUrl;
       return '$baseUrl/assets/bySymbol/$assetName/image';
     } catch (e) {
       throw ServerException(e.toString(), null);
     }
+  }
+
+  // Implementación de los nuevos métodos para endpoints de imágenes
+  @override
+  Future<String> getBaseImageByPair(String pair) async {
+    return '$baseUrl/pairs/base-image/$pair';
+  }
+
+  @override
+  Future<String> getQuoteImageByPair(String pair) async {
+    return '$baseUrl/pairs/quote-image/$pair';
   }
 }

@@ -49,4 +49,24 @@ class PairRepositoryImpl implements AbstractPairRepository {
       return Left(ServerFailure(e.message, e.statusCode));
     }
   }
+
+  @override
+  Future<Either<Failure, String>> getBaseImageByPair(String pair) async {
+    try {
+      final result = await _pairApi.getBaseImageByPair(pair);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> getQuoteImageByPair(String pair) async {
+    try {
+      final result = await _pairApi.getQuoteImageByPair(pair);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
 }

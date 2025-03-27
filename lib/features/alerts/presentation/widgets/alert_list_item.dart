@@ -32,6 +32,13 @@ class AlertListItem extends StatelessWidget {
                   alertDetails.image, // Use the image from AlertDetails
                   width: 22,
                   height: 22,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      height: 22,
+                      width: 22,
+                      color: Colors.grey, // o una imagen por defecto
+                    );
+                  },
                 ),
                 _buildDot(),
                 Text(alertDetails.symbol),

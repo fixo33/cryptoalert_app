@@ -1,4 +1,5 @@
 import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
+import 'package:crypto_alert/features/alerts/domain/models/alert_with_images_dto.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class ActiveAlertsState extends Equatable {
@@ -12,7 +13,7 @@ class ActiveAlertsInitial extends ActiveAlertsState {}
 class ActiveAlertsLoading extends ActiveAlertsState {}
 
 class ActiveAlertsLoaded extends ActiveAlertsState {
-  final List<Alert> alerts;
+  final List<AlertWithImagesDto> alerts;
   final int currentPage;
   final bool hasReachedMax;
 
@@ -23,7 +24,7 @@ class ActiveAlertsLoaded extends ActiveAlertsState {
   });
 
   ActiveAlertsLoaded copyWith({
-    List<Alert>? alerts,
+    List<AlertWithImagesDto>? alerts,
     int? currentPage,
     bool? hasReachedMax,
   }) {

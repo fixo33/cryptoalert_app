@@ -5,4 +5,8 @@ abstract class AbstractPairApi {
   Future<Pair> findPairById(String id);
   Future<Pair> findPairByPair(String pairValue);
   String getAssetImageByName(String assetName);
+
+  // Nuevos métodos para los endpoints de imágenes
+  Future<String> getBaseImageByPair(String pair);
+  Future<String> getQuoteImageByPair(String pair);
 }

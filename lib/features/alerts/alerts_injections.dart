@@ -28,8 +28,8 @@ initAlertInjections() {
       () => DeleteAlertUseCase(sl<AbstractAlertRepository>()));
   sl.registerLazySingleton<UpdateAlertUseCase>(
       () => UpdateAlertUseCase(sl<AbstractAlertRepository>()));
-  sl.registerLazySingleton<GetUserActiveAlertsPaginatedUseCase>(
-      () => GetUserActiveAlertsPaginatedUseCase(sl<AbstractAlertRepository>()));
+  sl.registerLazySingleton<GetUserActiveAlertsPaginatedUseCase>(() =>
+      GetUserActiveAlertsPaginatedUseCase(sl<AbstractAlertRepository>(), sl()));
 
   sl.registerFactory<AlertFormBloc>(() => AlertFormBloc());
 

@@ -83,8 +83,6 @@ extension AlertConditionTypeExtension on AlertConditionType {
         return 'percentage goes up';
       case AlertConditionType.PERCENTAGE_GOES_DOWN:
         return 'percentage goes down';
-      // default:
-      // return '';
     }
   }
 
@@ -116,8 +114,6 @@ extension AlertConditionTypeExtension on AlertConditionType {
         return 'Porcentaje baja';
       case AlertConditionType.PERCENTAGE_MOVEMENT:
         return 'Movimiento porcentual';
-      // default:
-      // return '';
     }
   }
 }
@@ -129,6 +125,25 @@ enum NotificationType {
   WEBHOOK,
   TELEGRAM,
   SLACK,
+}
+
+extension NotificationTypeExtension on NotificationType {
+  String get key {
+    switch (this) {
+      case NotificationType.PUSH:
+        return 'push';
+      case NotificationType.EMAIL:
+        return 'email';
+      case NotificationType.SMS:
+        return 'sms';
+      case NotificationType.WEBHOOK:
+        return 'webhook';
+      case NotificationType.TELEGRAM:
+        return 'telegram';
+      case NotificationType.SLACK:
+        return 'slack';
+    }
+  }
 }
 
 Map<AlertType, List<AlertConditionType>> alertTypeConditionMap = {

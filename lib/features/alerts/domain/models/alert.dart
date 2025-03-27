@@ -45,19 +45,23 @@ class Alert {
     return Alert(
       id: json['_id'] as String,
       userId: json['userId'] as String,
-      alertType: AlertType.values
-          .firstWhere((e) => e.toString() == 'AlertType.${json['alertType']}'),
+      alertType: AlertType.values.firstWhere((e) => e.key == json['alertType']),
       notifications: (json['notifications'] as List)
-          .map((e) => NotificationType.values
-              .firstWhere((nt) => nt.toString() == 'NotificationType.$e'))
+          .map((e) => NotificationType.values.firstWhere((nt) => nt.key == e))
           .toList(),
       brokerName: json['brokerName'] as String?,
       symbol: json['symbol'] as String,
-      alertCondition: AlertConditionType.values.firstWhere((e) =>
-          e.toString() == 'AlertConditionType.${json['alertCondition']}'),
-      indicatorValue: json['indicatorValue'] as double?,
-      conditionValue: json['conditionValue'] as double?,
-      conditionValue2: json['conditionValue2'] as double?,
+      alertCondition: AlertConditionType.values
+          .firstWhere((e) => e.key == json['alertCondition']),
+      indicatorValue: json['indicatorValue'] != null
+          ? (json['indicatorValue'] as num).toDouble()
+          : null,
+      conditionValue: json['conditionValue'] != null
+          ? (json['conditionValue'] as num).toDouble()
+          : null,
+      conditionValue2: json['conditionValue2'] != null
+          ? (json['conditionValue2'] as num).toDouble()
+          : null,
       interval: json['interval'] as String?,
       volumeMultiplier: json['volumeMultiplier'] as String?,
       cooldown: json['cooldown'] as String?,
