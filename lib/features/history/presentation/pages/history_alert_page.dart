@@ -1,16 +1,65 @@
 import 'package:flutter/material.dart';
+import '../widgets/history_list_item.dart';
 
-class HistoryAlertPage extends StatelessWidget {
+class HistoryAlertPage extends StatefulWidget {
   const HistoryAlertPage({super.key});
+
+  @override
+  State<HistoryAlertPage> createState() => _HistoryAlertPageState();
+}
+
+class _HistoryAlertPageState extends State<HistoryAlertPage> {
+  final ScrollController _scrollController = ScrollController();
+  // Lista simulada de alertas históricas
+  List<String> historyAlerts =
+      List.generate(20, (index) => 'Alerta histórica ${index + 1}');
+
+  Future<void> _onRefresh() async {
+    await Future.delayed(const Duration(seconds: 1));
+    setState(() {
+      historyAlerts =
+          List.generate(20, (index) => 'Alerta histórica ${index + 1}');
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Alert History'),
+        title: const Text('Historial de Alertas'),
       ),
-      body: const Center(
-        child: Text('History of alerts will be shown here.'),
+      body: RefreshIndicator(
+        onRefresh: _onRefresh,
+        child: ListView.builder(
+          controller: _scrollController,
+          itemCount: historyAlerts.length,
+          itemBuilder: (context, index) {
+            final alert = historyAlerts[index];
+            return HistoryListItem(
+              title: alert,
+              onTap: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Seleccionaste: $alert')),
+                );
+              },
+            );
+          },
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          setState(() {
+            historyAlerts.add('Alerta histórica nueva');
+          });
+        },
+        tooltip: 'Añadir alerta histórica',
+        child: const Icon(Icons.add),
       ),
     );
   }

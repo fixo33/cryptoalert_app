@@ -1,17 +1,19 @@
+import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
 import 'package:flutter/material.dart';
-import '../../domain/models/alert_details.dart'; // Import the new AlertDetails class
+import '../../domain/models/alert_details.dart';
 
 class AlertListItem extends StatelessWidget {
-  final String title;
-  final String description;
+  final String
+      title; // Puedes eliminar este parámetro si se genera dinámicamente
+  final String description; // Opcional, según convenga
   final VoidCallback onTap;
-  final AlertDetails alertDetails; // Use the new AlertDetails class
+  final AlertDetails alertDetails;
 
   const AlertListItem({
     required this.title,
     required this.description,
     required this.onTap,
-    required this.alertDetails, // Use the new AlertDetails class
+    required this.alertDetails,
     super.key,
   });
 
@@ -20,23 +22,25 @@ class AlertListItem extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       child: ListTile(
-        title: Text('${alertDetails.symbol} ${alertDetails.condition}',
-            style: const TextStyle(fontWeight: FontWeight.w400)),
+        title: Text(
+          alertDetails.condition,
+          style: const TextStyle(fontWeight: FontWeight.w400),
+        ),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 8), // Espacio entre el título y el subtítulo
+            const SizedBox(height: 8),
             Row(
               children: [
                 Image.network(
-                  alertDetails.image, // Use the image from AlertDetails
+                  alertDetails.image,
                   width: 22,
                   height: 22,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
                       height: 22,
                       width: 22,
-                      color: Colors.grey, // o una imagen por defecto
+                      color: Colors.grey,
                     );
                   },
                 ),
@@ -56,7 +60,10 @@ class AlertListItem extends StatelessWidget {
                   ),
                 ),
                 _buildDot(),
-                Text(alertDetails.type),
+                IconTheme(
+                  data: const IconThemeData(size: 20),
+                  child: alertDetails.type.iconWithColor(Colors.grey),
+                ),
               ],
             ),
           ],
@@ -67,17 +74,13 @@ class AlertListItem extends StatelessWidget {
     );
   }
 
-  // Función auxiliar para crear el punto
   Widget _buildDot() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Container(
-        width: 4,
-        height: 4,
-        decoration: const BoxDecoration(
-          color: Colors.grey, // Color del punto
-          shape: BoxShape.circle,
-        ),
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 6),
+      child: Icon(
+        Icons.fiber_manual_record,
+        size: 4,
+        color: Colors.grey,
       ),
     );
   }

@@ -1,4 +1,6 @@
+import 'package:crypto_alert/data/models/user.dart';
 import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
+import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -116,10 +118,19 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       emit(state.copyWith(errorMessage: validationError));
       return;
     }
+
+    // Obtener el authResponse mediante el AuthBloc
+    final authState = sl<AuthBloc>().state;
+    User currentUser = User(); // Inicializar userId
+    if (authState is Authenticated) {
+      // Asume que authResponse tiene un campo 'userId'
+      currentUser = authState.authResponse.user;
+    }
+
     // ...existing código para crear y enviar Alert...
-    final alert = Alert(
+    var alert = Alert(
       id: currentState.editingAlertId,
-      userId: 'currentUser',
+      userId: currentUser.id!,
       alertType: currentState.selectedType ?? AlertType.PRICE,
       notifications: currentState.selectedNotifications,
       brokerName: currentState.selectedBroker,
@@ -138,8 +149,10 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       note: null,
       createdAt: DateTime.now(),
       updatedAt: DateTime.now(),
-      userCreated: null,
-      userUpdated: null,
+      userCreated:
+          currentState.editingAlertId == null ? currentUser.email : null,
+      userUpdated:
+          currentState.editingAlertId != null ? currentUser.email : null,
     );
     if (currentState.editingAlertId != null) {
       sl<AlertsBloc>()
@@ -162,7 +175,8 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
     if (state.selectedActivation == null) {
       return "El campo Activación es obligatorio.";
     }
-    if (state.selectedType != AlertType.PRICE && state.selectedInterval == null) {
+    if (state.selectedType != AlertType.PRICE &&
+        state.selectedInterval == null) {
       return "Selecciona un intervalo.";
     }
     if (state.selectedNotifications.isEmpty) {

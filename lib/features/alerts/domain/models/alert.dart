@@ -79,14 +79,13 @@ class Alert {
 
   Map<String, dynamic> toJson() {
     return {
-      '_id': id,
+      // '_id': id,
       'userId': userId,
-      'alertType': alertType.toString().split('.').last,
-      'notifications':
-          notifications.map((e) => e.toString().split('.').last).toList(),
+      'alertType': alertType.key,
+      'notifications': notifications.map((e) => e.key).toList(),
       'brokerName': brokerName,
       'symbol': symbol,
-      'alertCondition': alertCondition.toString().split('.').last,
+      'alertCondition': alertCondition.key,
       'indicatorValue': indicatorValue,
       'conditionValue': conditionValue,
       'conditionValue2': conditionValue2,
@@ -94,10 +93,10 @@ class Alert {
       'volumeMultiplier': volumeMultiplier,
       'cooldown': cooldown,
       'note': note,
-      'createdAt': createdAt?.toIso8601String(),
-      'updatedAt': updatedAt?.toIso8601String(),
+      // 'createdAt': createdAt?.toIso8601String(),
+      // 'updatedAt': updatedAt?.toIso8601String(),
       'userCreated': userCreated,
-      'userUpdated': userUpdated,
+      // 'userUpdated': userUpdated,
     };
   }
 }

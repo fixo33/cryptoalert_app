@@ -1,10 +1,12 @@
+import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
+
 class AlertDetails {
   final String symbol;
   final String interval;
-  final String type;
+  final AlertType type;
   final String status;
   final String condition;
-  final String image; // New image parameter
+  final String image;
 
   AlertDetails({
     required this.symbol,
@@ -12,17 +14,17 @@ class AlertDetails {
     required this.type,
     required this.status,
     required this.condition,
-    required this.image, // New image parameter
+    required this.image,
   });
 
   factory AlertDetails.fromMap(Map<String, String> map) {
     return AlertDetails(
       symbol: map['symbol']!,
       interval: map['interval']!,
-      type: map['type']!,
+      type: AlertType.values.firstWhere((e) => e.key == map['type']),
       status: map['status']!,
       condition: map['condition']!,
-      image: map['image']!, // New image parameter
+      image: map['image']!,
     );
   }
 
@@ -30,10 +32,10 @@ class AlertDetails {
     return {
       'symbol': symbol,
       'interval': interval,
-      'type': type,
+      'type': type.key,
       'status': status,
       'condition': condition,
-      'image': image, // New image parameter
+      'image': image,
     };
   }
 }

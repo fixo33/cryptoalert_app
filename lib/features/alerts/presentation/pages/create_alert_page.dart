@@ -68,14 +68,24 @@ class CreateAlertPageState extends State<CreateAlertPage>
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: BlocListener<AlertFormBloc, AlertFormState>(
-        listener: (context, state) {
-          if (state.errorMessage.isNotEmpty) {
-            SnackbarHelper.showErrorSnackbar(context, state.errorMessage);
-            // Limpiar el mensaje de error
-            context.read<AlertFormBloc>().add(ClearErrorMessageEvent());
-          }
-        },
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<AlertFormBloc, AlertFormState>(
+            listener: (context, state) {
+              if (state.errorMessage.isNotEmpty) {
+                SnackbarHelper.showErrorSnackbar(context, state.errorMessage);
+                context.read<AlertFormBloc>().add(ClearErrorMessageEvent());
+              }
+            },
+          ),
+          BlocListener<AlertsBloc, AlertsState>(
+            listener: (context, state) {
+              if (state is AlertSavingFailure) {
+                SnackbarHelper.showErrorSnackbar(context, state.message);
+              }
+            },
+          ),
+        ],
         child: Scaffold(
           backgroundColor: const Color(0xFF303030),
           appBar: AppBar(

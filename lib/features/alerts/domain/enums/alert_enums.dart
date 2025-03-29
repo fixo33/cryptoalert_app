@@ -1,3 +1,9 @@
+// import 'package:flutter_iconify/flutter_iconify.dart';
+import 'package:flutter/material.dart';
+import 'package:iconify_flutter/iconify_flutter.dart'; // For Iconify Widget
+import 'package:iconify_flutter/icons/material_symbols.dart';
+import 'package:iconify_flutter/icons/ph.dart'; // for Non Colorful Icons
+
 enum AlertType {
   PRICE,
   PERCENTAGE,
@@ -181,3 +187,18 @@ Map<AlertType, List<AlertConditionType>> alertTypeConditionMap = {
           ].contains(element)))
       .toList(),
 };
+
+extension AlertTypeIcon on AlertType {
+  Iconify iconWithColor(Color color) {
+    switch (this) {
+      case AlertType.PRICE:
+      case AlertType.PERCENTAGE:
+        return Iconify(MaterialSymbols.candlestick_chart_outline_rounded, color: color);
+      case AlertType.VOLUME:
+        return Iconify(MaterialSymbols.bar_chart_rounded, color: color);
+      case AlertType.RSI:
+      case AlertType.EMA:
+        return Iconify(Ph.wave_sine_bold, color: color);
+    }
+  }
+}

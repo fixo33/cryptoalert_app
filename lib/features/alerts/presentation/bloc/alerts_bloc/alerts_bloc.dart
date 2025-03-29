@@ -41,7 +41,7 @@ class AlertsBloc extends Bloc<AlertsEvent, AlertsState> {
         AlertSavingLoading()); // Opcional: Mostrar un estado de carga mientras se crea la alerta
     final failureOrVoid = await createAlertUseCase(event.alert);
     failureOrVoid.fold(
-      (failure) => emit(AlertSavingFailure(failure.errorMessage)),
+      (failure) => emit(AlertSavingFailure(failure.firstMessage)),
       (_) => emit(AlertCreated()), // Emitir un estado de éxito
     );
   }
@@ -52,7 +52,7 @@ class AlertsBloc extends Bloc<AlertsEvent, AlertsState> {
     final failureOrVoid = await updateAlertUseCase(
         UpdateAlertParams(id: event.id, alert: event.alert));
     failureOrVoid.fold(
-      (failure) => emit(AlertSavingFailure(failure.errorMessage)),
+      (failure) => emit(AlertSavingFailure(failure.firstMessage)),
       (_) => emit(AlertUpdated()),
     );
   }
