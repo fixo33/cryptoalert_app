@@ -1,3 +1,4 @@
+import 'package:crypto_alert/features/plans/presentation/pages/plans_page.dart';
 import 'package:crypto_alert/main.dart';
 import 'package:flutter/material.dart';
 import 'package:crypto_alert/features/auth/presentation/pages/login_page.dart';
@@ -9,12 +10,13 @@ import 'package:crypto_alert/features/contact/presentation/pages/contact_us_page
 // Importar las demás páginas según corresponda
 
 class Routes {
+  static const String main = '/'; // Ruta principal
   static const String login = '/login';
   static const String signup = '/signup';
   static const String resetPassword = '/reset_password';
   static const String alerts = '/alerts';
   static const String settings = '/settings';
-  static const String main = '/'; // Ruta principal
+  static const String plans = '/plans'; // Nueva ruta para Plans
   static const String contact = '/contact'; // Nueva ruta para Contact Us
   // Agregar más rutas según se necesite
 
@@ -34,6 +36,10 @@ class Routes {
         return MaterialPageRoute(builder: (_) => const MainPage());
       case Routes.contact:
         return MaterialPageRoute(builder: (_) => const ContactUsPage());
+      case Routes.plans:
+        return MaterialPageRoute(
+          builder: (_) => const PlansPage(),
+        );
       default:
         return MaterialPageRoute(
           builder: (_) => const Scaffold(

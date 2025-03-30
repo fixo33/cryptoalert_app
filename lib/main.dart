@@ -11,6 +11,7 @@ import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dar
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/login_bloc.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/signup_bloc.dart';
 import 'package:crypto_alert/features/alerts/presentation/pages/history_alert_page.dart';
+import 'package:crypto_alert/features/settings/presentation/bloc/email_notification/email_notification_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:crypto_alert/features/alerts/presentation/pages/alerts_page.dart';
@@ -60,6 +61,10 @@ class MyApp extends StatelessWidget {
           create: (context) => HistoryAlertsBloc(
             getUserHistoryAlertsPaginatedUseCase: sl(),
           ),
+        ),
+        BlocProvider<EmailNotificationBloc>(
+          create: (context) => EmailNotificationBloc(
+              getSessionUseCase: sl(), sendTestEmailUseCase: sl()),
         ),
         /* BlocProvider<ContactBloc>(
           create: (context) => ContactBloc(

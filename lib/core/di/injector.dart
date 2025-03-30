@@ -5,6 +5,7 @@ import 'package:crypto_alert/features/auth/auth_injections.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/register_firebase_token_usecase.dart';
 import 'package:crypto_alert/features/brokers/broker_injections.dart';
 import 'package:crypto_alert/features/contact/contact_injections.dart';
+import 'package:crypto_alert/features/notifications/notifications_injections.dart';
 import 'package:crypto_alert/features/pairs/pair_injections.dart';
 import 'package:crypto_alert/features/plans/plans_injections.dart';
 import 'package:crypto_alert/features/settings/settings_injections.dart';
@@ -24,6 +25,7 @@ setupDependencies() async {
   sl.registerSingleton<DioClient>(DioClient(sl<TokenRepository>()));
 
   initAuthInjections();
+  initNotificationsInjections();
   initPlanInjections();
   initAlertInjections();
   initBrokerInjections();

@@ -62,6 +62,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                         ElevatedButton(
                           onPressed: () {
                             // Acción para actualizar plan
+                            NavigatorService.pushNamed(Routes.plans);
                           },
                           child: const Text('Actualizar Plan'),
                         ),

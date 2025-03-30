@@ -18,10 +18,7 @@ class MenuPage extends StatelessWidget {
           ListTile(
             title: const Text('Pricing'),
             onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const PlansPage()),
-              );
+              NavigatorService.pushNamed(Routes.plans);
             },
           ),
           ListTile(
