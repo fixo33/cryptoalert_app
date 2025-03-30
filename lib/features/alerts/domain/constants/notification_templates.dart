@@ -12,11 +12,11 @@ const Map<String, Map<String, String>> notificationTemplatesEn = {
         "Price for {symbol} is moving downward by {changePercent}% in the last period"
   },
   'percentage': {
-    'change':
+    'percentage change':
         "Percentage change for {symbol} over {bars} bars is {changePercent}%, exceeding the threshold of {conditionValue}%",
-    'goes up':
+    'percentage goes up':
         "Percentage for {symbol} increased by {changePercent}% and exceeded {conditionValue}%",
-    'goes down':
+    'percentage goes down':
         "Percentage for {symbol} decreased by {changePercent}% and fell below {conditionValue}%"
   },
   'rsi': {
@@ -30,10 +30,9 @@ const Map<String, Map<String, String>> notificationTemplatesEn = {
     'downward movement': "RSI for {symbol} decreased by {delta} points"
   },
   'ema': {
-    'cross up':
-        "Price for {symbol} has crossed up the EMA ({period} periods) at {conditionValue}",
+    'cross up': "Price for {symbol} has crossed up the EMA ({period} periods)",
     'cross down':
-        "Price for {symbol} has crossed down the EMA ({period} periods) at {conditionValue}",
+        "Price for {symbol} has crossed down the EMA ({period} periods)",
     'greater than': "Price for {symbol} is above the EMA ({period} periods)",
     'less than': "Price for {symbol} is below the EMA ({period} periods)",
     'upward movement': "EMA for {symbol} increased by {delta}",
@@ -41,7 +40,7 @@ const Map<String, Map<String, String>> notificationTemplatesEn = {
   },
   'volume': {
     'default':
-        "Volume alert: Current volume for {symbol} is {volumeMultiplier}x higher than the previous bar"
+        "Current volume for {symbol} is {volumeMultiplier} higher than the previous bar"
   }
 };
 

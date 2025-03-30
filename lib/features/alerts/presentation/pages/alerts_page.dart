@@ -1,4 +1,4 @@
-import 'package:crypto_alert/features/alerts/domain/constants/notification_templates.dart';
+import 'package:crypto_alert/features/alerts/domain/constants/active_alert_templates.dart';
 import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:crypto_alert/features/auth/presentation/pages/login_page.dart';
@@ -103,9 +103,9 @@ class _AlertsPageState extends State<AlertsPage> {
                   }
                   final alert = alerts[index];
                   // Ejemplo de valores de parámetros, se deben reemplazar según tu lógica
-                  final formattedTitle = formatNotification(
+                  final formattedTitle = formatActiveCondition(
                     alertType: alert.alertType.key,
-                    condition: alert.alertCondition.key,
+                    condition: alert.alertCondition?.key ?? 'default',
                     params: {
                       'symbol': alert.symbol,
                       'conditionValue': alert.conditionValue
@@ -116,6 +116,8 @@ class _AlertsPageState extends State<AlertsPage> {
                           .toString(), // Agrega otros parámetros según la plantilla (p.ej., 'changePercent', 'period', etc.)
                       'volumeMultiplier': alert.volumeMultiplier.toString(),
                       // Agrega otros parámetros según la plantilla (p.ej., 'changePercent', 'period', etc.)
+                      'bars': alert.conditionValue2
+                          .toString(), // Reemplaza por el valor real
                     },
                   );
                   final alertDetails = AlertDetails(

@@ -4,14 +4,13 @@ import 'package:crypto_alert/core/routes/app_routes.dart';
 import 'package:crypto_alert/core/theme/app_theme.dart';
 import 'package:crypto_alert/core/utils/navigator_service.dart';
 import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
+import 'package:crypto_alert/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_bloc.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/login_usecase.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/register_usecase.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/login_bloc.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/signup_bloc.dart';
-import 'package:crypto_alert/features/contact/domain/usecases/send_contact_email_usecase.dart';
-import 'package:crypto_alert/features/contact/presentation/blocs/contact_bloc.dart';
-import 'package:crypto_alert/features/history/presentation/pages/history_alert_page.dart';
+import 'package:crypto_alert/features/alerts/presentation/pages/history_alert_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:crypto_alert/features/alerts/presentation/pages/alerts_page.dart';
@@ -55,6 +54,11 @@ class MyApp extends StatelessWidget {
           create: (context) => ActiveAlertsBloc(
             getUserActiveAlertsPaginatedUseCase:
                 sl<GetUserActiveAlertsPaginatedUseCase>(),
+          ),
+        ),
+        BlocProvider<HistoryAlertsBloc>(
+          create: (context) => HistoryAlertsBloc(
+            getUserHistoryAlertsPaginatedUseCase: sl(),
           ),
         ),
         /* BlocProvider<ContactBloc>(

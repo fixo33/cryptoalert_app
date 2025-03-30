@@ -135,8 +135,7 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       notifications: currentState.selectedNotifications,
       brokerName: currentState.selectedBroker,
       symbol: currentState.selectedSymbol,
-      alertCondition:
-          currentState.selectedCondition!, // Ajustar según necesidad
+      alertCondition: currentState.selectedCondition, // Ajustar según necesidad
       indicatorValue:
           double.tryParse(currentState.indicatorValueController?.text ?? '0'),
       conditionValue:
@@ -186,7 +185,7 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       AlertType.PRICE,
       AlertType.PERCENTAGE,
       AlertType.RSI,
-      AlertType.EMA,
+      // AlertType.EMA,
     ];
     if (typesRequireCondition.contains(state.selectedType)) {
       if (state.selectedCondition == null) {

@@ -58,6 +58,7 @@ enum AlertConditionType {
   PERCENTAGE_CHANGE,
   PERCENTAGE_GOES_UP,
   PERCENTAGE_GOES_DOWN,
+  DEFAULT,
 }
 
 extension AlertConditionTypeExtension on AlertConditionType {
@@ -89,6 +90,8 @@ extension AlertConditionTypeExtension on AlertConditionType {
         return 'percentage goes up';
       case AlertConditionType.PERCENTAGE_GOES_DOWN:
         return 'percentage goes down';
+      case AlertConditionType.DEFAULT:
+        return 'default';
     }
   }
 
@@ -120,6 +123,8 @@ extension AlertConditionTypeExtension on AlertConditionType {
         return 'Porcentaje baja';
       case AlertConditionType.PERCENTAGE_MOVEMENT:
         return 'Movimiento porcentual';
+      case AlertConditionType.DEFAULT:
+        return 'Predeterminado';
     }
   }
 }
@@ -193,7 +198,8 @@ extension AlertTypeIcon on AlertType {
     switch (this) {
       case AlertType.PRICE:
       case AlertType.PERCENTAGE:
-        return Iconify(MaterialSymbols.candlestick_chart_outline_rounded, color: color);
+        return Iconify(MaterialSymbols.candlestick_chart_outline_rounded,
+            color: color);
       case AlertType.VOLUME:
         return Iconify(MaterialSymbols.bar_chart_rounded, color: color);
       case AlertType.RSI:

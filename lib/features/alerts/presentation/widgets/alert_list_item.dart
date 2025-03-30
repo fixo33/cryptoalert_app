@@ -1,4 +1,5 @@
 import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
+import 'package:crypto_alert/shared/presentation/widgets/general_widgets.dart';
 import 'package:flutter/material.dart';
 import '../../domain/models/alert_details.dart';
 
@@ -19,6 +20,13 @@ class AlertListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const typesShowInterval = [
+      AlertType.PERCENTAGE,
+      AlertType.RSI,
+      AlertType.EMA,
+      AlertType.VOLUME,
+    ];
+
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       child: ListTile(
@@ -44,12 +52,14 @@ class AlertListItem extends StatelessWidget {
                     );
                   },
                 ),
-                _buildDot(),
+                SizedBox(width: 8),
                 Text(alertDetails.symbol),
-                _buildDot(),
-                if (alertDetails.interval.isNotEmpty) ...[
+                // buildDot(),
+                buildDot(),
+                if (alertDetails.interval.isNotEmpty &&
+                    typesShowInterval.contains(alertDetails.type)) ...[
                   Text(alertDetails.interval),
-                  _buildDot(),
+                  buildDot(),
                 ],
                 Text(
                   alertDetails.status,
@@ -59,7 +69,7 @@ class AlertListItem extends StatelessWidget {
                         : Colors.orange,
                   ),
                 ),
-                _buildDot(),
+                buildDot(),
                 IconTheme(
                   data: const IconThemeData(size: 20),
                   child: alertDetails.type.iconWithColor(Colors.grey),
@@ -70,17 +80,6 @@ class AlertListItem extends StatelessWidget {
         ),
         trailing: const Icon(Icons.arrow_forward_ios),
         onTap: onTap,
-      ),
-    );
-  }
-
-  Widget _buildDot() {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 6),
-      child: Icon(
-        Icons.fiber_manual_record,
-        size: 4,
-        color: Colors.grey,
       ),
     );
   }

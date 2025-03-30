@@ -1,10 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:crypto_alert/core/utils/usecases/usecase.dart';
 import 'package:crypto_alert/features/alerts/domain/usecases/get_user_active_alerts_paginated_usecase.dart';
 import 'package:crypto_alert/shared/domain/models/data_request_params.dart';
 import 'active_alerts_event.dart';
 import 'active_alerts_state.dart';
-import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
 
 class ActiveAlertsBloc extends Bloc<ActiveAlertsEvent, ActiveAlertsState> {
   final GetUserActiveAlertsPaginatedUseCase getUserActiveAlertsPaginatedUseCase;

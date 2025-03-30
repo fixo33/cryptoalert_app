@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
 
 class Alert {
@@ -7,7 +9,7 @@ class Alert {
   final List<NotificationType> notifications;
   final String? brokerName;
   final String symbol;
-  final AlertConditionType alertCondition;
+  final AlertConditionType? alertCondition;
   final double? indicatorValue;
   final double? conditionValue;
   final double? conditionValue2;
@@ -19,6 +21,10 @@ class Alert {
   final DateTime? updatedAt;
   final String? userCreated;
   final String? userUpdated;
+  final bool active;
+  final bool persistent;
+  final bool notified;
+  final DateTime? lastNotifiedAt;
 
   Alert({
     this.id,
@@ -39,6 +45,10 @@ class Alert {
     this.updatedAt,
     this.userCreated,
     this.userUpdated,
+    this.active = false,
+    this.persistent = false,
+    this.notified = false,
+    this.lastNotifiedAt,
   });
 
   factory Alert.fromJson(Map<String, dynamic> json) {
@@ -74,18 +84,23 @@ class Alert {
           : null,
       userCreated: json['userCreated'] as String?,
       userUpdated: json['userUpdated'] as String?,
+      active: json['active'] ?? false,
+      persistent: json['persistent'] ?? false,
+      notified: json['notified'] ?? false,
+      lastNotifiedAt: json['lastNotifiedAt'] != null
+          ? DateTime.parse(json['lastNotifiedAt'] as String)
+          : null,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      // '_id': id,
       'userId': userId,
       'alertType': alertType.key,
       'notifications': notifications.map((e) => e.key).toList(),
       'brokerName': brokerName,
       'symbol': symbol,
-      'alertCondition': alertCondition.key,
+      'alertCondition': alertCondition?.key ?? AlertConditionType.DEFAULT.key,
       'indicatorValue': indicatorValue,
       'conditionValue': conditionValue,
       'conditionValue2': conditionValue2,
@@ -93,10 +108,11 @@ class Alert {
       'volumeMultiplier': volumeMultiplier,
       'cooldown': cooldown,
       'note': note,
-      // 'createdAt': createdAt?.toIso8601String(),
-      // 'updatedAt': updatedAt?.toIso8601String(),
       'userCreated': userCreated,
-      // 'userUpdated': userUpdated,
+      // 'active': active,
+      // 'persistent': persistent,
+      // 'notified': notified,
+      // 'lastNotifiedAt': lastNotifiedAt?.toIso8601String(),
     };
   }
 }

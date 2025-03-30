@@ -1,4 +1,3 @@
-import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
 import 'package:crypto_alert/features/alerts/domain/models/alert_with_images_dto.dart';
 import 'package:equatable/equatable.dart';
 

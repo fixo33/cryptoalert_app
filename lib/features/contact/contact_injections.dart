@@ -5,7 +5,6 @@ import 'package:crypto_alert/features/contact/data/data_sources/contact_impl_api
 import 'package:crypto_alert/features/contact/data/repositories/contact_repository_impl.dart';
 import 'package:crypto_alert/features/contact/domain/repositories/abstract_contact_repository.dart';
 import 'package:crypto_alert/features/contact/domain/usecases/send_contact_email_usecase.dart';
-// ...existing code si lo hay...
 
 initContactInjections() {
   sl.registerSingleton<AbstractContactApi>(

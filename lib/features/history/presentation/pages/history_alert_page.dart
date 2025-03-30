@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import '../widgets/history_list_item.dart';
+/*import 'package:flutter/material.dart';
+import '../../../alerts/presentation/widgets/history_list_item.dart';
 
 class HistoryAlertPage extends StatefulWidget {
   const HistoryAlertPage({super.key});
@@ -64,3 +64,4 @@ class _HistoryAlertPageState extends State<HistoryAlertPage> {
     );
   }
 }
+*/

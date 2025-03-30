@@ -55,8 +55,10 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Plan actual: Hobby',
-                            style: TextStyle(fontSize: 18)),
+                        Text(
+                          'Plan actual: ${state.plan}',
+                          style: const TextStyle(fontSize: 18),
+                        ),
                         ElevatedButton(
                           onPressed: () {
                             // Acción para actualizar plan

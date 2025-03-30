@@ -13,11 +13,15 @@ final class AccountSettingsLoading extends AccountSettingsState {}
 
 final class AccountSettingsLoaded extends AccountSettingsState {
   final String email;
+  final String plan; // Nuevo campo para el plan contratado
 
-  const AccountSettingsLoaded({required this.email});
+  const AccountSettingsLoaded({
+    required this.email,
+    required this.plan,
+  });
 
   @override
-  List<Object> get props => [email];
+  List<Object> get props => [email, plan];
 }
 
 final class AccountSettingsError extends AccountSettingsState {

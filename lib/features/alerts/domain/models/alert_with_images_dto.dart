@@ -12,7 +12,7 @@ class AlertWithImagesDto extends Alert {
     required List<NotificationType> notifications,
     String? brokerName,
     required String symbol,
-    required AlertConditionType alertCondition,
+    AlertConditionType? alertCondition,
     double? indicatorValue,
     double? conditionValue,
     double? conditionValue2,
@@ -24,6 +24,10 @@ class AlertWithImagesDto extends Alert {
     DateTime? updatedAt,
     String? userCreated,
     String? userUpdated,
+    bool active = false,
+    bool persistent = false,
+    bool notified = false,
+    DateTime? lastNotifiedAt,
     required this.baseImageUrl,
     required this.quoteImageUrl,
   }) : super(
@@ -45,6 +49,10 @@ class AlertWithImagesDto extends Alert {
           updatedAt: updatedAt,
           userCreated: userCreated,
           userUpdated: userUpdated,
+          active: active,
+          persistent: persistent,
+          notified: notified,
+          lastNotifiedAt: lastNotifiedAt,
         );
 
   factory AlertWithImagesDto.fromAlert(
@@ -73,6 +81,10 @@ class AlertWithImagesDto extends Alert {
       userUpdated: alert.userUpdated,
       baseImageUrl: baseImageUrl,
       quoteImageUrl: quoteImageUrl,
+      active: alert.active,
+      persistent: alert.persistent,
+      notified: alert.notified,
+      lastNotifiedAt: alert.lastNotifiedAt,
     );
   }
 
