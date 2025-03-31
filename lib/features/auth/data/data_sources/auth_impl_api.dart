@@ -2,6 +2,7 @@ import 'package:crypto_alert/core/network/dio_client.dart';
 import 'package:crypto_alert/core/network/error/exceptions.dart';
 import 'package:crypto_alert/data/models/auth_response.dart';
 import 'package:crypto_alert/data/models/user.dart';
+import 'package:crypto_alert/data/models/device_token_res.dart';
 import 'package:crypto_alert/features/auth/data/data_sources/abstract_auth_api.dart';
 import 'package:crypto_alert/features/auth/domain/models/create_device_token_dto.dart';
 import 'package:dio/dio.dart';
@@ -77,6 +78,20 @@ class AuthImplApi extends AbstractAuthApi {
           e.response?.statusCode);
     } on ServerException {
       rethrow;
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+
+  @override
+  Future<DeviceTokenRes> getDeviceTokenStatus() async {
+    try {
+      final response = await _dioClient.dio.get('/device-token/status');
+      return DeviceTokenRes.fromJson(response.data);
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'] ?? 'Error al obtener estado del token',
+          e.response?.statusCode);
     } catch (e) {
       throw ServerException(e.toString(), null);
     }

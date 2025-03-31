@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'push_notification_settings.dart'; // ...nueva importación...
 import 'email_notification_settings.dart';
 import 'sms_notification_settings.dart';
 import 'webhook_notification_settings.dart';
@@ -12,12 +13,15 @@ class NotificationSettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 6,
+      length: 7, // Incrementado de 6 a 7 tabs
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Configuración de Notificaciones'),
           bottom: const TabBar(
             tabs: [
+              Tab(
+                  icon: Icon(Icons
+                      .notifications)), // Nuevo tab para notificaciones push
               Tab(icon: Icon(Icons.email)),
               Tab(icon: Icon(Icons.sms)),
               Tab(icon: Icon(Icons.link)),
@@ -29,6 +33,7 @@ class NotificationSettingsPage extends StatelessWidget {
         ),
         body: const TabBarView(
           children: [
+            PushNotificationSettings(), // Nuevo widget de notificaciones push
             EmailNotificationSettings(),
             SMSNotificationSettings(),
             WebhookNotificationSettings(),

@@ -4,6 +4,7 @@ import 'package:crypto_alert/features/auth/data/data_sources/abstract_auth_api.d
 import 'package:crypto_alert/features/auth/data/data_sources/auth_impl_api.dart';
 import 'package:crypto_alert/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:crypto_alert/features/auth/domain/repositories/auth_repository.dart';
+import 'package:crypto_alert/features/auth/domain/usecases/get_device_token_status_usecase.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/login_usecase.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/get_session_usecase.dart'; // Agregada
 import 'package:crypto_alert/features/auth/domain/usecases/register_firebase_token_usecase.dart';
@@ -41,5 +42,8 @@ initAuthInjections() {
   sl.registerFactory(() => SignupBloc(registerUseCase: sl()));
   sl.registerSingleton<RegisterFirebaseTokenUseCase>(
     RegisterFirebaseTokenUseCase(sl<AuthRepository>()),
+  );
+  sl.registerSingleton<GetDeviceTokenStatusUseCase>(
+    GetDeviceTokenStatusUseCase(sl<AuthRepository>()),
   );
 }

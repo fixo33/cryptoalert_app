@@ -23,4 +23,23 @@ class NotificationsApiImpl implements NotificationsApi {
       throw ServerException(e.toString(), null);
     }
   }
+
+  // Nueva implementación para enviar notificación push de prueba
+  @override
+  Future<Map<String, dynamic>> sendTestPushNotification(String token) async {
+    try {
+      final response = await _dioClient.dio
+          .post('/notifications/test-push', data: {'token': token});
+      return response.data as Map<String, dynamic>;
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'] ??
+              'Error al enviar la notificación push de prueba',
+          e.response?.statusCode);
+    } on ServerException {
+      rethrow;
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
 }
