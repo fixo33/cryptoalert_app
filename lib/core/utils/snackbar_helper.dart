@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'navigator_service.dart';
 
 class SnackbarHelper {
-  static void showErrorSnackbar(BuildContext context, String message) {
+  static void showErrorSnackbar(String message) {
+    final context = NavigatorService.navigatorKey.currentContext;
+    if (context == null) return;
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -23,7 +27,10 @@ class SnackbarHelper {
     );
   }
 
-  static void showSuccessSnackbar(BuildContext context, String message) {
+  static void showSuccessSnackbar(String message) {
+    final context = NavigatorService.navigatorKey.currentContext;
+    if (context == null) return;
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(

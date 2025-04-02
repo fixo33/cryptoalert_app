@@ -29,7 +29,7 @@ class _SignUpPageState extends State<SignUpPage> {
         body: BlocListener<SignupBloc, SignupState>(
           listener: (context, state) {
             if (state is SignupFailure) {
-              SnackbarHelper.showErrorSnackbar(context, state.message);
+              SnackbarHelper.showErrorSnackbar(state.message);
             } else if (state is SignupSuccess) {
               // Acción al registrarse exitosamente
               Navigator.pushReplacement(

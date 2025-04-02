@@ -1,4 +1,6 @@
 // dio_client.dart
+import 'package:crypto_alert/core/di/injector.dart';
+import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
 import 'package:dio/dio.dart';
 
@@ -13,19 +15,19 @@ class DioClient {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
-          // final prefs = await SharedPreferences.getInstance();
-          // final token = prefs.getString('auth_token');
           final token = await _tokenRepository.fetchToken();
           if (token != null) {
             options.headers['Authorization'] = 'Bearer $token';
           }
-          return handler.next(options);
+          handler.next(options);
         },
         onError: (DioException error, handler) async {
           if (error.response?.statusCode == 401) {
-            // Lógica para refresh token aquí
+            // Limpiar el token y actualizar el estado de autenticación
+            await _tokenRepository.clearToken();
+            sl<AuthBloc>().add(AuthLoggedOut());
           }
-          return handler.next(error);
+          handler.next(error);
         },
       ),
     );

@@ -14,6 +14,8 @@ class PushNotificationSettings extends StatefulWidget {
 }
 
 class _PushNotificationSettingsState extends State<PushNotificationSettings> {
+  bool _isSendingTest = false;
+
   @override
   void initState() {
     super.initState();
@@ -25,17 +27,21 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
     return BlocConsumer<PushNotificationBloc, PushNotificationState>(
       listener: (context, state) {
         if (state is PushNotificationError) {
-          SnackbarHelper.showErrorSnackbar(context, state.message);
+          SnackbarHelper.showErrorSnackbar(state.message);
+          setState(() {
+            _isSendingTest = false;
+          });
         }
         if (state is TestNotificationSent) {
           SnackbarHelper.showSuccessSnackbar(
-            context,
             'Notificación de prueba enviada correctamente',
           );
+          setState(() {
+            _isSendingTest = false;
+          });
         }
         if (state is TokenRegistered && state.success) {
           SnackbarHelper.showSuccessSnackbar(
-            context,
             'Notificaciones push configuradas correctamente',
           );
         }
@@ -118,10 +124,17 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
-                    onPressed:
-                        isLoading ? null : () => _sendTestNotification(context),
-                    icon: const Icon(Icons.send),
-                    label: const Text('Enviar Notificación de Prueba'),
+                    onPressed: (_isSendingTest || isLoading)
+                        ? null
+                        : () => _sendTestNotification(context),
+                    icon: _isSendingTest
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2))
+                        : const Icon(Icons.send),
+                    label: const Text('Enviar Notificación de Prueba',
+                        style: TextStyle(color: Colors.purple)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Theme.of(context).colorScheme.secondary,
                     ),
@@ -158,6 +171,9 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
   }
 
   void _sendTestNotification(BuildContext context) {
+    setState(() {
+      _isSendingTest = true;
+    });
     context.read<PushNotificationBloc>().add(SendTestPushNotificationEvent());
   }
 }

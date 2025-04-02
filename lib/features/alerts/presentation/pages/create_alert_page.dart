@@ -73,7 +73,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
           BlocListener<AlertFormBloc, AlertFormState>(
             listener: (context, state) {
               if (state.errorMessage.isNotEmpty) {
-                SnackbarHelper.showErrorSnackbar(context, state.errorMessage);
+                SnackbarHelper.showErrorSnackbar(state.errorMessage);
                 context.read<AlertFormBloc>().add(ClearErrorMessageEvent());
               }
             },
@@ -81,7 +81,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
           BlocListener<AlertsBloc, AlertsState>(
             listener: (context, state) {
               if (state is AlertSavingFailure) {
-                SnackbarHelper.showErrorSnackbar(context, state.message);
+                SnackbarHelper.showErrorSnackbar(state.message);
               }
             },
           ),

@@ -31,21 +31,6 @@ class NotificationSettingsPage extends StatelessWidget {
             sendTestEmailUseCase: sl(),
           ),
         ),
-        // BlocProvider<SMSNotificationBloc>(
-        //   create: (context) => SMSNotificationBloc(),
-        // ),
-        // BlocProvider<WebhookNotificationBloc>(
-        //   create: (context) => WebhookNotificationBloc(),
-        // ),
-        // BlocProvider<SlackNotificationBloc>(
-        //   create: (context) => SlackNotificationBloc(),
-        // ),
-        // BlocProvider<TelegramNotificationBloc>(
-        //   create: (context) => TelegramNotificationBloc(),
-        // ),
-        // BlocProvider<DiscordNotificationBloc>(
-        //   create: (context) => DiscordNotificationBloc(),
-        // ),
       ],
       child: DefaultTabController(
         length: 7, // Incrementado de 6 a 7 tabs

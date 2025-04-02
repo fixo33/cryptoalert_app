@@ -32,10 +32,9 @@ class _ContactUsPageState extends State<ContactUsPage> {
         body: BlocListener<ContactBloc, ContactState>(
           listener: (context, state) {
             if (state is ContactFailure) {
-              SnackbarHelper.showErrorSnackbar(context, state.message);
+              SnackbarHelper.showErrorSnackbar(state.message);
             } else if (state is ContactSuccess) {
-              SnackbarHelper.showSuccessSnackbar(
-                  context, 'Message sent successfully!');
+              SnackbarHelper.showSuccessSnackbar('Message sent successfully!');
               _nameController.clear();
               _emailController.clear();
               _subjectController.clear();

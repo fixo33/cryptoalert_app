@@ -67,8 +67,7 @@ class PushNotificationBloc
         return;
       }
       result.fold(
-        (failure) => emit(PushNotificationError(
-            message: failure.firstMessage)),
+        (failure) => emit(PushNotificationError(message: failure.firstMessage)),
         (tokenStatus) => emit(TokenStatusChecked(
           tokenStatus: tokenStatus,
           hasPermission: hasPermission,
@@ -99,8 +98,7 @@ class PushNotificationBloc
       );
 
       result.fold(
-        (failure) => emit(PushNotificationError(
-            message: failure.firstMessage)),
+        (failure) => emit(PushNotificationError(message: failure.firstMessage)),
         (_) => emit(const TokenRegistered(success: true)),
       );
 
@@ -114,12 +112,10 @@ class PushNotificationBloc
     SendTestPushNotificationEvent event,
     Emitter<PushNotificationState> emit,
   ) async {
-    emit(PushNotificationLoading());
     try {
       final result = await sendTestPushNotificationUseCase(NoParams());
       result.fold(
-        (failure) => emit(PushNotificationError(
-            message: failure.firstMessage)),
+        (failure) => emit(PushNotificationError(message: failure.firstMessage)),
         (_) {
           emit(TestNotificationSent());
           add(CheckTokenStatusEvent());

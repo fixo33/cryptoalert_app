@@ -36,11 +36,10 @@ class _EmailNotificationSettingsState extends State<EmailNotificationSettings> {
     return BlocConsumer<EmailNotificationBloc, EmailNotificationState>(
       listener: (context, state) {
         if (state is EmailNotificationError) {
-          SnackbarHelper.showErrorSnackbar(context, state.message);
+          SnackbarHelper.showErrorSnackbar(state.message);
         }
         if (state is EmailNotificationSendSuccess) {
           SnackbarHelper.showSuccessSnackbar(
-            context,
             'Email de prueba enviado correctamente',
           );
         }
@@ -67,7 +66,7 @@ class _EmailNotificationSettingsState extends State<EmailNotificationSettings> {
                             if (currentUser.email == null ||
                                 currentUser.email!.isEmpty) {
                               SnackbarHelper.showErrorSnackbar(
-                                  context, 'Email no configurado');
+                                  'Email no configurado');
                               return;
                             }
                             context.read<EmailNotificationBloc>().add(

@@ -62,10 +62,9 @@ class _LoginPageState extends State<LoginPage> {
           child: BlocListener<LoginBloc, LoginState>(
             listener: (context, state) {
               if (state is LoginFailure) {
-                SnackbarHelper.showErrorSnackbar(context, state.message);
+                SnackbarHelper.showErrorSnackbar(state.message);
               } else if (state is LoginSuccess) {
                 SnackbarHelper.showSuccessSnackbar(
-                  context,
                   'Login successful!',
                 );
               }
