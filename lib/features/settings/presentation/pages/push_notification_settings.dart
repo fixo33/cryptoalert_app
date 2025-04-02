@@ -1,9 +1,5 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:crypto_alert/core/utils/device_utils.dart';
 import 'package:crypto_alert/core/utils/snackbar_helper.dart';
 import 'package:crypto_alert/features/settings/presentation/bloc/push_notification/push_notification_bloc.dart';
 import 'package:crypto_alert/features/settings/presentation/bloc/push_notification/push_notification_event.dart';
@@ -142,7 +138,7 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
     if (!state.hasPermission) {
       return 'Permisos de notificaciones no concedidos';
     }
-    if (!state.tokenStatus.registered) {
+    if (!state.isFullyRegistered) {
       return 'Dispositivo no registrado para recibir notificaciones';
     }
     if (!state.tokenStatus.isActive) {

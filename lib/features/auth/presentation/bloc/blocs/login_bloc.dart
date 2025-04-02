@@ -21,7 +21,8 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
           LoginParams(email: event.email, password: event.password));
       if (result.isLeft()) {
         final failure = result.fold((l) => l, (r) => null);
-        emit(LoginFailure(message: failure.toString()));
+        emit(LoginFailure(
+            message: failure?.firstMessage ?? 'Error desconocido'));
       } else {
         final authResponse = result.fold((l) => null, (r) => r)!;
         // Guarda el token de forma persistente

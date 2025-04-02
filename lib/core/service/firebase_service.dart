@@ -53,6 +53,10 @@ class FirebaseService {
 
     // Escuchar mensajes en primer plano
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      print('Mensaje recibido en primer plano: ${message.notification?.title}');
+      print('Mensaje recibido en primer plano: ${message.notification?.body}');
+      print('Payload: ${message.data}');
+      // Aquí puedes manejar la notificación como desees
       logger.info(
           "Mensaje recibido en primer plano: ${message.notification?.title} - ${message.notification?.body}");
       // Aquí se puede agregar lógica adicional de procesamiento

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:crypto_alert/features/auth/domain/models/token_status_dto.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:crypto_alert/core/utils/usecases/usecase.dart';
@@ -52,13 +53,26 @@ class PushNotificationBloc
     emit(PushNotificationLoading());
     try {
       final hasPermission = await _checkPermissions();
-      final result = await getDeviceTokenStatusUseCase();
+      final deviceId = await DeviceUtils.getDeviceId();
+      final result = await getDeviceTokenStatusUseCase(
+        TokenStatusDto(
+          deviceId: deviceId,
+        ),
+      );
+      // get token firebase
+      final tokenFirebase = await firebaseMessaging.getToken();
+      if (tokenFirebase == null) {
+        emit(const PushNotificationError(
+            message: 'No se pudo obtener el token de Firebase'));
+        return;
+      }
       result.fold(
         (failure) => emit(PushNotificationError(
-            message: failure.firstMessage ?? 'Error al verificar token')),
+            message: failure.firstMessage)),
         (tokenStatus) => emit(TokenStatusChecked(
           tokenStatus: tokenStatus,
           hasPermission: hasPermission,
+          tokenFirebase: tokenFirebase,
         )),
       );
     } catch (e) {
@@ -86,7 +100,7 @@ class PushNotificationBloc
 
       result.fold(
         (failure) => emit(PushNotificationError(
-            message: failure.firstMessage ?? 'Error al registrar token')),
+            message: failure.firstMessage)),
         (_) => emit(const TokenRegistered(success: true)),
       );
 
@@ -105,8 +119,11 @@ class PushNotificationBloc
       final result = await sendTestPushNotificationUseCase(NoParams());
       result.fold(
         (failure) => emit(PushNotificationError(
-            message: failure.firstMessage ?? 'Error al enviar notificación')),
-        (_) => emit(TestNotificationSent()),
+            message: failure.firstMessage)),
+        (_) {
+          emit(TestNotificationSent());
+          add(CheckTokenStatusEvent());
+        },
       );
     } catch (e) {
       emit(PushNotificationError(message: e.toString()));

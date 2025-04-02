@@ -5,6 +5,7 @@ import 'package:crypto_alert/data/models/user.dart';
 import 'package:crypto_alert/data/models/device_token_res.dart';
 import 'package:crypto_alert/features/auth/data/data_sources/abstract_auth_api.dart';
 import 'package:crypto_alert/features/auth/domain/models/create_device_token_dto.dart';
+import 'package:crypto_alert/features/auth/domain/models/token_status_dto.dart';
 import 'package:dio/dio.dart';
 
 class AuthImplApi extends AbstractAuthApi {
@@ -84,9 +85,13 @@ class AuthImplApi extends AbstractAuthApi {
   }
 
   @override
-  Future<DeviceTokenRes> getDeviceTokenStatus() async {
+  Future<DeviceTokenRes> getDeviceTokenStatus(
+      TokenStatusDto tokenStatusDto) async {
     try {
-      final response = await _dioClient.dio.get('/device-token/status');
+      final response = await _dioClient.dio.get(
+        '/device-token/status',
+        data: tokenStatusDto.toJson(),
+      );
       return DeviceTokenRes.fromJson(response.data);
     } on DioException catch (e) {
       throw ServerException(

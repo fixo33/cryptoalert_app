@@ -24,16 +24,21 @@ class PushPermissionChecked extends PushNotificationState {
 class TokenStatusChecked extends PushNotificationState {
   final DeviceTokenRes tokenStatus;
   final bool hasPermission;
+  final String tokenFirebase;
 
   const TokenStatusChecked({
     required this.tokenStatus,
     required this.hasPermission,
+    required this.tokenFirebase,
   });
 
-  bool get isFullyConfigured => tokenStatus.registered && hasPermission;
+  bool get isFullyRegistered =>
+      tokenStatus.registered && tokenFirebase == tokenStatus.token;
+
+  bool get isFullyConfigured => hasPermission && isFullyRegistered;
 
   @override
-  List<Object?> get props => [tokenStatus, hasPermission];
+  List<Object?> get props => [tokenStatus, hasPermission, tokenFirebase];
 }
 
 class TokenRegistered extends PushNotificationState {

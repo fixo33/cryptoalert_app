@@ -1,5 +1,6 @@
 import 'package:crypto_alert/core/routes/app_routes.dart';
 import 'package:crypto_alert/core/utils/navigator_service.dart';
+import 'package:crypto_alert/core/utils/snackbar_helper.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/login_bloc.dart';
 import 'package:crypto_alert/features/auth/presentation/pages/signup_page.dart';
@@ -61,11 +62,12 @@ class _LoginPageState extends State<LoginPage> {
           child: BlocListener<LoginBloc, LoginState>(
             listener: (context, state) {
               if (state is LoginFailure) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(state.message)),
-                );
+                SnackbarHelper.showErrorSnackbar(context, state.message);
               } else if (state is LoginSuccess) {
-                // Redirigir a otra pantalla, por ejemplo.
+                SnackbarHelper.showSuccessSnackbar(
+                  context,
+                  'Login successful!',
+                );
               }
             },
             child: Form(

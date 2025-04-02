@@ -4,6 +4,7 @@ import 'package:crypto_alert/data/models/auth_response.dart';
 import 'package:crypto_alert/data/models/user.dart';
 import 'package:crypto_alert/data/models/device_token_res.dart';
 import 'package:crypto_alert/features/auth/data/data_sources/abstract_auth_api.dart';
+import 'package:crypto_alert/features/auth/domain/models/token_status_dto.dart';
 import 'package:crypto_alert/features/auth/domain/repositories/auth_repository.dart';
 import 'package:crypto_alert/features/auth/domain/models/create_device_token_dto.dart';
 import 'package:dartz/dartz.dart';
@@ -65,9 +66,10 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, DeviceTokenRes>> getDeviceTokenStatus() async {
+  Future<Either<Failure, DeviceTokenRes>> getDeviceTokenStatus(
+      TokenStatusDto tokenStatusDto) async {
     try {
-      final result = await _authApi.getDeviceTokenStatus();
+      final result = await _authApi.getDeviceTokenStatus(tokenStatusDto);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message, e.statusCode));
