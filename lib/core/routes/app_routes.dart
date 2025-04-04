@@ -1,3 +1,4 @@
+import 'package:crypto_alert/features/landing/presentation/pages/landing_page.dart';
 import 'package:crypto_alert/features/plans/presentation/pages/plans_page.dart';
 import 'package:crypto_alert/main.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ class Routes {
   static const String settings = '/settings';
   static const String plans = '/plans'; // Nueva ruta para Plans
   static const String contact = '/contact'; // Nueva ruta para Contact Us
+  static const String landing = '/landing'; // Nueva ruta para Landing
   // Agregar más rutas según se necesite
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
@@ -40,6 +42,8 @@ class Routes {
         return MaterialPageRoute(
           builder: (_) => const PlansPage(),
         );
+      case landing:
+        return MaterialPageRoute(builder: (_) => const LandingPage());
       default:
         return MaterialPageRoute(
           builder: (_) => const Scaffold(
@@ -59,4 +63,4 @@ class Routes {
 //   '/general_settings': (context) => const GeneralSettingsPage(),
 //   '/notification_settings': (context) =>
 //       const NotificationSettingsPage(),
-// },
+// }

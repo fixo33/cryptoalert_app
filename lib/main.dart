@@ -12,12 +12,13 @@ import 'package:crypto_alert/features/auth/presentation/bloc/blocs/login_bloc.da
 import 'package:crypto_alert/features/auth/presentation/bloc/blocs/signup_bloc.dart';
 import 'package:crypto_alert/features/alerts/presentation/pages/history_alert_page.dart';
 import 'package:crypto_alert/features/settings/presentation/bloc/email_notification/email_notification_bloc.dart';
+import 'package:crypto_alert/features/landing/presentation/pages/landing_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:crypto_alert/features/alerts/presentation/pages/alerts_page.dart';
-import 'package:crypto_alert/features/settings/presentation/pages/settings_page.dart'; // Importar la nueva página de configuración
+import 'package:crypto_alert/features/settings/presentation/pages/settings_page.dart';
 import 'package:crypto_alert/features/menu/presentation/pages/menu_page.dart';
-import 'package:flutter_bloc/flutter_bloc.dart'; // Importar la nueva página de menú
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:crypto_alert/features/alerts/domain/usecases/get_user_active_alerts_paginated_usecase.dart';
 import 'package:crypto_alert/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_bloc.dart';
 
@@ -37,8 +38,7 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthBloc>(
-          create: (context) => sl<AuthBloc>()
-            ..add(AuthCheckRequested()), // Usar la instancia de GetIt
+          create: (context) => sl<AuthBloc>()..add(AuthCheckRequested()),
         ),
         BlocProvider<LoginBloc>(
           create: (context) => LoginBloc(loginUseCase: sl<LoginUseCase>()),
@@ -50,7 +50,6 @@ class MyApp extends StatelessWidget {
         BlocProvider<AlertsBloc>(
           create: (context) => sl<AlertsBloc>(),
         ),
-        // Inyección del ActiveAlertsBloc
         BlocProvider<ActiveAlertsBloc>(
           create: (context) => ActiveAlertsBloc(
             getUserActiveAlertsPaginatedUseCase:
@@ -66,10 +65,6 @@ class MyApp extends StatelessWidget {
           create: (context) => EmailNotificationBloc(
               getSessionUseCase: sl(), sendTestEmailUseCase: sl()),
         ),
-        /* BlocProvider<ContactBloc>(
-          create: (context) => ContactBloc(
-              sendContactEmailUseCase: sl<SendContactEmailUseCase>()),
-        ), */
       ],
       child: MaterialApp(
         title: 'Crypto Alert',
@@ -99,23 +94,27 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int _selectedIndex = 0;
 
-  static const List<Widget> _pages = <Widget>[
-    AlertsPage(),
-    HistoryAlertPage(),
-    SettingsPage(),
-    MenuPage(), // Añadir la nueva página de menú
-  ];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
+    // Verificar si el usuario está autenticado
+    final authState = context.watch<AuthBloc>().state;
+    final bool isAuthenticated = authState is Authenticated;
+
+    // Si no está autenticado, mostrar la landing page
+    if (!isAuthenticated) {
+      return const LandingPage();
+    }
+
+    // Si está autenticado, mostrar la app normal con navegación
+    const List<Widget> pages = <Widget>[
+      AlertsPage(),
+      HistoryAlertPage(),
+      SettingsPage(),
+      MenuPage(),
+    ];
+
     return Scaffold(
-      body: _pages[_selectedIndex],
+      body: pages[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         items: <BottomNavigationBarItem>[
@@ -138,20 +137,22 @@ class _MainPageState extends State<MainPage> {
         ],
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
-
-        selectedFontSize:
-            13, // Ajusta el tamaño de la fuente para el elemento seleccionado
-        unselectedFontSize:
-            13, // Ajusta el tamaño de la fuente para los elementos no seleccionados
+        selectedFontSize: 13,
+        unselectedFontSize: 13,
         selectedItemColor: Colors.amber,
         unselectedItemColor: Colors.grey,
         showUnselectedLabels: true,
-
         selectedLabelStyle:
             const TextStyle(fontWeight: FontWeight.normal, color: Colors.amber),
         unselectedLabelStyle:
             const TextStyle(fontWeight: FontWeight.normal, color: Colors.grey),
       ),
     );
+  }
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
   }
 }
