@@ -1,3 +1,5 @@
+import 'package:crypto_alert/core/di/injector.dart';
+import 'package:crypto_alert/core/utils/notification_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:crypto_alert/core/utils/snackbar_helper.dart';
@@ -174,6 +176,14 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
     setState(() {
       _isSendingTest = true;
     });
+    // Puedes configurar el id, título, cuerpo e incluso pasar una URL de imagen para probar el estilo
+    // sl<NotificationHelper>().showNotification(
+    //   id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+    //   title: 'Notificación de prueba',
+    //   body: 'Bitcoin just went above 💲32,500 on 🔶 Binance',
+    //   // imageUrl:
+    //   // 'http://192.168.100.184:3000/pairs/base-image/BTCUSDT', // Opcional: URL de imagen
+    // );
     context.read<PushNotificationBloc>().add(SendTestPushNotificationEvent());
   }
 }

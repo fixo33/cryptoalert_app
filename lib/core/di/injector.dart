@@ -1,5 +1,6 @@
 // lib/core/di/injector.dart
 import 'package:crypto_alert/core/service/firebase_service.dart';
+import 'package:crypto_alert/core/utils/notification_helper.dart';
 import 'package:crypto_alert/features/alerts/alerts_injections.dart';
 import 'package:crypto_alert/features/auth/auth_injections.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/register_firebase_token_usecase.dart';
@@ -43,4 +44,8 @@ initSharedPrefsInjections() async {
     return await SharedPreferences.getInstance();
   });
   await sl.isReady<SharedPreferences>();
+  // Agrega esta línea en setupDependencies():
+  sl.registerSingleton<NotificationHelper>(
+    NotificationHelper(),
+  );
 }

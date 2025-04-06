@@ -3,6 +3,7 @@ import 'package:crypto_alert/core/di/injector.dart';
 import 'package:crypto_alert/core/routes/app_routes.dart';
 import 'package:crypto_alert/core/theme/app_theme.dart';
 import 'package:crypto_alert/core/utils/navigator_service.dart';
+import 'package:crypto_alert/core/utils/notification_helper.dart';
 import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
 import 'package:crypto_alert/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_bloc.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/login_usecase.dart';
@@ -26,7 +27,11 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await setupDependencies();
   await Firebase.initializeApp();
+
+  // Inicializar NotificationHelper junto con Firebase
+  await sl<NotificationHelper>().init();
   await sl<FirebaseService>().init();
+
   runApp(const MyApp());
 }
 

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:crypto_alert/core/utils/usecases/usecase.dart';
+import 'package:crypto_alert/core/utils/notification_helper.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:logging/logging.dart';
 import 'package:crypto_alert/features/auth/domain/usecases/register_firebase_token_usecase.dart';
@@ -51,15 +52,33 @@ class FirebaseService {
     // Configurar el manejo de mensajes en background
     FirebaseMessaging.onBackgroundMessage(backgroundMessageHandler);
 
+    // Inicializar el helper de notificaciones locales
+    await NotificationHelper().init();
+
     // Escuchar mensajes en primer plano
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print('Mensaje recibido en primer plano: ${message.notification?.title}');
-      print('Mensaje recibido en primer plano: ${message.notification?.body}');
-      print('Payload: ${message.data}');
-      // Aquí puedes manejar la notificación como desees
-      logger.info(
-          "Mensaje recibido en primer plano: ${message.notification?.title} - ${message.notification?.body}");
-      // Aquí se puede agregar lógica adicional de procesamiento
+      final notification = message.notification;
+      final data = message.data;
+
+      // Extraer los datos de payload
+      String title = notification?.title ?? 'Notificación';
+      String body = notification?.body ?? '';
+      String? imageUrl = data['imageUrl'];
+      String? symbol = data['symbol'];
+      String? alertType = data['alertType'];
+
+      // Mostrar notificación local personalizada
+      NotificationHelper().showNotification(
+        id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+        title: title,
+        body: body,
+        imageUrl: imageUrl,
+        payload: symbol != null
+            ? '{"symbol":"$symbol","alertType":"$alertType"}'
+            : null,
+      );
+
+      logger.info("Mensaje push en primer plano: $title - $body");
     });
   }
 
