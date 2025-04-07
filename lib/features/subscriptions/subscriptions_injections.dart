@@ -8,6 +8,9 @@ import 'package:crypto_alert/features/subscriptions/domain/usecases/create_subsc
 import 'package:crypto_alert/features/subscriptions/domain/usecases/renew_subscription_usecase.dart';
 import 'package:crypto_alert/features/subscriptions/domain/usecases/change_plan_usecase.dart';
 import 'package:crypto_alert/features/subscriptions/domain/usecases/get_current_subscription_usecase.dart';
+import 'package:crypto_alert/features/subscriptions/data/data_sources/in_app_purchase_service.dart';
+import 'package:crypto_alert/features/subscriptions/domain/usecases/buy_subscription_usecase.dart';
+import 'package:crypto_alert/features/subscriptions/domain/usecases/restore_purchases_usecase.dart';
 
 initSubscriptionInjections() {
   // Register the Subscription API as a singleton
@@ -28,4 +31,8 @@ initSubscriptionInjections() {
   sl.registerFactory(() => ChangePlanUseCase(sl<SubscriptionRepository>()));
   sl.registerFactory(
       () => GetCurrentSubscriptionUseCase(sl<SubscriptionRepository>()));
+
+  // Agregar casos de uso para compras in-app
+  sl.registerFactory(() => BuySubscriptionUseCase(sl<InAppPurchaseService>()));
+  sl.registerFactory(() => RestorePurchasesUseCase(sl<InAppPurchaseService>()));
 }

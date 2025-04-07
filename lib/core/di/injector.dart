@@ -16,6 +16,7 @@ import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
 import 'package:get_it/get_it.dart';
 import 'package:crypto_alert/core/network/dio_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:crypto_alert/features/subscriptions/data/data_sources/in_app_purchase_service.dart';
 
 final sl = GetIt.instance;
 
@@ -34,6 +35,9 @@ setupDependencies() async {
   initSettingsInjections();
   initSubscriptionInjections();
   initContactInjections();
+
+  // Registrar el servicio de compras in-app
+  sl.registerLazySingleton<InAppPurchaseService>(() => InAppPurchaseService());
 
   sl.registerLazySingleton<FirebaseService>(() => FirebaseService(
       registerFirebaseTokenUseCase: sl<RegisterFirebaseTokenUseCase>()));
