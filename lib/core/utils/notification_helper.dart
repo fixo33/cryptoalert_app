@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class NotificationHelper {
   static NotificationHelper? _instance;
@@ -47,41 +48,65 @@ class NotificationHelper {
     String? payload,
     String? imageUrl,
     String? largeIcon,
+    String? sound, // opcionalmente se puede pasar o dejar nulo
   }) async {
+    // Si sound es nulo, lo obtenemos de las preferencias
+    sound ??= await _getConfiguredSound();
+
+    // Genera un canal único basado en el sonido seleccionado
+    String channelId = 'push_channel';
+    if (sound != null) {
+      channelId = 'push_channel_$sound';
+    }
+
+    // String icon = 'ic_stat_tradevigil';
+    String icon = 'ic_stat_tradevigil_2';
+
     AndroidNotificationDetails androidDetails;
     if (imageUrl != null && imageUrl.isNotEmpty) {
-      // Descargamos la imagen remota para usarla como icono
       String? localImagePath =
           await _downloadAndSaveFile(imageUrl, 'notification_image');
       if (localImagePath != null) {
         androidDetails = AndroidNotificationDetails(
-          'push_channel',
+          channelId,
           'Push Notifications',
           channelDescription: 'Canal de notificaciones push',
           importance: Importance.max,
           priority: Priority.high,
           largeIcon: FilePathAndroidBitmap(localImagePath),
+          icon: icon,
+          sound:
+              sound != null ? RawResourceAndroidNotificationSound(sound) : null,
         );
       } else {
-        androidDetails = const AndroidNotificationDetails(
-          'push_channel',
+        androidDetails = AndroidNotificationDetails(
+          channelId,
           'Push Notifications',
           channelDescription: 'Canal de notificaciones push',
           importance: Importance.max,
           priority: Priority.high,
+          icon: icon,
+          sound:
+              sound != null ? RawResourceAndroidNotificationSound(sound) : null,
         );
       }
     } else {
-      androidDetails = const AndroidNotificationDetails(
-        'push_channel',
+      androidDetails = AndroidNotificationDetails(
+        channelId,
         'Push Notifications',
         channelDescription: 'Canal de notificaciones push',
         importance: Importance.max,
         priority: Priority.high,
+        icon: icon,
+        sound:
+            sound != null ? RawResourceAndroidNotificationSound(sound) : null,
       );
     }
 
-    const DarwinNotificationDetails iosDetails = DarwinNotificationDetails();
+    // Para iOS se necesita la extensión del archivo
+    final DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
+      sound: sound != null ? '$sound.aiff' : null,
+    );
 
     final NotificationDetails notificationDetails = NotificationDetails(
       android: androidDetails,
@@ -95,5 +120,10 @@ class NotificationHelper {
       notificationDetails,
       payload: payload,
     );
+  }
+
+  Future<String?> _getConfiguredSound() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('notification_sound');
   }
 }
