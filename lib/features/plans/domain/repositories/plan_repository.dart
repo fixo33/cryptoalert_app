@@ -1,5 +1,5 @@
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/features/plans/domain/model/plan.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/features/plans/domain/model/plan.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class PlanRepository {

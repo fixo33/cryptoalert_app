@@ -1,7 +1,7 @@
-import 'package:crypto_alert/core/network/dio_client.dart';
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/features/plans/domain/model/plan.dart';
-import 'package:crypto_alert/features/plans/data/data_sources/abstract_plan_api.dart';
+import 'package:tradevigil/core/network/dio_client.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/features/plans/domain/model/plan.dart';
+import 'package:tradevigil/features/plans/data/data_sources/abstract_plan_api.dart';
 import 'package:dio/dio.dart';
 
 class PlanImplApi implements AbstractPlanApi {
@@ -17,7 +17,8 @@ class PlanImplApi implements AbstractPlanApi {
           .map((plan) => Plan.fromJson(plan))
           .toList();
     } on DioException catch (e) {
-      throw ServerException(e.response?.data['message'], e.response?.statusCode);
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
     } on ServerException {
       rethrow;
     } catch (e) {
@@ -31,7 +32,8 @@ class PlanImplApi implements AbstractPlanApi {
       final response = await _dioClient.dio.get('/plans/$id');
       return Plan.fromJson(response.data);
     } on DioException catch (e) {
-      throw ServerException(e.response?.data['message'], e.response?.statusCode);
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
     } on ServerException {
       rethrow;
     } catch (e) {

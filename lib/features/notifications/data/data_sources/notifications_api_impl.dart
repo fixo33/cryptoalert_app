@@ -1,6 +1,6 @@
-import 'package:crypto_alert/core/network/dio_client.dart';
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/features/notifications/data/data_sources/notifications_api.dart';
+import 'package:tradevigil/core/network/dio_client.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/features/notifications/data/data_sources/notifications_api.dart';
 import 'package:dio/dio.dart';
 
 class NotificationsApiImpl implements NotificationsApi {

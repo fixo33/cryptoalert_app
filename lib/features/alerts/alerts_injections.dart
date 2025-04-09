@@ -1,18 +1,18 @@
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/core/network/dio_client.dart';
-import 'package:crypto_alert/features/alerts/data/data_sources/abstract_alert_api.dart';
-import 'package:crypto_alert/features/alerts/data/data_sources/alert_impl_api.dart';
-import 'package:crypto_alert/features/alerts/data/repositories/alert_repository_impl.dart';
-import 'package:crypto_alert/features/alerts/domain/repositories/abstract_alert_repository.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/get_user_active_alerts_paginated_usecase.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/get_user_history_alerts_paginated_usecase.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/create_alert_usecase.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/get_all_alerts_usecase.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/delete_alert_usecase.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/update_alert_usecase.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_bloc.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/network/dio_client.dart';
+import 'package:tradevigil/features/alerts/data/data_sources/abstract_alert_api.dart';
+import 'package:tradevigil/features/alerts/data/data_sources/alert_impl_api.dart';
+import 'package:tradevigil/features/alerts/data/repositories/alert_repository_impl.dart';
+import 'package:tradevigil/features/alerts/domain/repositories/abstract_alert_repository.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/get_user_active_alerts_paginated_usecase.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/get_user_history_alerts_paginated_usecase.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/create_alert_usecase.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/get_all_alerts_usecase.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/delete_alert_usecase.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/update_alert_usecase.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_bloc.dart';
 
 initAlertInjections() {
   sl.registerLazySingleton<AbstractAlertRepository>(

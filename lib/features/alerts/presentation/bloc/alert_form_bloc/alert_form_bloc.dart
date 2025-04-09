@@ -1,13 +1,13 @@
-import 'package:crypto_alert/data/models/user.dart';
-import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:tradevigil/data/models/user.dart';
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_event.dart';
-import 'package:crypto_alert/core/di/injector.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_event.dart';
+import 'package:tradevigil/core/di/injector.dart';
 
 part 'alert_form_event.dart';
 part 'alert_form_state.dart';

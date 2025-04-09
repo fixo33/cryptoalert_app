@@ -1,7 +1,7 @@
-import 'package:crypto_alert/core/utils/snackbar_helper.dart';
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/features/contact/domain/usecases/send_contact_email_usecase.dart';
-import 'package:crypto_alert/features/contact/presentation/blocs/contact_bloc.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/features/contact/domain/usecases/send_contact_email_usecase.dart';
+import 'package:tradevigil/features/contact/presentation/blocs/contact_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

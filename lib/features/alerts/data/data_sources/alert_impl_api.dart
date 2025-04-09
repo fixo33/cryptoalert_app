@@ -1,8 +1,8 @@
-import 'package:crypto_alert/core/network/dio_client.dart';
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
-import 'package:crypto_alert/features/alerts/data/data_sources/abstract_alert_api.dart';
-import 'package:crypto_alert/shared/domain/models/data_request_params.dart';
+import 'package:tradevigil/core/network/dio_client.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert.dart';
+import 'package:tradevigil/features/alerts/data/data_sources/abstract_alert_api.dart';
+import 'package:tradevigil/shared/domain/models/data_request_params.dart';
 import 'package:dio/dio.dart';
 
 class AlertImplApi implements AbstractAlertApi {

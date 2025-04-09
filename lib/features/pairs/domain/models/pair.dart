@@ -1,4 +1,4 @@
-import 'package:crypto_alert/features/pairs/domain/models/asset.dart';
+import 'package:tradevigil/features/pairs/domain/models/asset.dart';
 
 class Pair {
   final String? id;

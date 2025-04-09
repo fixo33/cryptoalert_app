@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dropdown_search/dropdown_search.dart';
-import 'package:crypto_alert/features/brokers/domain/dto/broker_select_option_with_image_dto.dart';
-import 'package:crypto_alert/features/brokers/presentation/bloc/broker_select_options_cubit.dart';
-import 'package:crypto_alert/core/styles/styles.dart';
+import 'package:tradevigil/features/brokers/domain/dto/broker_select_option_with_image_dto.dart';
+import 'package:tradevigil/features/brokers/presentation/bloc/broker_select_options_cubit.dart';
+import 'package:tradevigil/core/styles/styles.dart';
 
 class BrokerDropdown extends StatefulWidget {
   final Function(BrokerSelectOptionWithImageDto?) onChanged;

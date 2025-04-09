@@ -1,7 +1,7 @@
 // dio_client.dart
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
-import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 import 'package:dio/dio.dart';
 
 class DioClient {

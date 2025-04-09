@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/get_session_usecase.dart';
-import 'package:crypto_alert/features/notifications/domain/usecases/send_test_email_usecase.dart';
-import 'package:crypto_alert/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/features/auth/domain/usecases/get_session_usecase.dart';
+import 'package:tradevigil/features/notifications/domain/usecases/send_test_email_usecase.dart';
+import 'package:tradevigil/core/utils/usecases/usecase.dart';
 import './email_notification_event.dart';
 import './email_notification_state.dart';
 

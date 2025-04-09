@@ -1,4 +1,4 @@
-import 'package:crypto_alert/core/styles/styles.dart';
+import 'package:tradevigil/core/styles/styles.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_styles.dart';
 

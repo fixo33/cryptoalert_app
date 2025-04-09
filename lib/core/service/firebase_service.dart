@@ -1,13 +1,13 @@
 import 'dart:io';
-import 'package:crypto_alert/core/utils/usecases/usecase.dart';
-import 'package:crypto_alert/core/utils/notification_helper.dart';
+import 'package:tradevigil/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/core/utils/notification_helper.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:logging/logging.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/register_firebase_token_usecase.dart';
-import 'package:crypto_alert/features/auth/domain/models/create_device_token_dto.dart';
-import 'package:crypto_alert/core/utils/device_utils.dart';
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/get_session_usecase.dart';
+import 'package:tradevigil/features/auth/domain/usecases/register_firebase_token_usecase.dart';
+import 'package:tradevigil/features/auth/domain/models/create_device_token_dto.dart';
+import 'package:tradevigil/core/utils/device_utils.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/features/auth/domain/usecases/get_session_usecase.dart';
 
 class FirebaseService {
   final FirebaseMessaging _firebaseMessaging;

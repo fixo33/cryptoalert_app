@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
-import 'package:crypto_alert/features/contact/domain/usecases/send_contact_email_usecase.dart';
-import 'package:crypto_alert/features/contact/domain/dto/create_contact_dto.dart';
+import 'package:tradevigil/features/contact/domain/usecases/send_contact_email_usecase.dart';
+import 'package:tradevigil/features/contact/domain/dto/create_contact_dto.dart';
 import 'package:dartz/dartz.dart';
 
 part 'contact_event.dart';

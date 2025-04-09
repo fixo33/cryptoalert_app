@@ -1,8 +1,8 @@
-import 'package:crypto_alert/core/network/dio_client.dart';
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/features/brokers/domain/dto/broker_dto.dart';
-import 'package:crypto_alert/features/brokers/domain/models/broker.dart';
-import 'package:crypto_alert/features/brokers/data/data_sources/abstract_broker_api.dart';
+import 'package:tradevigil/core/network/dio_client.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/features/brokers/domain/dto/broker_dto.dart';
+import 'package:tradevigil/features/brokers/domain/models/broker.dart';
+import 'package:tradevigil/features/brokers/data/data_sources/abstract_broker_api.dart';
 import 'package:dio/dio.dart';
 
 class BrokerImplApi implements AbstractBrokerApi {

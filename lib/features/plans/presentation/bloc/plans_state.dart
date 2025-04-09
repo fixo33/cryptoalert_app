@@ -1,5 +1,5 @@
-import 'package:crypto_alert/features/plans/domain/model/plan.dart';
-import 'package:crypto_alert/features/subscriptions/domain/model/current_subscription_dto.dart';
+import 'package:tradevigil/features/plans/domain/model/plan.dart';
+import 'package:tradevigil/features/subscriptions/domain/model/current_subscription_dto.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class PlansState extends Equatable {

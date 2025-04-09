@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:dropdown_search/dropdown_search.dart';
-import 'package:crypto_alert/features/pairs/domain/dto/pair_with_asset_image_dto.dart';
-import 'package:crypto_alert/features/pairs/presentation/bloc/pair_select_options_cubit.dart';
-import 'package:crypto_alert/core/styles/styles.dart'; // Si usas estilos personalizados
+import 'package:tradevigil/features/pairs/domain/dto/pair_with_asset_image_dto.dart';
+import 'package:tradevigil/features/pairs/presentation/bloc/pair_select_options_cubit.dart';
+import 'package:tradevigil/core/styles/styles.dart'; // Si usas estilos personalizados
 
 class PairDropdown extends StatefulWidget {
   final Function(PairWithAssetImageDto?) onChanged;

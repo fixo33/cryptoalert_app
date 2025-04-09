@@ -1,4 +1,4 @@
-# crypto_alert
+# tradevigil
 
 A new Flutter project.
 

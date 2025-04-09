@@ -1,13 +1,13 @@
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/core/styles/styles.dart';
-import 'package:crypto_alert/core/widgets/custom_dropdown_button_form_field.dart';
-import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
-import 'package:crypto_alert/core/widgets/custom_text_field.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
-import 'package:crypto_alert/features/brokers/presentation/bloc/broker_select_options_cubit.dart';
-import 'package:crypto_alert/features/brokers/presentation/widgets/broker_dropdown.dart';
-import 'package:crypto_alert/features/pairs/presentation/bloc/pair_select_options_cubit.dart';
-import 'package:crypto_alert/features/pairs/presentation/widgets/pair_dropdown.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/styles/styles.dart';
+import 'package:tradevigil/core/widgets/custom_dropdown_button_form_field.dart';
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
+import 'package:tradevigil/core/widgets/custom_text_field.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
+import 'package:tradevigil/features/brokers/presentation/bloc/broker_select_options_cubit.dart';
+import 'package:tradevigil/features/brokers/presentation/widgets/broker_dropdown.dart';
+import 'package:tradevigil/features/pairs/presentation/bloc/pair_select_options_cubit.dart';
+import 'package:tradevigil/features/pairs/presentation/widgets/pair_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

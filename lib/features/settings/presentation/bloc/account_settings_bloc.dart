@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
-import 'package:crypto_alert/core/utils/usecases/usecase.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/get_session_usecase.dart';
-import 'package:crypto_alert/features/subscriptions/domain/usecases/get_current_subscription_usecase.dart';
+import 'package:tradevigil/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/features/auth/domain/usecases/get_session_usecase.dart';
+import 'package:tradevigil/features/subscriptions/domain/usecases/get_current_subscription_usecase.dart';
 import 'package:equatable/equatable.dart';
 
 part 'account_settings_event.dart';

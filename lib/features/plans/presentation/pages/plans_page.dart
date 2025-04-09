@@ -1,11 +1,11 @@
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
-import 'package:crypto_alert/features/plans/presentation/bloc/plans_bloc.dart';
-import 'package:crypto_alert/features/plans/presentation/bloc/plans_event.dart';
-import 'package:crypto_alert/features/plans/presentation/bloc/plans_state.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:tradevigil/features/plans/presentation/bloc/plans_bloc.dart';
+import 'package:tradevigil/features/plans/presentation/bloc/plans_event.dart';
+import 'package:tradevigil/features/plans/presentation/bloc/plans_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:crypto_alert/features/plans/domain/model/plan.dart';
+import 'package:tradevigil/features/plans/domain/model/plan.dart';
 
 class PlansPage extends StatefulWidget {
   const PlansPage({super.key});

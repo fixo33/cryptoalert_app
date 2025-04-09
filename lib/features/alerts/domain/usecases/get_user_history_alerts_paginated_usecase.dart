@@ -1,10 +1,10 @@
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/core/utils/usecases/usecase.dart';
-import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
-import 'package:crypto_alert/features/alerts/domain/models/alert_with_images_dto.dart';
-import 'package:crypto_alert/features/alerts/domain/repositories/abstract_alert_repository.dart';
-import 'package:crypto_alert/features/pairs/domain/repositories/abstract_pair_repository.dart';
-import 'package:crypto_alert/shared/domain/models/data_request_params.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert_with_images_dto.dart';
+import 'package:tradevigil/features/alerts/domain/repositories/abstract_alert_repository.dart';
+import 'package:tradevigil/features/pairs/domain/repositories/abstract_pair_repository.dart';
+import 'package:tradevigil/shared/domain/models/data_request_params.dart';
 import 'package:dartz/dartz.dart';
 
 class GetUserHistoryAlertsPaginatedUseCase

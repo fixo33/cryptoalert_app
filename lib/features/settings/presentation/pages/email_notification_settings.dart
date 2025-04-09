@@ -1,12 +1,12 @@
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/data/models/user.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/data/models/user.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:crypto_alert/core/utils/snackbar_helper.dart';
-import 'package:crypto_alert/features/settings/presentation/bloc/email_notification/email_notification_bloc.dart';
-import 'package:crypto_alert/features/settings/presentation/bloc/email_notification/email_notification_event.dart';
-import 'package:crypto_alert/features/settings/presentation/bloc/email_notification/email_notification_state.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
+import 'package:tradevigil/features/settings/presentation/bloc/email_notification/email_notification_bloc.dart';
+import 'package:tradevigil/features/settings/presentation/bloc/email_notification/email_notification_event.dart';
+import 'package:tradevigil/features/settings/presentation/bloc/email_notification/email_notification_state.dart';
 
 class EmailNotificationSettings extends StatefulWidget {
   const EmailNotificationSettings({super.key});

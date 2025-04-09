@@ -1,4 +1,4 @@
-import 'package:crypto_alert/core/network/error/failures.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class UseCase<T, Params> {

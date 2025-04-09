@@ -1,6 +1,6 @@
-import 'package:crypto_alert/features/pairs/domain/models/pair.dart';
+import 'package:tradevigil/features/pairs/domain/models/pair.dart';
 import 'package:dartz/dartz.dart';
-import 'package:crypto_alert/core/network/error/failures.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
 
 abstract class AbstractPairRepository {
   Future<Either<Failure, List<Pair>>> findAllPairs();

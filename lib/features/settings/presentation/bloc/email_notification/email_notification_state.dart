@@ -1,4 +1,4 @@
-import 'package:crypto_alert/data/models/user.dart';
+import 'package:tradevigil/data/models/user.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class EmailNotificationState extends Equatable {

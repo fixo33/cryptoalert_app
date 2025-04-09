@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:crypto_alert/data/models/device_token_res.dart';
+import 'package:tradevigil/data/models/device_token_res.dart';
 
 abstract class PushNotificationState extends Equatable {
   const PushNotificationState();

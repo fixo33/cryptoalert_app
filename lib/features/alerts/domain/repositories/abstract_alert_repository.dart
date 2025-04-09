@@ -1,6 +1,6 @@
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
-import 'package:crypto_alert/shared/domain/models/data_request_params.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert.dart';
+import 'package:tradevigil/shared/domain/models/data_request_params.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class AbstractAlertRepository {

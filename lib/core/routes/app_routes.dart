@@ -1,13 +1,13 @@
-import 'package:crypto_alert/features/landing/presentation/pages/landing_page.dart';
-import 'package:crypto_alert/features/plans/presentation/pages/plans_page.dart';
-import 'package:crypto_alert/main.dart';
+import 'package:tradevigil/features/landing/presentation/pages/landing_page.dart';
+import 'package:tradevigil/features/plans/presentation/pages/plans_page.dart';
+import 'package:tradevigil/main.dart';
 import 'package:flutter/material.dart';
-import 'package:crypto_alert/features/auth/presentation/pages/login_page.dart';
-import 'package:crypto_alert/features/auth/presentation/pages/signup_page.dart';
-import 'package:crypto_alert/features/reset_password/presentation/pages/reset_password_page.dart';
-import 'package:crypto_alert/features/alerts/presentation/pages/alerts_page.dart';
-import 'package:crypto_alert/features/settings/presentation/pages/settings_page.dart';
-import 'package:crypto_alert/features/contact/presentation/pages/contact_us_page.dart';
+import 'package:tradevigil/features/auth/presentation/pages/login_page.dart';
+import 'package:tradevigil/features/auth/presentation/pages/signup_page.dart';
+import 'package:tradevigil/features/reset_password/presentation/pages/reset_password_page.dart';
+import 'package:tradevigil/features/alerts/presentation/pages/alerts_page.dart';
+import 'package:tradevigil/features/settings/presentation/pages/settings_page.dart';
+import 'package:tradevigil/features/contact/presentation/pages/contact_us_page.dart';
 // Importar las demás páginas según corresponda
 
 class Routes {

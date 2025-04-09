@@ -1,8 +1,8 @@
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/features/contact/domain/dto/create_contact_dto.dart';
-import 'package:crypto_alert/features/contact/domain/repositories/abstract_contact_repository.dart';
-import 'package:crypto_alert/features/contact/data/data_sources/abstract_contact_api.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/features/contact/domain/dto/create_contact_dto.dart';
+import 'package:tradevigil/features/contact/domain/repositories/abstract_contact_repository.dart';
+import 'package:tradevigil/features/contact/data/data_sources/abstract_contact_api.dart';
 import 'package:dartz/dartz.dart';
 
 class ContactRepositoryImpl implements AbstractContactRepository {

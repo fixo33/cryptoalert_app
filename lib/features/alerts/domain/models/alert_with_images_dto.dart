@@ -1,5 +1,5 @@
-import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
-import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert.dart';
 
 class AlertWithImagesDto extends Alert {
   final String baseImageUrl;

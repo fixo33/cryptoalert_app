@@ -1,7 +1,7 @@
-import 'package:crypto_alert/features/alerts/domain/constants/notification_templates.dart';
-import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
-import 'package:crypto_alert/features/alerts/domain/models/alert_with_images_dto.dart';
-import 'package:crypto_alert/shared/presentation/widgets/general_widgets.dart';
+import 'package:tradevigil/features/alerts/domain/constants/notification_templates.dart';
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert_with_images_dto.dart';
+import 'package:tradevigil/shared/presentation/widgets/general_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 

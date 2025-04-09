@@ -1,11 +1,11 @@
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/core/utils/notification_helper.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/utils/notification_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:crypto_alert/core/utils/snackbar_helper.dart';
-import 'package:crypto_alert/features/settings/presentation/bloc/push_notification/push_notification_bloc.dart';
-import 'package:crypto_alert/features/settings/presentation/bloc/push_notification/push_notification_event.dart';
-import 'package:crypto_alert/features/settings/presentation/bloc/push_notification/push_notification_state.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
+import 'package:tradevigil/features/settings/presentation/bloc/push_notification/push_notification_bloc.dart';
+import 'package:tradevigil/features/settings/presentation/bloc/push_notification/push_notification_event.dart';
+import 'package:tradevigil/features/settings/presentation/bloc/push_notification/push_notification_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PushNotificationSettings extends StatefulWidget {

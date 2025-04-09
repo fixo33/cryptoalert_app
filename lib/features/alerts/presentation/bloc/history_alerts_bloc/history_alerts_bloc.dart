@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/get_user_history_alerts_paginated_usecase.dart';
-import 'package:crypto_alert/shared/domain/models/data_request_params.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/get_user_history_alerts_paginated_usecase.dart';
+import 'package:tradevigil/shared/domain/models/data_request_params.dart';
 import 'history_alerts_event.dart';
 import 'history_alerts_state.dart';
 

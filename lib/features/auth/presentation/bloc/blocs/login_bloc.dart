@@ -1,10 +1,10 @@
 import 'package:bloc/bloc.dart';
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/data/models/auth_response.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/login_usecase.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
-import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/data/models/auth_response.dart';
+import 'package:tradevigil/features/auth/domain/usecases/login_usecase.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 

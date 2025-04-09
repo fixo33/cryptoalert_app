@@ -1,6 +1,6 @@
 {
-    "name": "crypto_alert",
-    "short_name": "crypto_alert",
+    "name": "tradevigil",
+    "short_name": "tradevigil",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

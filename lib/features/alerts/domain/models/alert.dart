@@ -1,6 +1,6 @@
 import 'dart:ffi';
 
-import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 
 class Alert {
   final String? id;

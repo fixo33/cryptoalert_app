@@ -1,17 +1,17 @@
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/core/network/dio_client.dart';
-import 'package:crypto_alert/features/auth/data/data_sources/abstract_auth_api.dart';
-import 'package:crypto_alert/features/auth/data/data_sources/auth_impl_api.dart';
-import 'package:crypto_alert/features/auth/data/repositories/auth_repository_impl.dart';
-import 'package:crypto_alert/features/auth/domain/repositories/auth_repository.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/get_device_token_status_usecase.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/login_usecase.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/get_session_usecase.dart'; // Agregada
-import 'package:crypto_alert/features/auth/domain/usecases/register_firebase_token_usecase.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/register_usecase.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/signup_bloc.dart';
-import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/network/dio_client.dart';
+import 'package:tradevigil/features/auth/data/data_sources/abstract_auth_api.dart';
+import 'package:tradevigil/features/auth/data/data_sources/auth_impl_api.dart';
+import 'package:tradevigil/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:tradevigil/features/auth/domain/repositories/auth_repository.dart';
+import 'package:tradevigil/features/auth/domain/usecases/get_device_token_status_usecase.dart';
+import 'package:tradevigil/features/auth/domain/usecases/login_usecase.dart';
+import 'package:tradevigil/features/auth/domain/usecases/get_session_usecase.dart'; // Agregada
+import 'package:tradevigil/features/auth/domain/usecases/register_firebase_token_usecase.dart';
+import 'package:tradevigil/features/auth/domain/usecases/register_usecase.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/signup_bloc.dart';
+import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 
 initAuthInjections() {
   sl.registerSingleton<AbstractAuthApi>(

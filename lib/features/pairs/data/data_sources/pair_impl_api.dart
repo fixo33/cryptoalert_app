@@ -1,7 +1,7 @@
-import 'package:crypto_alert/core/network/dio_client.dart';
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/features/pairs/domain/models/pair.dart';
-import 'package:crypto_alert/features/pairs/data/data_sources/abstract_pair_api.dart';
+import 'package:tradevigil/core/network/dio_client.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/features/pairs/domain/models/pair.dart';
+import 'package:tradevigil/features/pairs/data/data_sources/abstract_pair_api.dart';
 import 'package:dio/dio.dart';
 
 class PairImplApi implements AbstractPairApi {

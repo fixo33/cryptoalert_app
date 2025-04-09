@@ -1,11 +1,11 @@
-import 'package:crypto_alert/core/utils/usecases/usecase.dart';
-import 'package:crypto_alert/features/plans/domain/usecases/get_plans_usecases.dart';
-import 'package:crypto_alert/features/plans/presentation/bloc/plans_event.dart';
-import 'package:crypto_alert/features/plans/presentation/bloc/plans_state.dart';
-import 'package:crypto_alert/features/subscriptions/domain/model/current_subscription_dto.dart';
-import 'package:crypto_alert/features/subscriptions/domain/usecases/get_current_subscription_usecase.dart';
+import 'package:tradevigil/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/features/plans/domain/usecases/get_plans_usecases.dart';
+import 'package:tradevigil/features/plans/presentation/bloc/plans_event.dart';
+import 'package:tradevigil/features/plans/presentation/bloc/plans_state.dart';
+import 'package:tradevigil/features/subscriptions/domain/model/current_subscription_dto.dart';
+import 'package:tradevigil/features/subscriptions/domain/usecases/get_current_subscription_usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:crypto_alert/features/subscriptions/domain/usecases/change_plan_usecase.dart';
+import 'package:tradevigil/features/subscriptions/domain/usecases/change_plan_usecase.dart';
 
 class PlansBloc extends Bloc<PlansEvent, PlansState> {
   final GetPlansUseCase getPlansUseCase;

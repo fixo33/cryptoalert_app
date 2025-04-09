@@ -1,5 +1,5 @@
-import 'package:crypto_alert/features/brokers/domain/dto/broker_dto.dart';
-import 'package:crypto_alert/features/brokers/domain/models/broker.dart';
+import 'package:tradevigil/features/brokers/domain/dto/broker_dto.dart';
+import 'package:tradevigil/features/brokers/domain/models/broker.dart';
 
 abstract class AbstractBrokerApi {
   Future<List<BrokerResponseDto>> getAllBrokers();

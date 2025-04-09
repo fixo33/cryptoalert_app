@@ -1,5 +1,5 @@
-import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
-import 'package:crypto_alert/shared/domain/models/data_request_params.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert.dart';
+import 'package:tradevigil/shared/domain/models/data_request_params.dart';
 
 abstract class AbstractAlertApi {
   Future<void> createAlert(Alert alert);

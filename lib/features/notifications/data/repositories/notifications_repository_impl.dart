@@ -1,7 +1,7 @@
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/features/notifications/data/data_sources/notifications_api.dart';
-import 'package:crypto_alert/features/notifications/domain/repositories/notifications_repository.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/features/notifications/data/data_sources/notifications_api.dart';
+import 'package:tradevigil/features/notifications/domain/repositories/notifications_repository.dart';
 import 'package:dartz/dartz.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 

@@ -1,4 +1,4 @@
-import 'package:crypto_alert/features/plans/domain/model/plan.dart';
+import 'package:tradevigil/features/plans/domain/model/plan.dart';
 
 class PopulatedSubscription {
   final String id;

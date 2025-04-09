@@ -1,4 +1,4 @@
-import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 
 class AlertDetails {
   final String symbol;

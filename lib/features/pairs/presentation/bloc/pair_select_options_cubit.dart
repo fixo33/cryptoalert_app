@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/core/utils/usecases/usecase.dart';
-import 'package:crypto_alert/features/pairs/domain/dto/pair_with_asset_image_dto.dart';
-import 'package:crypto_alert/features/pairs/domain/usecases/get_pairs_with_asset_image_usecase.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/features/pairs/domain/dto/pair_with_asset_image_dto.dart';
+import 'package:tradevigil/features/pairs/domain/usecases/get_pairs_with_asset_image_usecase.dart';
 
 abstract class PairSelectOptionsState {}
 

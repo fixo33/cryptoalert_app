@@ -1,7 +1,7 @@
-import 'package:crypto_alert/core/routes/app_routes.dart';
-import 'package:crypto_alert/core/utils/navigator_service.dart';
-import 'package:crypto_alert/features/contact/presentation/pages/contact_us_page.dart';
-import 'package:crypto_alert/features/plans/presentation/pages/plans_page.dart';
+import 'package:tradevigil/core/routes/app_routes.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
+import 'package:tradevigil/features/contact/presentation/pages/contact_us_page.dart';
+import 'package:tradevigil/features/plans/presentation/pages/plans_page.dart';
 import 'package:flutter/material.dart';
 
 class MenuPage extends StatelessWidget {

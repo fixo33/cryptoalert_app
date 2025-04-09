@@ -1,10 +1,10 @@
-import 'package:crypto_alert/core/utils/usecases/usecase.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/create_alert_usecase.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/delete_alert_usecase.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/get_all_alerts_usecase.dart';
-import 'package:crypto_alert/features/alerts/domain/usecases/update_alert_usecase.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_event.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_state.dart';
+import 'package:tradevigil/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/create_alert_usecase.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/delete_alert_usecase.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/get_all_alerts_usecase.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/update_alert_usecase.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_event.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AlertsBloc extends Bloc<AlertsEvent, AlertsState> {

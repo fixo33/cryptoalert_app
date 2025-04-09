@@ -1,6 +1,5 @@
-
-import 'package:crypto_alert/shared/data/data_sources/local/token_local_data_source.dart';
-import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
+import 'package:tradevigil/shared/data/data_sources/local/token_local_data_source.dart';
+import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 
 class TokenRepositoryImpl implements TokenRepository {
   final TokenLocalDataSource tokenLocalDataSource;

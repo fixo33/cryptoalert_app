@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/signup_bloc.dart';
-import 'package:crypto_alert/core/di/injector.dart'; // para usar sl()
-import 'package:crypto_alert/features/terms/presentation/pages/terms_page.dart';
-import 'package:crypto_alert/features/auth/presentation/pages/login_page.dart';
-import 'package:crypto_alert/core/utils/snackbar_helper.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/signup_bloc.dart';
+import 'package:tradevigil/core/di/injector.dart'; // para usar sl()
+import 'package:tradevigil/features/terms/presentation/pages/terms_page.dart';
+import 'package:tradevigil/features/auth/presentation/pages/login_page.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});

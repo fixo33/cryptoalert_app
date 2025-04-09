@@ -1,17 +1,17 @@
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/core/routes/app_routes.dart';
-import 'package:crypto_alert/core/utils/navigator_service.dart';
-import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/alerts_bloc/alerts_state.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/routes/app_routes.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_state.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../widgets/create_alert_general_tab.dart';
 import '../widgets/create_alert_notifications_tab.dart';
-import 'package:crypto_alert/features/alerts/domain/models/alert.dart';
-import 'package:crypto_alert/core/utils/snackbar_helper.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 
 class CreateAlertPage extends StatefulWidget {
   final Alert? alert;

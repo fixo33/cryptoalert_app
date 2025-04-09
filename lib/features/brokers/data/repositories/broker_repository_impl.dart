@@ -1,9 +1,9 @@
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/features/brokers/domain/dto/broker_dto.dart';
-import 'package:crypto_alert/features/brokers/domain/models/broker.dart';
-import 'package:crypto_alert/features/brokers/data/data_sources/abstract_broker_api.dart';
-import 'package:crypto_alert/features/brokers/domain/repositories/abstract_broker_repository.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/features/brokers/domain/dto/broker_dto.dart';
+import 'package:tradevigil/features/brokers/domain/models/broker.dart';
+import 'package:tradevigil/features/brokers/data/data_sources/abstract_broker_api.dart';
+import 'package:tradevigil/features/brokers/domain/repositories/abstract_broker_repository.dart';
 import 'package:dartz/dartz.dart';
 
 class BrokerRepositoryImpl implements AbstractBrokerRepository {

@@ -1,7 +1,7 @@
-import 'package:crypto_alert/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_bloc.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_event.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_state.dart';
-import 'package:crypto_alert/features/alerts/presentation/widgets/history_list_item.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_bloc.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_event.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_state.dart';
+import 'package:tradevigil/features/alerts/presentation/widgets/history_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

@@ -1,5 +1,5 @@
-import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
-import 'package:crypto_alert/shared/presentation/widgets/general_widgets.dart';
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
+import 'package:tradevigil/shared/presentation/widgets/general_widgets.dart';
 import 'package:flutter/material.dart';
 import '../../domain/models/alert_details.dart';
 

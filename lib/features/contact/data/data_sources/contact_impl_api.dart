@@ -1,7 +1,7 @@
-import 'package:crypto_alert/core/network/dio_client.dart';
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/features/contact/domain/dto/create_contact_dto.dart';
-import 'package:crypto_alert/features/contact/data/data_sources/abstract_contact_api.dart';
+import 'package:tradevigil/core/network/dio_client.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/features/contact/domain/dto/create_contact_dto.dart';
+import 'package:tradevigil/features/contact/data/data_sources/abstract_contact_api.dart';
 import 'package:dio/dio.dart';
 
 class ContactImplApi implements AbstractContactApi {

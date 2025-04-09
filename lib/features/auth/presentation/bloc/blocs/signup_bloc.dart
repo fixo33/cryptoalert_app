@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/data/models/auth_response.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/register_usecase.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/data/models/auth_response.dart';
+import 'package:tradevigil/features/auth/domain/usecases/register_usecase.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 

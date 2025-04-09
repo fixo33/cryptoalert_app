@@ -1,4 +1,4 @@
-import 'package:crypto_alert/data/models/pricing_option.dart';
+import 'package:tradevigil/data/models/pricing_option.dart';
 
 class Plan {
   final String? id;

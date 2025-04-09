@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:crypto_alert/core/routes/app_routes.dart';
-import 'package:crypto_alert/core/utils/navigator_service.dart';
+import 'package:tradevigil/core/routes/app_routes.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
 
 class LandingPage extends StatelessWidget {
   const LandingPage({super.key});

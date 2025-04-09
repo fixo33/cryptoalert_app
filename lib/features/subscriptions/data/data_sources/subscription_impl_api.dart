@@ -1,7 +1,7 @@
-import 'package:crypto_alert/core/network/dio_client.dart';
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/features/subscriptions/domain/model/current_subscription_dto.dart';
-import 'package:crypto_alert/features/subscriptions/domain/model/subscription.dart';
+import 'package:tradevigil/core/network/dio_client.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/features/subscriptions/domain/model/current_subscription_dto.dart';
+import 'package:tradevigil/features/subscriptions/domain/model/subscription.dart';
 import 'abstract_subscription_api.dart';
 import 'package:dio/dio.dart';
 

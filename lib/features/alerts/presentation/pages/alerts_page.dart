@@ -1,15 +1,15 @@
-import 'package:crypto_alert/features/alerts/domain/constants/active_alert_templates.dart';
-import 'package:crypto_alert/features/alerts/domain/enums/alert_enums.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
-import 'package:crypto_alert/features/auth/presentation/pages/login_page.dart';
+import 'package:tradevigil/features/alerts/domain/constants/active_alert_templates.dart';
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:tradevigil/features/auth/presentation/pages/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'create_alert_page.dart'; // Importar la nueva página de creación de alerta
 import '../widgets/alert_list_item.dart'; // Import the new widget
 import '../../domain/models/alert_details.dart'; // Import the new AlertDetails class
-import 'package:crypto_alert/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_bloc.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_event.dart';
-import 'package:crypto_alert/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_state.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_bloc.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_event.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_state.dart';
 
 class AlertsPage extends StatefulWidget {
   const AlertsPage({super.key});

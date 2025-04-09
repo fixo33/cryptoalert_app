@@ -1,11 +1,11 @@
-import 'package:crypto_alert/core/routes/app_routes.dart';
-import 'package:crypto_alert/core/utils/navigator_service.dart';
-import 'package:crypto_alert/core/utils/snackbar_helper.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/auth_bloc.dart';
-import 'package:crypto_alert/features/auth/presentation/bloc/blocs/login_bloc.dart';
-import 'package:crypto_alert/features/auth/presentation/pages/signup_page.dart';
+import 'package:tradevigil/core/routes/app_routes.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/login_bloc.dart';
+import 'package:tradevigil/features/auth/presentation/pages/signup_page.dart';
 import 'package:flutter/material.dart';
-import 'package:crypto_alert/features/reset_password/presentation/pages/reset_password_page.dart';
+import 'package:tradevigil/features/reset_password/presentation/pages/reset_password_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginPage extends StatefulWidget {

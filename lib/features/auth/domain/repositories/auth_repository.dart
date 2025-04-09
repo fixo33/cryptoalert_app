@@ -1,10 +1,10 @@
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/data/models/auth_response.dart';
-import 'package:crypto_alert/data/models/user.dart';
-import 'package:crypto_alert/data/models/device_token_res.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/data/models/auth_response.dart';
+import 'package:tradevigil/data/models/user.dart';
+import 'package:tradevigil/data/models/device_token_res.dart';
 import 'package:dartz/dartz.dart';
-import 'package:crypto_alert/features/auth/domain/models/create_device_token_dto.dart';
-import 'package:crypto_alert/features/auth/domain/models/token_status_dto.dart';
+import 'package:tradevigil/features/auth/domain/models/create_device_token_dto.dart';
+import 'package:tradevigil/features/auth/domain/models/token_status_dto.dart';
 
 abstract class AuthRepository {
   Future<Either<Failure, AuthResponse>> login(String email, String password);

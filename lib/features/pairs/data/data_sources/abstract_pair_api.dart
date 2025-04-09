@@ -1,4 +1,4 @@
-import 'package:crypto_alert/features/pairs/domain/models/pair.dart';
+import 'package:tradevigil/features/pairs/domain/models/pair.dart';
 
 abstract class AbstractPairApi {
   Future<List<Pair>> findAllPairs();

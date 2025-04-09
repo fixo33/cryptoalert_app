@@ -1,8 +1,8 @@
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/features/pairs/domain/models/pair.dart';
-import 'package:crypto_alert/features/pairs/data/data_sources/abstract_pair_api.dart';
-import 'package:crypto_alert/features/pairs/domain/repositories/abstract_pair_repository.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/features/pairs/domain/models/pair.dart';
+import 'package:tradevigil/features/pairs/data/data_sources/abstract_pair_api.dart';
+import 'package:tradevigil/features/pairs/domain/repositories/abstract_pair_repository.dart';
 import 'package:dartz/dartz.dart';
 
 class PairRepositoryImpl implements AbstractPairRepository {

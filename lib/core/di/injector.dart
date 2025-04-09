@@ -1,22 +1,22 @@
 // lib/core/di/injector.dart
-import 'package:crypto_alert/core/service/firebase_service.dart';
-import 'package:crypto_alert/core/utils/notification_helper.dart';
-import 'package:crypto_alert/features/alerts/alerts_injections.dart';
-import 'package:crypto_alert/features/auth/auth_injections.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/register_firebase_token_usecase.dart';
-import 'package:crypto_alert/features/brokers/broker_injections.dart';
-import 'package:crypto_alert/features/contact/contact_injections.dart';
-import 'package:crypto_alert/features/notifications/notifications_injections.dart';
-import 'package:crypto_alert/features/pairs/pair_injections.dart';
-import 'package:crypto_alert/features/plans/plans_injections.dart';
-import 'package:crypto_alert/features/settings/settings_injections.dart';
-import 'package:crypto_alert/features/subscriptions/subscriptions_injections.dart';
-import 'package:crypto_alert/shared/app_injections.dart';
-import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
+import 'package:tradevigil/core/service/firebase_service.dart';
+import 'package:tradevigil/core/utils/notification_helper.dart';
+import 'package:tradevigil/features/alerts/alerts_injections.dart';
+import 'package:tradevigil/features/auth/auth_injections.dart';
+import 'package:tradevigil/features/auth/domain/usecases/register_firebase_token_usecase.dart';
+import 'package:tradevigil/features/brokers/broker_injections.dart';
+import 'package:tradevigil/features/contact/contact_injections.dart';
+import 'package:tradevigil/features/notifications/notifications_injections.dart';
+import 'package:tradevigil/features/pairs/pair_injections.dart';
+import 'package:tradevigil/features/plans/plans_injections.dart';
+import 'package:tradevigil/features/settings/settings_injections.dart';
+import 'package:tradevigil/features/subscriptions/subscriptions_injections.dart';
+import 'package:tradevigil/shared/app_injections.dart';
+import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 import 'package:get_it/get_it.dart';
-import 'package:crypto_alert/core/network/dio_client.dart';
+import 'package:tradevigil/core/network/dio_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:crypto_alert/features/subscriptions/data/data_sources/in_app_purchase_service.dart';
+import 'package:tradevigil/features/subscriptions/data/data_sources/in_app_purchase_service.dart';
 
 final sl = GetIt.instance;
 

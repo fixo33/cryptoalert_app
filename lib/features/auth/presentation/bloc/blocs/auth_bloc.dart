@@ -1,9 +1,9 @@
 import 'package:bloc/bloc.dart';
-import 'package:crypto_alert/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/core/utils/usecases/usecase.dart';
 import 'package:equatable/equatable.dart';
-import 'package:crypto_alert/data/models/auth_response.dart';
-import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
-import 'package:crypto_alert/features/auth/domain/usecases/get_session_usecase.dart';
+import 'package:tradevigil/data/models/auth_response.dart';
+import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
+import 'package:tradevigil/features/auth/domain/usecases/get_session_usecase.dart';
 
 part '../events/auth_event.dart';
 part '../states/auth_state.dart';

@@ -1,8 +1,8 @@
-import 'package:crypto_alert/core/di/injector.dart';
-import 'package:crypto_alert/shared/data/data_sources/local/token_local_data_source.dart';
-import 'package:crypto_alert/shared/data/data_sources/local/token_local_data_source_impl.dart';
-import 'package:crypto_alert/shared/data/repositories/token_repository_impl.dart';
-import 'package:crypto_alert/shared/domain/repositories/token_repository.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/shared/data/data_sources/local/token_local_data_source.dart';
+import 'package:tradevigil/shared/data/data_sources/local/token_local_data_source_impl.dart';
+import 'package:tradevigil/shared/data/repositories/token_repository_impl.dart';
+import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 initAppInjections() async {

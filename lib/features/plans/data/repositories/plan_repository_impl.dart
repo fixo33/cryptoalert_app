@@ -1,8 +1,8 @@
-import 'package:crypto_alert/core/network/error/exceptions.dart';
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/features/plans/domain/model/plan.dart';
-import 'package:crypto_alert/features/plans/data/data_sources/abstract_plan_api.dart';
-import 'package:crypto_alert/features/plans/domain/repositories/plan_repository.dart';
+import 'package:tradevigil/core/network/error/exceptions.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/features/plans/domain/model/plan.dart';
+import 'package:tradevigil/features/plans/data/data_sources/abstract_plan_api.dart';
+import 'package:tradevigil/features/plans/domain/repositories/plan_repository.dart';
 import 'package:dartz/dartz.dart';
 
 class PlanRepositoryImpl implements PlanRepository {

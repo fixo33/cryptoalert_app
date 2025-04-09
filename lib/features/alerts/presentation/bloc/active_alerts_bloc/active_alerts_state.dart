@@ -1,4 +1,4 @@
-import 'package:crypto_alert/features/alerts/domain/models/alert_with_images_dto.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert_with_images_dto.dart';
 import 'package:equatable/equatable.dart';
 
 abstract class ActiveAlertsState extends Equatable {

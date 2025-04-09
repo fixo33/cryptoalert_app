@@ -1,6 +1,6 @@
-import 'package:crypto_alert/features/subscriptions/domain/model/subscription.dart';
-import 'package:crypto_alert/core/network/error/failures.dart';
-import 'package:crypto_alert/features/subscriptions/domain/model/current_subscription_dto.dart';
+import 'package:tradevigil/features/subscriptions/domain/model/subscription.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
+import 'package:tradevigil/features/subscriptions/domain/model/current_subscription_dto.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class SubscriptionRepository {
