@@ -45,6 +45,11 @@ class InAppPurchaseService {
   bool _isAvailable = false;
   bool _isLoading = false;
 
+  String? _lastPurchaseToken; // Nuevo: almacenar el último purchaseToken
+
+  String? get lastPurchaseToken =>
+      _lastPurchaseToken; // Getter para purchaseToken
+
   Future<void> initialize() async {
     _isLoading = true;
     try {
@@ -143,6 +148,7 @@ class InAppPurchaseService {
               .billingClientPurchase
               .purchaseToken
           : purchaseDetails.verificationData.serverVerificationData;
+      _lastPurchaseToken = purchaseToken; // Guardar el token
 
       final String productId = purchaseDetails.productID;
 

@@ -196,10 +196,11 @@ class PlanCard extends StatelessWidget {
     }
 
     // Para planes de pago
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    return Wrap(
+      spacing: 8.0,
+      runSpacing: 8.0,
       children: plan.pricingOptions.map((option) {
-        final isAnnual = option.type.toLowerCase().contains('anual');
+        final isAnnual = option.type.toLowerCase().contains('annually');
         final planInfo = _getStoreProductInfo(plan, isAnnual);
 
         return Padding(

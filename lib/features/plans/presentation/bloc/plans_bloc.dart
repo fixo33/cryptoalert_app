@@ -7,18 +7,21 @@ import 'package:tradevigil/features/subscriptions/domain/usecases/get_current_su
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/subscriptions/domain/usecases/change_plan_usecase.dart';
 import 'package:tradevigil/features/subscriptions/domain/usecases/buy_subscription_usecase.dart';
+import 'package:tradevigil/features/subscriptions/data/data_sources/in_app_purchase_service.dart';
 
 class PlansBloc extends Bloc<PlansEvent, PlansState> {
   final GetPlansUseCase getPlansUseCase;
   final GetCurrentSubscriptionUseCase getCurrentSubscriptionUseCase;
   final ChangePlanUseCase changePlanUseCase;
   final BuySubscriptionUseCase buySubscriptionUseCase;
+  final InAppPurchaseService inAppPurchaseService;
 
   PlansBloc({
     required this.getPlansUseCase,
     required this.getCurrentSubscriptionUseCase,
     required this.changePlanUseCase,
     required this.buySubscriptionUseCase,
+    required this.inAppPurchaseService,
   }) : super(PlansInitial()) {
     on<LoadPlans>((event, emit) async {
       emit(PlansLoading());
@@ -48,11 +51,13 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
           isProcessing: true,
         ));
 
+        final purchaseToken = inAppPurchaseService.lastPurchaseToken ?? "";
         final failureOrSubscription = await changePlanUseCase(ChangePlanParams(
           userId: currentState.currentSubscription?.subscription.userId,
           newPlanId: event.newPlanId,
           pricingId: event.pricingId,
           paymentMethod: event.paymentMethod,
+          purchaseToken: purchaseToken,
         ));
         failureOrSubscription.fold(
           (failure) async {

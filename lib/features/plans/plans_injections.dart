@@ -19,13 +19,10 @@ initPlanInjections() {
 
   sl.registerFactory(() => GetPlansUseCase(sl<PlanRepository>()));
 
-  // UseCases
-  sl.registerLazySingleton(
-      () => BuySubscriptionUseCase(sl<InAppPurchaseService>()));
-
   sl.registerFactory(() => PlansBloc(
       getPlansUseCase: sl<GetPlansUseCase>(),
       getCurrentSubscriptionUseCase: sl<GetCurrentSubscriptionUseCase>(),
       changePlanUseCase: sl<ChangePlanUseCase>(),
-      buySubscriptionUseCase: sl()));
+      buySubscriptionUseCase: sl(),
+      inAppPurchaseService: sl()));
 }
