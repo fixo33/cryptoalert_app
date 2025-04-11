@@ -6,16 +6,19 @@ import 'package:tradevigil/features/subscriptions/domain/model/current_subscript
 import 'package:tradevigil/features/subscriptions/domain/usecases/get_current_subscription_usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/subscriptions/domain/usecases/change_plan_usecase.dart';
+import 'package:tradevigil/features/subscriptions/domain/usecases/buy_subscription_usecase.dart';
 
 class PlansBloc extends Bloc<PlansEvent, PlansState> {
   final GetPlansUseCase getPlansUseCase;
   final GetCurrentSubscriptionUseCase getCurrentSubscriptionUseCase;
   final ChangePlanUseCase changePlanUseCase;
+  final BuySubscriptionUseCase buySubscriptionUseCase;
 
   PlansBloc({
     required this.getPlansUseCase,
     required this.getCurrentSubscriptionUseCase,
     required this.changePlanUseCase,
+    required this.buySubscriptionUseCase,
   }) : super(PlansInitial()) {
     on<LoadPlans>((event, emit) async {
       emit(PlansLoading());
@@ -39,6 +42,12 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
     on<ChangePlan>((event, emit) async {
       if (state is PlansLoaded) {
         final currentState = state as PlansLoaded;
+        emit(PlansLoaded(
+          currentState.plans,
+          currentSubscription: currentState.currentSubscription,
+          isProcessing: true,
+        ));
+
         final failureOrSubscription = await changePlanUseCase(ChangePlanParams(
           userId: currentState.currentSubscription?.subscription.userId,
           newPlanId: event.newPlanId,
@@ -51,6 +60,7 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
               currentState.plans,
               currentSubscription: currentState.currentSubscription,
               message: 'Error al cambiar de plan: ${failure.errorMessage}',
+              isProcessing: false,
             ));
           },
           (updatedSubscription) async {
@@ -66,9 +76,42 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
               currentState.plans,
               currentSubscription: updatedDto,
               message: 'Plan cambiado exitosamente',
+              isProcessing: false,
             ));
           },
         );
+      }
+    });
+
+    on<BuySubscription>((event, emit) async {
+      if (state is PlansLoaded) {
+        final currentState = state as PlansLoaded;
+        emit(PlansLoaded(
+          currentState.plans,
+          currentSubscription: currentState.currentSubscription,
+          isProcessingPurchase: true,
+        ));
+
+        final result = await buySubscriptionUseCase(BuySubscriptionParams(
+          productId: event.productId,
+          planId: event.planId,
+        ));
+
+        result.fold((failure) {
+          emit(PlansLoaded(
+            currentState.plans,
+            currentSubscription: currentState.currentSubscription,
+            message: 'Error en la compra: ${failure.errorMessage}',
+            isProcessingPurchase: false,
+          ));
+        }, (_) {
+          emit(PlansLoaded(
+            currentState.plans,
+            currentSubscription: currentState.currentSubscription,
+            message: 'Procesando compra...',
+            isProcessingPurchase: false,
+          ));
+        });
       }
     });
   }

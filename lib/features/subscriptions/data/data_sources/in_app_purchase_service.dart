@@ -9,13 +9,17 @@ class InAppPurchaseService {
   final InAppPurchase _inAppPurchase = InAppPurchase.instance;
   StreamSubscription<List<PurchaseDetails>>? _subscription;
 
-  // IDs de tus productos (cambia por los IDs que registraste en Google Play)
-  static const String _kSilverSubscriptionId = 'subscription_silver';
-  static const String _kGoldSubscriptionId = 'subscription_gold';
+  // IDs de tus productos configurados en Google Play
+  static const String _kTraderMonthlyId = 'monthly-trader-plan';
+  static const String _kTraderAnnualId = 'annual-trader-plan';
+  static const String _kProMonthlyId = 'monthly-pro-plan';
+  static const String _kProAnnualId = 'annual-pro-plan';
 
   static const List<String> _kProductIds = <String>[
-    _kSilverSubscriptionId,
-    _kGoldSubscriptionId,
+    _kTraderMonthlyId,
+    _kTraderAnnualId,
+    _kProMonthlyId,
+    _kProAnnualId,
   ];
 
   List<ProductDetails> _products = [];
@@ -32,45 +36,69 @@ class InAppPurchaseService {
       StreamController<List<ProductDetails>>.broadcast();
   Stream<List<ProductDetails>> get productsStream => _productsController.stream;
 
+  // Stream para estado de compra individual
+  final _purchaseStatusController =
+      StreamController<PurchaseStatus>.broadcast();
+  Stream<PurchaseStatus> get purchaseStatusStream =>
+      _purchaseStatusController.stream;
+
   bool _isAvailable = false;
+  bool _isLoading = false;
 
   Future<void> initialize() async {
-    final available = await _inAppPurchase.isAvailable();
-    _isAvailable = available;
+    _isLoading = true;
+    try {
+      final available = await _inAppPurchase.isAvailable();
+      _isAvailable = available;
 
-    if (!available) {
-      _productsController.add([]);
-      return;
+      if (!available) {
+        _productsController.add([]);
+        _isLoading = false;
+        return;
+      }
+
+      // Escuchar actualizaciones de compras
+      _subscription =
+          _inAppPurchase.purchaseStream.listen(_onPurchaseUpdate, onDone: () {
+        _subscription?.cancel();
+      }, onError: (error) {
+        // Manejar errores
+        _purchaseStatusController.add(PurchaseStatus.error);
+      });
+
+      // Cargar los productos
+      await _loadProducts();
+    } catch (e) {
+      print("Error inicializando IAP: $e");
+    } finally {
+      _isLoading = false;
     }
-
-    // Escuchar actualizaciones de compras
-    _subscription =
-        _inAppPurchase.purchaseStream.listen(_onPurchaseUpdate, onDone: () {
-      _subscription?.cancel();
-    }, onError: (error) {
-      // Manejar errores
-    });
-
-    // Cargar los productos
-    await _loadProducts();
   }
 
   Future<void> _loadProducts() async {
-    final ProductDetailsResponse response =
-        await _inAppPurchase.queryProductDetails(_kProductIds.toSet());
+    try {
+      final ProductDetailsResponse response =
+          await _inAppPurchase.queryProductDetails(_kProductIds.toSet());
 
-    if (response.error != null) {
-      // Manejar error de consulta
-      return;
+      if (response.error != null) {
+        // Manejar error de consulta
+        print("Error cargando productos: ${response.error}");
+        return;
+      }
+
+      _products = response.productDetails;
+      _productsController.add(_products);
+    } catch (e) {
+      print("Error en _loadProducts: $e");
     }
-
-    _products = response.productDetails;
-    _productsController.add(_products);
   }
 
   Future<void> _onPurchaseUpdate(
       List<PurchaseDetails> purchaseDetailsList) async {
     for (final purchaseDetails in purchaseDetailsList) {
+      // Notificar estado de compra actual
+      _purchaseStatusController.add(purchaseDetails.status);
+
       if (purchaseDetails.status == PurchaseStatus.pending) {
         // Actualizar UI para mostrar estado pendiente
       } else if (purchaseDetails.status == PurchaseStatus.purchased ||
@@ -80,12 +108,13 @@ class InAppPurchaseService {
 
         if (valid) {
           // Entregar el producto
-          _deliverProduct(purchaseDetails);
+          await _deliverProduct(purchaseDetails);
         } else {
           // Manejar compra inválida
         }
       } else if (purchaseDetails.status == PurchaseStatus.error) {
         // Manejar error
+        print("Error en la compra: ${purchaseDetails.error}");
       }
 
       // Completar la transacción
@@ -105,21 +134,89 @@ class InAppPurchaseService {
     return true;
   }
 
-  void _deliverProduct(PurchaseDetails purchaseDetails) {
-    // Implementa la lógica para entregar el producto
-    // Por ejemplo, actualizar los límites del usuario, desbloquear funciones, etc.
+  Future<void> _deliverProduct(PurchaseDetails purchaseDetails) async {
+    try {
+      // Aquí debes enviar los detalles de la compra a tu backend para validación
+      // y activación de la suscripción
+      final String purchaseToken = Platform.isAndroid
+          ? (purchaseDetails as GooglePlayPurchaseDetails)
+              .billingClientPurchase
+              .purchaseToken
+          : purchaseDetails.verificationData.serverVerificationData;
+
+      final String productId = purchaseDetails.productID;
+
+      // Determinar el plan y tipo basado en el productId
+      String planId = '';
+      String pricingId = '';
+
+      if (productId == _kTraderMonthlyId) {
+        planId = 'trader_plan';
+        pricingId = 'monthly-trader-plan';
+      } else if (productId == _kTraderAnnualId) {
+        planId = 'trader_plan';
+        pricingId = 'annual-trader-plan';
+      } else if (productId == _kProMonthlyId) {
+        planId = 'pro_plan';
+        pricingId = 'monthly-pro-plan';
+      } else if (productId == _kProAnnualId) {
+        planId = 'pro_plan';
+        pricingId = 'annual-pro-plan';
+      }
+
+      // Llamar a tu API para verificar y activar la suscripción
+      await _validatePurchaseWithBackend(
+          purchaseToken: purchaseToken,
+          productId: productId,
+          planId: planId,
+          pricingId: pricingId);
+    } catch (e) {
+      print('Error al entregar el producto: $e');
+    }
+  }
+
+  Future<void> _validatePurchaseWithBackend({
+    required String purchaseToken,
+    required String productId,
+    required String planId,
+    required String pricingId,
+  }) async {
+    // Implementar llamada a tu API para validar la compra
+    // Ejemplo (ajustar según tu implementación):
+    try {
+      // final response = await _dioClient.dio.post(
+      //   '/subscriptions/validate-purchase',
+      //   data: {
+      //     'purchaseToken': purchaseToken,
+      //     'productId': productId,
+      //     'planId': planId,
+      //     'pricingId': pricingId,
+      //     'platform': Platform.isAndroid ? 'android' : 'ios',
+      //   },
+      // );
+      print(
+          'Validando compra con backend: $purchaseToken, $productId, $planId, $pricingId');
+    } catch (e) {
+      print('Error al validar con backend: $e');
+      rethrow;
+    }
   }
 
   Future<void> buySubscription(String productId) async {
     if (!_isAvailable) {
-      return;
+      throw Exception("Las compras in-app no están disponibles");
     }
 
-    final ProductDetails? productDetails =
-        _products.firstWhere((product) => product.id == productId);
+    if (_isLoading) {
+      throw Exception("El servicio de compras se está inicializando");
+    }
 
-    if (productDetails == null) {
-      return;
+    ProductDetails? productDetails;
+    try {
+      productDetails =
+          _products.firstWhere((product) => product.id == productId);
+    } catch (e) {
+      throw Exception("Producto no encontrado: $productId");
     }
 
     // Buscar suscripción existente para casos de upgrade/downgrade
@@ -141,7 +238,13 @@ class InAppPurchaseService {
           )
         : PurchaseParam(productDetails: productDetails);
 
-    await _inAppPurchase.buyNonConsumable(purchaseParam: purchaseParam);
+    try {
+      _purchaseStatusController.add(PurchaseStatus.pending);
+      await _inAppPurchase.buyNonConsumable(purchaseParam: purchaseParam);
+    } catch (e) {
+      _purchaseStatusController.add(PurchaseStatus.error);
+      throw Exception("Error iniciando la compra: $e");
+    }
   }
 
   GooglePlayPurchaseDetails? _getOldSubscription(
@@ -151,16 +254,26 @@ class InAppPurchaseService {
         Map<String, PurchaseDetails>.fromEntries(_purchases
             .map((purchase) => MapEntry(purchase.productID, purchase)));
 
+    // Lógica para determinar si hay una suscripción existente que debe ser reemplazada
+    // Tabla de posibles upgrades/downgrades
+    final Map<String, List<String>> replacementMap = {
+      _kTraderMonthlyId: [_kProMonthlyId, _kProAnnualId],
+      _kTraderAnnualId: [_kProMonthlyId, _kProAnnualId],
+      _kProMonthlyId: [_kTraderMonthlyId, _kTraderAnnualId],
+      _kProAnnualId: [_kTraderMonthlyId, _kTraderAnnualId],
+    };
+
+    // Buscar si hay alguna suscripción que debería ser reemplazada
     GooglePlayPurchaseDetails? oldSubscription;
 
-    if (productDetails.id == _kSilverSubscriptionId &&
-        purchases[_kGoldSubscriptionId] != null) {
-      oldSubscription =
-          purchases[_kGoldSubscriptionId] as GooglePlayPurchaseDetails;
-    } else if (productDetails.id == _kGoldSubscriptionId &&
-        purchases[_kSilverSubscriptionId] != null) {
-      oldSubscription =
-          purchases[_kSilverSubscriptionId] as GooglePlayPurchaseDetails;
+    final possibleReplacements = replacementMap[productDetails.id];
+    if (possibleReplacements != null) {
+      for (final replaceable in possibleReplacements) {
+        if (purchases.containsKey(replaceable)) {
+          oldSubscription = purchases[replaceable] as GooglePlayPurchaseDetails;
+          break;
+        }
+      }
     }
 
     return oldSubscription;
@@ -174,8 +287,10 @@ class InAppPurchaseService {
     _subscription?.cancel();
     _purchaseController.close();
     _productsController.close();
+    _purchaseStatusController.close();
   }
 
   List<ProductDetails> get products => _products;
   bool get isAvailable => _isAvailable;
+  bool get isLoading => _isLoading;
 }

@@ -37,6 +37,19 @@ class _PlansPageState extends State<PlansPage> {
               } else if (state is PlansError) {
                 return Center(child: Text('Error: ${state.message}'));
               } else if (state is PlansLoaded) {
+                if (state.isProcessing || state.isProcessingPurchase) {
+                  return const Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CircularProgressIndicator(),
+                        SizedBox(height: 16),
+                        Text('Procesando su solicitud...'),
+                      ],
+                    ),
+                  );
+                }
+
                 // Use AuthBloc instance to check if the user is authenticated
                 final authState = context.watch<AuthBloc>().state;
                 final isLoggedIn = authState is Authenticated;
@@ -118,6 +131,25 @@ class PlanCard extends StatelessWidget {
     );
   }
 
+  // Mapeo de planes a IDs de productos en la tienda
+  Map<String, String>? _getStoreProductInfo(Plan plan, bool isAnnual) {
+    // Mapeo de planes a IDs de producto en la tienda
+    switch (plan.name.toLowerCase()) {
+      case 'trader':
+        return {
+          'productId': isAnnual ? 'annual-trader-plan' : 'monthly-trader-plan',
+          'planId': 'trader_plan'
+        };
+      case 'pro':
+        return {
+          'productId': isAnnual ? 'annual-pro-plan' : 'monthly-pro-plan',
+          'planId': 'pro_plan'
+        };
+      default:
+        return null;
+    }
+  }
+
   Widget _buildFooter(BuildContext context) {
     // Si es el plan actual, mostrar "Active"
     if (isCurrent) {
@@ -125,7 +157,8 @@ class PlanCard extends StatelessWidget {
           style: TextStyle(
               fontSize: 16, color: Colors.green, fontWeight: FontWeight.bold));
     }
-    // Si no está logueado, abrir la pantalla de login para contratar un plan
+
+    // Si no está logueado, abrir la pantalla de login
     if (!isLoggedIn) {
       if (plan.pricingOptions.any((option) => option.price <= 0.0)) {
         return ElevatedButton(
@@ -147,31 +180,45 @@ class PlanCard extends StatelessWidget {
         );
       }
     }
-    // Usuario logueado y plan no es el actual: llamar a changePlan
+
+    // Para el plan gratuito
     if (plan.pricingOptions.any((option) => option.price <= 0.0)) {
       return ElevatedButton(
         onPressed: () {
           context.read<PlansBloc>().add(ChangePlan(
                 newPlanId: plan.id!,
                 pricingId: plan.pricingOptions.first.id,
-                paymentMethod: 'card',
+                paymentMethod: 'free',
               ));
         },
-        child: const Text("GET STARTED"),
+        child: const Text("Activar plan gratuito"),
       );
     }
+
+    // Para planes de pago
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: plan.pricingOptions.map((option) {
+        final isAnnual = option.type.toLowerCase().contains('anual');
+        final planInfo = _getStoreProductInfo(plan, isAnnual);
+
         return Padding(
           padding: const EdgeInsets.only(right: 8.0),
           child: ElevatedButton(
             onPressed: () {
-              context.read<PlansBloc>().add(ChangePlan(
-                    newPlanId: plan.id!,
-                    pricingId: option.id,
-                    paymentMethod: 'card',
-                  ));
+              if (planInfo != null && planInfo['productId']!.isNotEmpty) {
+                context.read<PlansBloc>().add(BuySubscription(
+                      productId: planInfo['productId']!,
+                      planId: planInfo['planId']!,
+                    ));
+              } else {
+                // Fallback al método anterior para planes que no tienen equivalente en Google
+                context.read<PlansBloc>().add(ChangePlan(
+                      newPlanId: plan.id!,
+                      pricingId: option.id,
+                      paymentMethod: 'card',
+                    ));
+              }
             },
             child: Text("\$${option.price} / ${option.type}"),
           ),

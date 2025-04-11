@@ -4,7 +4,7 @@ import 'package:tradevigil/features/subscriptions/domain/model/current_subscript
 abstract class AbstractSubscriptionApi {
   Future<Subscription> createSubscription(Map<String, dynamic> dto);
   Future<Subscription> renewSubscription(String userId);
-  Future<Subscription> changePlan(
-      String? userId, String newPlanId, String pricingId, String paymentMethod);
+  Future<Subscription> changePlan(String? userId, String newPlanId,
+      String pricingId, String paymentMethod, String purchaseToken);
   Future<CurrentSubscriptionDto> getCurrentSubscription();
 }

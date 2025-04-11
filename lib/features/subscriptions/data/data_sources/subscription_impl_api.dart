@@ -42,7 +42,7 @@ class SubscriptionImplApi implements AbstractSubscriptionApi {
 
   @override
   Future<Subscription> changePlan(String? userId, String newPlanId,
-      String pricingId, String paymentMethod) async {
+      String pricingId, String paymentMethod, String purchaseToken) async {
     try {
       final response = await _dioClient.dio.post(
         '/subscriptions/change-plan',
@@ -51,6 +51,7 @@ class SubscriptionImplApi implements AbstractSubscriptionApi {
           'pricingId': pricingId,
           'paymentMethod': paymentMethod,
           'userId': userId,
+          'purchaseToken': purchaseToken,
         },
       );
       return Subscription.fromJson(response.data);

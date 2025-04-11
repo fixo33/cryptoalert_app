@@ -39,11 +39,15 @@ class SubscriptionRepositoryImpl implements SubscriptionRepository {
   }
 
   @override
-  Future<Either<Failure, Subscription>> changePlan(String? userId,
-      String newPlanId, String pricingId, String paymentMethod) async {
+  Future<Either<Failure, Subscription>> changePlan(
+      String? userId,
+      String newPlanId,
+      String pricingId,
+      String paymentMethod,
+      String purchaseToken) async {
     try {
       final result = await _subscriptionApi.changePlan(
-          userId, newPlanId, pricingId, paymentMethod);
+          userId, newPlanId, pricingId, paymentMethod, purchaseToken);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message, e.statusCode));

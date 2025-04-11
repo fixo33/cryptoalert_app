@@ -8,6 +8,10 @@ abstract class SubscriptionRepository {
       Map<String, dynamic> dto);
   Future<Either<Failure, Subscription>> renewSubscription(String userId);
   Future<Either<Failure, Subscription>> changePlan(
-      String? userId, String newPlanId, String pricingId, String paymentMethod);
+      String? userId,
+      String newPlanId,
+      String pricingId,
+      String paymentMethod,
+      String purchaseToken);
   Future<Either<Failure, CurrentSubscriptionDto>> getCurrentSubscription();
 }

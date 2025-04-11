@@ -9,12 +9,14 @@ class ChangePlanParams {
   final String newPlanId;
   final String pricingId;
   final String paymentMethod;
+  final String purchaseToken;
 
   ChangePlanParams({
     this.userId,
     required this.newPlanId,
     required this.pricingId,
     required this.paymentMethod,
+    required this.purchaseToken,
   });
 }
 
@@ -30,6 +32,7 @@ class ChangePlanUseCase implements UseCase<Subscription, ChangePlanParams> {
       params.newPlanId,
       params.pricingId,
       params.paymentMethod,
+      params.purchaseToken,
     );
   }
 }
