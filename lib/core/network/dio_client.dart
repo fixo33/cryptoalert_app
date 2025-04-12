@@ -1,5 +1,6 @@
 // dio_client.dart
 import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/environments/environment.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 import 'package:dio/dio.dart';
@@ -11,7 +12,7 @@ class DioClient {
   static void initDio() {}
 
   DioClient(this._tokenRepository) {
-    _dio.options.baseUrl = 'http://192.168.100.184:3000';
+    _dio.options.baseUrl = Environment.baseUrl;
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {

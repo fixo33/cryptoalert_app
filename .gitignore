@@ -43,3 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+
+# Ignorar todo en lib/environments
+/lib/environments/*
+
+# Excepto el archivo environment.template.dart
+!lib/environments/environment.template.dart
