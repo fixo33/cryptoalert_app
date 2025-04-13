@@ -177,24 +177,6 @@ class _AlertsPageState extends State<AlertsPage> {
           },
         ),
       ),
-      // FloatingActionButton estilizado para agregar nuevas alertas
-      // floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      // floatingActionButton: FloatingActionButton(
-      //   backgroundColor: Colors.cyanAccent.withOpacity(0.8),
-      //   onPressed: () {
-      //     showModalBottomSheet(
-      //       context: context,
-      //       isScrollControlled: true,
-      //       useSafeArea: true,
-      //       backgroundColor: Colors.transparent,
-      //       builder: (BuildContext context) {
-      //         return CreateAlertPage.builder(context);
-      //       },
-      //     );
-      //   },
-      //   tooltip: 'Añadir alerta',
-      //   child: const Icon(Icons.alarm_add, color: Colors.white),
-      // ),
     );
   }
 }

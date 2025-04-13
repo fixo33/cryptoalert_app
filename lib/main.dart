@@ -102,29 +102,47 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int _selectedIndex = 0;
 
+  // Lista de páginas principales
+  final List<Widget> _pages = const [
+    AlertsPage(),
+    HistoryAlertPage(),
+    SettingsPage(),
+    MenuPage(),
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Verificar si el usuario está autenticado
     final authState = context.watch<AuthBloc>().state;
     final bool isAuthenticated = authState is Authenticated;
-
-    // Si no está autenticado, mostrar la LandingPage
     if (!isAuthenticated) {
       return const LandingPage();
     }
-
-    // Páginas principales de la aplicación
-    const List<Widget> pages = <Widget>[
-      AlertsPage(),
-      HistoryAlertPage(),
-      SettingsPage(),
-      MenuPage(),
-    ];
-
     return Scaffold(
-      extendBody:
-          true, // Permite que el contenido se extienda detrás del BottomNavigationBar
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      extendBody: true,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: FloatingActionButton(
+        shape: const CircleBorder(), // Asegura una forma circular completa
+        backgroundColor: Colors.cyanAccent.withOpacity(0.8),
+        onPressed: () {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            useSafeArea: true,
+            backgroundColor: Colors.transparent,
+            builder: (BuildContext context) {
+              return CreateAlertPage.builder(context);
+            },
+          );
+        },
+        tooltip: 'Crear Alerta',
+        child: const Icon(Icons.alarm_add, color: Colors.white),
+      ),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
@@ -137,99 +155,50 @@ class _MainPageState extends State<MainPage> {
             end: Alignment.bottomRight,
           ),
         ),
-        child: pages[_selectedIndex],
+        child: _pages[_selectedIndex],
       ),
-      bottomNavigationBar: ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(16),
-          topRight: Radius.circular(16),
-        ),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.4),
-            border: Border(
-              top: BorderSide(
-                color: Colors.white.withOpacity(0.2),
-                width: 1,
-              ),
-            ),
-          ),
-          // Si deseas agregar un efecto de desenfoque en el fondo del bottomNavigationBar,
-          // puedes envolver este Container en un BackdropFilter.
-          child: BottomNavigationBar(
-            type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.transparent,
-            items: <BottomNavigationBarItem>[
-              BottomNavigationBarItem(
+      bottomNavigationBar: BottomAppBar(
+        color: Colors.black.withOpacity(0.4),
+        shape: const CircularNotchedRectangle(),
+        notchMargin: 8.0,
+        child: SizedBox(
+          height: 60.0,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: <Widget>[
+              IconButton(
+                onPressed: () => _onItemTapped(0),
                 icon: Iconify(
                   MaterialSymbols.candlestick_chart_outline_rounded,
                   color: _selectedIndex == 0 ? Colors.amber : Colors.grey,
                 ),
-                label: 'Alertas',
               ),
-              BottomNavigationBarItem(
+              IconButton(
+                onPressed: () => _onItemTapped(1),
                 icon: Iconify(
                   MaterialSymbols.history,
                   color: _selectedIndex == 1 ? Colors.amber : Colors.grey,
                 ),
-                label: 'Historial',
               ),
-              BottomNavigationBarItem(
+              const SizedBox(width: 40), // Espacio para el FAB centrado
+              IconButton(
+                onPressed: () => _onItemTapped(2),
                 icon: Iconify(
                   MaterialSymbols.settings,
                   color: _selectedIndex == 2 ? Colors.amber : Colors.grey,
                 ),
-                label: 'Ajustes',
               ),
-              BottomNavigationBarItem(
+              IconButton(
+                onPressed: () => _onItemTapped(3),
                 icon: Iconify(
                   MaterialSymbols.menu,
                   color: _selectedIndex == 3 ? Colors.amber : Colors.grey,
                 ),
-                label: 'Menú',
               ),
             ],
-            currentIndex: _selectedIndex,
-            onTap: _onItemTapped,
-            selectedFontSize: 13,
-            unselectedFontSize: 13,
-            selectedItemColor: Colors.amber,
-            unselectedItemColor: Colors.grey,
-            showUnselectedLabels: true,
-            selectedLabelStyle: const TextStyle(
-                fontWeight: FontWeight.normal, color: Colors.amber),
-            unselectedLabelStyle: const TextStyle(
-                fontWeight: FontWeight.normal, color: Colors.grey),
-            elevation: 0,
           ),
         ),
       ),
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 16.0),
-        child: FloatingActionButton(
-          backgroundColor: Colors.cyanAccent.withOpacity(0.8),
-          onPressed: () {
-            // Acción al presionar FAB
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              backgroundColor: Colors.transparent,
-              builder: (BuildContext context) {
-                return CreateAlertPage.builder(context);
-              },
-            );
-          },
-          tooltip: 'Acción FAB',
-          child: const Icon(Icons.alarm_add, color: Colors.white),
-        ),
-      ),
     );
-  }
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
   }
 }
