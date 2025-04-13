@@ -1,3 +1,4 @@
+import 'dart:ui'; // Para el efecto de desenfoque
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/signup_bloc.dart';
@@ -17,108 +18,287 @@ class _SignUpPageState extends State<SignUpPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool _termsAccepted = false;
+  // Si lo deseas, podrías agregar un controlador para ver/ocultar la contraseña
+  bool _passwordVisible = false;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<SignupBloc>(),
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Sign Up'),
-        ),
-        body: BlocListener<SignupBloc, SignupState>(
-          listener: (context, state) {
-            if (state is SignupFailure) {
-              SnackbarHelper.showErrorSnackbar(state.message);
-            } else if (state is SignupSuccess) {
-              // Acción al registrarse exitosamente
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (_) => const LoginPage()),
-              );
-            }
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                TextField(
-                  controller: _emailController,
-                  decoration: const InputDecoration(
-                    labelText: 'Email',
-                  ),
-                ),
-                const SizedBox(height: 16.0),
-                TextField(
-                  controller: _passwordController,
-                  decoration: const InputDecoration(
-                    labelText: 'Password',
-                  ),
-                  obscureText: true,
-                ),
-                const SizedBox(height: 16.0),
-                Row(
-                  children: <Widget>[
-                    Checkbox(
-                      value: _termsAccepted,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          _termsAccepted = value ?? false;
-                        });
-                      },
-                    ),
-                    const Text('I have read the '),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const TermsPage()),
-                        );
-                      },
-                      child: const Text(
-                        'Terms & Conditions',
-                        style: TextStyle(decoration: TextDecoration.underline),
+        // Eliminamos el appBar para mantener la coherencia con la pantalla de login
+        body: Container(
+          decoration: const BoxDecoration(
+            // Gradiente futurista
+            gradient: LinearGradient(
+              colors: [
+                Color(0xFF0F0C29),
+                Color(0xFF302B63),
+                Color(0xFF24243E),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: BlocListener<SignupBloc, SignupState>(
+            listener: (context, state) {
+              if (state is SignupFailure) {
+                SnackbarHelper.showErrorSnackbar(state.message);
+              } else if (state is SignupSuccess) {
+                // Acción al registrarse exitosamente
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LoginPage()),
+                );
+              }
+            },
+            child: Center(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                  // Se envuelve en un ClipRRect con BackdropFilter para lograr el efecto "Glassmorphism"
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 12.0, sigmaY: 12.0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.4),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.2),
+                          ),
+                        ),
+                        padding: const EdgeInsets.all(24.0),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            // Título de la pantalla
+                            Text(
+                              'Registrarse',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineMedium
+                                  ?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                shadows: const [
+                                  Shadow(
+                                    blurRadius: 4.0,
+                                    color: Colors.blueAccent,
+                                    offset: Offset(1.0, 1.0),
+                                  ),
+                                ],
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 24.0),
+
+                            // Campo de Email
+                            TextFormField(
+                              controller: _emailController,
+                              cursorColor: Colors.cyanAccent,
+                              decoration: InputDecoration(
+                                labelText: 'Email',
+                                labelStyle:
+                                    const TextStyle(color: Colors.white70),
+                                prefixIcon: const Icon(
+                                  Icons.email,
+                                  color: Colors.white70,
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colors.cyanAccent.withOpacity(0.5),
+                                    width: 1.2,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12.0),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: const BorderSide(
+                                    color: Colors.cyanAccent,
+                                    width: 1.5,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12.0),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12.0),
+                                ),
+                              ),
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                            const SizedBox(height: 16.0),
+
+                            // Campo de Contraseña
+                            TextFormField(
+                              controller: _passwordController,
+                              cursorColor: Colors.cyanAccent,
+                              obscureText: !_passwordVisible,
+                              decoration: InputDecoration(
+                                labelText: 'Contraseña',
+                                labelStyle:
+                                    const TextStyle(color: Colors.white70),
+                                prefixIcon: const Icon(
+                                  Icons.lock,
+                                  color: Colors.white70,
+                                ),
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    _passwordVisible
+                                        ? Icons.visibility
+                                        : Icons.visibility_off,
+                                    color: Colors.white70,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      _passwordVisible = !_passwordVisible;
+                                    });
+                                  },
+                                ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colors.cyanAccent.withOpacity(0.5),
+                                    width: 1.2,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12.0),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: const BorderSide(
+                                    color: Colors.cyanAccent,
+                                    width: 1.5,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12.0),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12.0),
+                                ),
+                              ),
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                            const SizedBox(height: 16.0),
+
+                            // Fila para Términos y Condiciones
+                            Row(
+                              children: <Widget>[
+                                Checkbox(
+                                  value: _termsAccepted,
+                                  activeColor: Colors.cyanAccent,
+                                  checkColor: Colors.black,
+                                  onChanged: (bool? value) {
+                                    setState(() {
+                                      _termsAccepted = value ?? false;
+                                    });
+                                  },
+                                ),
+                                Expanded(
+                                  child: Row(
+                                    children: [
+                                      Text(
+                                        'He leído los ',
+                                        style: TextStyle(color: Colors.white70),
+                                      ),
+                                      GestureDetector(
+                                        onTap: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    const TermsPage()),
+                                          );
+                                        },
+                                        child: const Text(
+                                          'Términos & Condiciones',
+                                          style: TextStyle(
+                                            decoration:
+                                                TextDecoration.underline,
+                                            color: Colors.cyanAccent,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 16.0),
+
+                            // Botón para registrarse
+                            BlocBuilder<SignupBloc, SignupState>(
+                              builder: (context, state) {
+                                return ElevatedButton(
+                                  onPressed: (_termsAccepted &&
+                                          state is! SignupLoading)
+                                      ? () {
+                                          context.read<SignupBloc>().add(
+                                                SignupSubmitted(
+                                                  email: _emailController.text,
+                                                  password:
+                                                      _passwordController.text,
+                                                  acceptedTerms: _termsAccepted,
+                                                ),
+                                              );
+                                        }
+                                      : null,
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor:
+                                        Colors.cyanAccent.withOpacity(0.2),
+                                    foregroundColor: Colors.white,
+                                    disabledForegroundColor: Colors
+                                        .white54, // añadido para texto en gris cuando deshabilitado
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 16.0,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                    side: BorderSide(
+                                      color: Colors.cyanAccent.withOpacity(0.7),
+                                      width: 1.2,
+                                    ),
+                                    elevation: 5,
+                                  ),
+                                  child: state is SignupLoading
+                                      ? const CircularProgressIndicator(
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                  Colors.white),
+                                        )
+                                      : const Text(
+                                          'Registrarse',
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                );
+                              },
+                            ),
+                            const SizedBox(height: 16.0),
+
+                            // Botón para redirigir a la pantalla de login
+                            Center(
+                              child: TextButton(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            const LoginPage()),
+                                  );
+                                },
+                                child: const Text(
+                                  '¿Ya eres miembro? Inicia sesión',
+                                  style: TextStyle(color: Colors.white70),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 16.0),
-                BlocBuilder<SignupBloc, SignupState>(
-                  builder: (context, state) {
-                    return ElevatedButton(
-                      onPressed: (_termsAccepted && state is! SignupLoading)
-                          ? () {
-                              context.read<SignupBloc>().add(
-                                    SignupSubmitted(
-                                      email: _emailController.text,
-                                      password: _passwordController.text,
-                                      acceptedTerms: _termsAccepted,
-                                    ),
-                                  );
-                            }
-                          : null,
-                      child: state is SignupLoading
-                          ? const CircularProgressIndicator()
-                          : const Text('Sign Up'),
-                    );
-                  },
-                ),
-                const SizedBox(height: 16.0),
-                Center(
-                  child: TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const LoginPage()),
-                      );
-                    },
-                    child: const Text('Already a member? Log in'),
                   ),
                 ),
-              ],
+              ),
             ),
           ),
         ),

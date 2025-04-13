@@ -1,3 +1,5 @@
+import 'package:iconify_flutter/iconify_flutter.dart';
+import 'package:iconify_flutter/icons/material_symbols.dart';
 import 'package:tradevigil/core/service/firebase_service.dart';
 import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/core/routes/app_routes.dart';
@@ -6,6 +8,7 @@ import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/core/utils/notification_helper.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_bloc.dart';
+import 'package:tradevigil/features/alerts/presentation/pages/create_alert_page.dart';
 import 'package:tradevigil/features/auth/domain/usecases/login_usecase.dart';
 import 'package:tradevigil/features/auth/domain/usecases/register_usecase.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
@@ -105,12 +108,12 @@ class _MainPageState extends State<MainPage> {
     final authState = context.watch<AuthBloc>().state;
     final bool isAuthenticated = authState is Authenticated;
 
-    // Si no está autenticado, mostrar la landing page
+    // Si no está autenticado, mostrar la LandingPage
     if (!isAuthenticated) {
       return const LandingPage();
     }
 
-    // Si está autenticado, mostrar la app normal con navegación
+    // Páginas principales de la aplicación
     const List<Widget> pages = <Widget>[
       AlertsPage(),
       HistoryAlertPage(),
@@ -119,38 +122,107 @@ class _MainPageState extends State<MainPage> {
     ];
 
     return Scaffold(
-      body: pages[_selectedIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        items: <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Alertas',
+      extendBody:
+          true, // Permite que el contenido se extienda detrás del BottomNavigationBar
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Color(0xFF0F0C29),
+              Color(0xFF302B63),
+              Color(0xFF24243E),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.history),
-            label: 'Historial',
+        ),
+        child: pages[_selectedIndex],
+      ),
+      bottomNavigationBar: ClipRRect(
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
+        ),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.4),
+            border: Border(
+              top: BorderSide(
+                color: Colors.white.withOpacity(0.2),
+                width: 1,
+              ),
+            ),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'Ajustes',
+          // Si deseas agregar un efecto de desenfoque en el fondo del bottomNavigationBar,
+          // puedes envolver este Container en un BackdropFilter.
+          child: BottomNavigationBar(
+            type: BottomNavigationBarType.fixed,
+            backgroundColor: Colors.transparent,
+            items: <BottomNavigationBarItem>[
+              BottomNavigationBarItem(
+                icon: Iconify(
+                  MaterialSymbols.candlestick_chart_outline_rounded,
+                  color: _selectedIndex == 0 ? Colors.amber : Colors.grey,
+                ),
+                label: 'Alertas',
+              ),
+              BottomNavigationBarItem(
+                icon: Iconify(
+                  MaterialSymbols.history,
+                  color: _selectedIndex == 1 ? Colors.amber : Colors.grey,
+                ),
+                label: 'Historial',
+              ),
+              BottomNavigationBarItem(
+                icon: Iconify(
+                  MaterialSymbols.settings,
+                  color: _selectedIndex == 2 ? Colors.amber : Colors.grey,
+                ),
+                label: 'Ajustes',
+              ),
+              BottomNavigationBarItem(
+                icon: Iconify(
+                  MaterialSymbols.menu,
+                  color: _selectedIndex == 3 ? Colors.amber : Colors.grey,
+                ),
+                label: 'Menú',
+              ),
+            ],
+            currentIndex: _selectedIndex,
+            onTap: _onItemTapped,
+            selectedFontSize: 13,
+            unselectedFontSize: 13,
+            selectedItemColor: Colors.amber,
+            unselectedItemColor: Colors.grey,
+            showUnselectedLabels: true,
+            selectedLabelStyle: const TextStyle(
+                fontWeight: FontWeight.normal, color: Colors.amber),
+            unselectedLabelStyle: const TextStyle(
+                fontWeight: FontWeight.normal, color: Colors.grey),
+            elevation: 0,
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu),
-            label: 'Menú',
-          ),
-        ],
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
-        selectedFontSize: 13,
-        unselectedFontSize: 13,
-        selectedItemColor: Colors.amber,
-        unselectedItemColor: Colors.grey,
-        showUnselectedLabels: true,
-        selectedLabelStyle:
-            const TextStyle(fontWeight: FontWeight.normal, color: Colors.amber),
-        unselectedLabelStyle:
-            const TextStyle(fontWeight: FontWeight.normal, color: Colors.grey),
+        ),
+      ),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 16.0),
+        child: FloatingActionButton(
+          backgroundColor: Colors.cyanAccent.withOpacity(0.8),
+          onPressed: () {
+            // Acción al presionar FAB
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              useSafeArea: true,
+              backgroundColor: Colors.transparent,
+              builder: (BuildContext context) {
+                return CreateAlertPage.builder(context);
+              },
+            );
+          },
+          tooltip: 'Acción FAB',
+          child: const Icon(Icons.alarm_add, color: Colors.white),
+        ),
       ),
     );
   }
