@@ -126,22 +126,30 @@ class _MainPageState extends State<MainPage> {
     return Scaffold(
       extendBody: true,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: FloatingActionButton(
-        shape: const CircleBorder(), // Asegura una forma circular completa
-        backgroundColor: Colors.cyanAccent.withOpacity(0.8),
-        onPressed: () {
-          showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            useSafeArea: true,
-            backgroundColor: Colors.transparent,
-            builder: (BuildContext context) {
-              return CreateAlertPage.builder(context);
-            },
-          );
-        },
-        tooltip: 'Crear Alerta',
-        child: const Icon(Icons.alarm_add, color: Colors.white),
+      floatingActionButton: SizedBox(
+        width: 65,
+        height: 65,
+        child: FloatingActionButton(
+          shape: const CircleBorder(), // Asegura una forma circular completa
+          backgroundColor: Colors.cyanAccent.withOpacity(0.75),
+          onPressed: () {
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              useSafeArea: true,
+              backgroundColor: Colors.transparent,
+              builder: (BuildContext context) {
+                return CreateAlertPage.builder(context);
+              },
+            );
+          },
+          tooltip: 'Crear Alerta',
+          child: Iconify(
+            MaterialSymbols.alarm_add_outline_rounded,
+            color: Colors.white,
+            size: 35,
+          ),
+        ),
       ),
       body: Container(
         decoration: const BoxDecoration(
@@ -160,7 +168,7 @@ class _MainPageState extends State<MainPage> {
       bottomNavigationBar: BottomAppBar(
         color: Colors.black.withOpacity(0.4),
         shape: const CircularNotchedRectangle(),
-        notchMargin: 8.0,
+        notchMargin: 14.0,
         child: SizedBox(
           height: 60.0,
           child: Row(
@@ -170,14 +178,16 @@ class _MainPageState extends State<MainPage> {
                 onPressed: () => _onItemTapped(0),
                 icon: Iconify(
                   MaterialSymbols.candlestick_chart_outline_rounded,
-                  color: _selectedIndex == 0 ? Colors.amber : Colors.grey,
+                  color: _selectedIndex == 0 ? Colors.cyanAccent : Colors.grey,
+                  size: 25,
                 ),
               ),
               IconButton(
                 onPressed: () => _onItemTapped(1),
                 icon: Iconify(
                   MaterialSymbols.history,
-                  color: _selectedIndex == 1 ? Colors.amber : Colors.grey,
+                  color: _selectedIndex == 1 ? Colors.cyanAccent : Colors.grey,
+                  size: 25,
                 ),
               ),
               const SizedBox(width: 40), // Espacio para el FAB centrado
@@ -185,14 +195,16 @@ class _MainPageState extends State<MainPage> {
                 onPressed: () => _onItemTapped(2),
                 icon: Iconify(
                   MaterialSymbols.settings,
-                  color: _selectedIndex == 2 ? Colors.amber : Colors.grey,
+                  color: _selectedIndex == 2 ? Colors.cyanAccent : Colors.grey,
+                  size: 25,
                 ),
               ),
               IconButton(
                 onPressed: () => _onItemTapped(3),
                 icon: Iconify(
                   MaterialSymbols.menu,
-                  color: _selectedIndex == 3 ? Colors.amber : Colors.grey,
+                  color: _selectedIndex == 3 ? Colors.cyanAccent : Colors.grey,
+                  size: 25,
                 ),
               ),
             ],
