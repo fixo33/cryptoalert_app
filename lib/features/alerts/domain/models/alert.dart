@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 
 class Alert {

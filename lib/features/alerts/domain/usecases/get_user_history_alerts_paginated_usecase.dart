@@ -1,6 +1,5 @@
 import 'package:tradevigil/core/network/error/failures.dart';
 import 'package:tradevigil/core/utils/usecases/usecase.dart';
-import 'package:tradevigil/features/alerts/domain/models/alert.dart';
 import 'package:tradevigil/features/alerts/domain/models/alert_with_images_dto.dart';
 import 'package:tradevigil/features/alerts/domain/repositories/abstract_alert_repository.dart';
 import 'package:tradevigil/features/pairs/domain/repositories/abstract_pair_repository.dart';

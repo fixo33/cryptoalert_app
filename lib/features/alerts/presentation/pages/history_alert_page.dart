@@ -1,7 +1,8 @@
+/* 
+import 'package:tradevigil/features/alert_history/presentation/widgets/history_list_item.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_bloc.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_event.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_state.dart';
-import 'package:tradevigil/features/alerts/presentation/widgets/history_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -77,7 +78,7 @@ class _HistoryAlertPageState extends State<HistoryAlertPage> {
                   return HistoryListItem(
                       title: alert.symbol,
                       onTap: () {},
-                      alertWithImagesDto: alert);
+                      alertHistory: alert);
                 },
               );
             } else if (state is HistoryAlertsError) {
@@ -90,3 +91,4 @@ class _HistoryAlertPageState extends State<HistoryAlertPage> {
     );
   }
 }
+*/

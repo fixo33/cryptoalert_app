@@ -1,6 +1,6 @@
-// lib/core/di/injector.dart
 import 'package:tradevigil/core/service/firebase_service.dart';
 import 'package:tradevigil/core/utils/notification_helper.dart';
+import 'package:tradevigil/features/alert_history/alert_history_injections.dart';
 import 'package:tradevigil/features/alerts/alerts_injections.dart';
 import 'package:tradevigil/features/auth/auth_injections.dart';
 import 'package:tradevigil/features/auth/domain/usecases/register_firebase_token_usecase.dart';
@@ -35,6 +35,7 @@ setupDependencies() async {
   initSettingsInjections();
   initSubscriptionInjections();
   initContactInjections();
+  initAlertHistoryInjections();
 
   // Registrar el servicio de compras in-app
   sl.registerLazySingleton<InAppPurchaseService>(() => InAppPurchaseService());

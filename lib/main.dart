@@ -6,15 +6,15 @@ import 'package:tradevigil/core/routes/app_routes.dart';
 import 'package:tradevigil/core/theme/app_theme.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/core/utils/notification_helper.dart';
+import 'package:tradevigil/features/alert_history/presentation/bloc/alert_history_bloc.dart';
+import 'package:tradevigil/features/alert_history/presentation/pages/alert_history_page.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
-import 'package:tradevigil/features/alerts/presentation/bloc/history_alerts_bloc/history_alerts_bloc.dart';
 import 'package:tradevigil/features/alerts/presentation/pages/create_alert_page.dart';
 import 'package:tradevigil/features/auth/domain/usecases/login_usecase.dart';
 import 'package:tradevigil/features/auth/domain/usecases/register_usecase.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/login_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/signup_bloc.dart';
-import 'package:tradevigil/features/alerts/presentation/pages/history_alert_page.dart';
 import 'package:tradevigil/features/settings/presentation/bloc/email_notification/email_notification_bloc.dart';
 import 'package:tradevigil/features/landing/presentation/pages/landing_page.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -64,9 +64,9 @@ class MyApp extends StatelessWidget {
                 sl<GetUserActiveAlertsPaginatedUseCase>(),
           ),
         ),
-        BlocProvider<HistoryAlertsBloc>(
-          create: (context) => HistoryAlertsBloc(
-            getUserHistoryAlertsPaginatedUseCase: sl(),
+        BlocProvider<AlertHistoryBloc>(
+          create: (context) => AlertHistoryBloc(
+            getAlertHistoryPaginatedUseCase: sl(),
           ),
         ),
         BlocProvider<EmailNotificationBloc>(
@@ -105,7 +105,7 @@ class _MainPageState extends State<MainPage> {
   // Lista de páginas principales
   final List<Widget> _pages = const [
     AlertsPage(),
-    HistoryAlertPage(),
+    AlertHistoryPage(),
     SettingsPage(),
     MenuPage(),
   ];

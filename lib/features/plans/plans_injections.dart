@@ -6,8 +6,6 @@ import 'package:tradevigil/features/plans/data/repositories/plan_repository_impl
 import 'package:tradevigil/features/plans/domain/repositories/plan_repository.dart';
 import 'package:tradevigil/features/plans/domain/usecases/get_plans_usecases.dart';
 import 'package:tradevigil/features/plans/presentation/bloc/plans_bloc.dart';
-import 'package:tradevigil/features/subscriptions/data/data_sources/in_app_purchase_service.dart';
-import 'package:tradevigil/features/subscriptions/domain/usecases/buy_subscription_usecase.dart';
 import 'package:tradevigil/features/subscriptions/domain/usecases/change_plan_usecase.dart';
 import 'package:tradevigil/features/subscriptions/domain/usecases/get_current_subscription_usecase.dart';
 

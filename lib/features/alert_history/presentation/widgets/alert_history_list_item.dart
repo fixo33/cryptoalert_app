@@ -1,19 +1,19 @@
+import 'package:tradevigil/features/alert_history/domain/models/alert_history_with_images_dto.dart';
 import 'package:tradevigil/features/alerts/domain/constants/notification_templates.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
-import 'package:tradevigil/features/alerts/domain/models/alert_with_images_dto.dart';
 import 'package:tradevigil/shared/presentation/widgets/general_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-class HistoryListItem extends StatelessWidget {
+class AlertHistoryListItem extends StatelessWidget {
   final String title;
   final VoidCallback onTap;
-  final AlertWithImagesDto alertWithImagesDto;
+  final AlertHistoryWithImagesDto alertHistory;
 
-  const HistoryListItem({
+  const AlertHistoryListItem({
     required this.title,
     required this.onTap,
-    required this.alertWithImagesDto,
+    required this.alertHistory,
     super.key,
   });
 
@@ -25,6 +25,8 @@ class HistoryListItem extends StatelessWidget {
       AlertType.EMA,
       AlertType.VOLUME,
     ];
+
+    final alertWithImagesDto = alertHistory.alert;
 
     final formattedTitle = formatNotification(
       alertType: alertWithImagesDto.alertType.key,
@@ -96,10 +98,8 @@ class HistoryListItem extends StatelessWidget {
                     const Icon(Icons.access_time, size: 20, color: Colors.grey),
                     const SizedBox(width: 4),
                     Text(
-                      alertWithImagesDto.lastNotifiedAt != null
-                          ? DateFormat("d MMM, HH:mm")
-                              .format(alertWithImagesDto.lastNotifiedAt!)
-                          : 'No notifications',
+                      DateFormat("d MMM, HH:mm")
+                          .format(alertHistory.executedAt),
                       style: const TextStyle(fontSize: 14, color: Colors.grey),
                     ),
                   ],
