@@ -7,7 +7,6 @@ import 'package:tradevigil/features/plans/presentation/bloc/plans_event.dart';
 import 'package:tradevigil/features/plans/presentation/bloc/plans_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_it/get_it.dart';
 import 'package:tradevigil/features/plans/domain/model/plan.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
 
@@ -70,7 +69,7 @@ class _PlansPageState extends State<PlansPage> {
           backgroundColor: Colors.transparent,
           appBar: AppBar(
             automaticallyImplyLeading: false,
-            backgroundColor: Colors.black.withOpacity(0.4),
+            backgroundColor: Colors.transparent,
             elevation: 0,
             title: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -84,115 +83,103 @@ class _PlansPageState extends State<PlansPage> {
               ],
             ),
           ),
-          body: Stack(
-            children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.4),
-                ),
-              ),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 0.0, vertical: 0.0),
-                child: BlocListener<PlansBloc, PlansState>(
-                  listener: (context, state) {
-                    if (state is PlansLoaded && state.message != null) {
-                      SnackbarHelper.showErrorSnackbar(state.message!);
-                    }
-                  },
-                  child: BlocBuilder<PlansBloc, PlansState>(
-                    builder: (context, state) {
-                      if (state is PlansLoading) {
-                        return const Center(child: CircularProgressIndicator());
-                      } else if (state is PlansError) {
-                        return Center(child: Text('Error: ${state.message}'));
-                      } else if (state is PlansLoaded) {
-                        if (state.isProcessing || state.isProcessingPurchase) {
-                          return const Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                CircularProgressIndicator(),
-                                SizedBox(height: 16),
-                                Text('Procesando su solicitud...'),
-                              ],
-                            ),
-                          );
-                        }
-
-                        final authState = context.watch<AuthBloc>().state;
-                        final isLoggedIn = authState is Authenticated;
-                        final currentSub = state.currentSubscription;
-                        final currentPlanName = isLoggedIn && currentSub != null
-                            ? currentSub.subscription.plan.name
-                            : null;
-
-                        // Actualiza los índices y el estado de selección
-                        _updateCurrentPlanState(state.plans, currentPlanName);
-
-                        // Toggle visual moderno
-                        return Column(
+          body: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 0.0, vertical: 0.0),
+            child: BlocListener<PlansBloc, PlansState>(
+              listener: (context, state) {
+                if (state is PlansLoaded && state.message != null) {
+                  SnackbarHelper.showErrorSnackbar(state.message!);
+                }
+              },
+              child: BlocBuilder<PlansBloc, PlansState>(
+                builder: (context, state) {
+                  if (state is PlansLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  } else if (state is PlansError) {
+                    return Center(child: Text('Error: ${state.message}'));
+                  } else if (state is PlansLoaded) {
+                    if (state.isProcessing || state.isProcessingPurchase) {
+                      return const Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Container(
-                              margin: const EdgeInsets.symmetric(vertical: 16),
-                              padding: const EdgeInsets.all(4),
-                              decoration: BoxDecoration(
-                                color: Colors.black54,
-                                borderRadius: BorderRadius.circular(24),
-                                border: Border.all(
-                                    color: Colors.cyanAccent, width: 1),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  _buildToggleButton(context, false, "Mensual"),
-                                  _buildToggleButton(context, true, "Anual"),
-                                ],
-                              ),
-                            ),
-                            Expanded(
-                              child: ListView.builder(
-                                itemCount: state.plans.length,
-                                itemBuilder: (context, index) {
-                                  final plan = state.plans[index];
-                                  final isCurrent = _currentPlanIndex == index;
-                                  final isSelected = _selectedPlanIndex == null
-                                      ? isCurrent
-                                      : _selectedPlanIndex == index;
-
-                                  return GestureDetector(
-                                    onTap: () {
-                                      setState(() {
-                                        _selectedPlanIndex = index;
-                                        _isCurrentPlanSelected =
-                                            _selectedPlanIndex ==
-                                                _currentPlanIndex;
-                                      });
-                                    },
-                                    child: PlanCard(
-                                      plan: plan,
-                                      isCurrent: isCurrent,
-                                      isSelected: isSelected,
-                                      isLoggedIn: isLoggedIn,
-                                      showAnnual: _showAnnual,
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
+                            CircularProgressIndicator(),
+                            SizedBox(height: 16),
+                            Text('Procesando su solicitud...'),
                           ],
-                        );
-                      } else {
-                        return const Center(child: Text('No plans available.'));
-                      }
-                    },
-                  ),
-                ),
+                        ),
+                      );
+                    }
+
+                    final authState = context.watch<AuthBloc>().state;
+                    final isLoggedIn = authState is Authenticated;
+                    final currentSub = state.currentSubscription;
+                    final currentPlanName = isLoggedIn && currentSub != null
+                        ? currentSub.subscription.plan.name
+                        : null;
+
+                    // Actualiza los índices y el estado de selección
+                    _updateCurrentPlanState(state.plans, currentPlanName);
+
+                    // Toggle visual moderno
+                    return Column(
+                      children: [
+                        Container(
+                          margin: const EdgeInsets.symmetric(vertical: 16),
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Colors.black54,
+                            borderRadius: BorderRadius.circular(24),
+                            border:
+                                Border.all(color: Colors.cyanAccent, width: 1),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _buildToggleButton(context, false, "Mensual"),
+                              _buildToggleButton(context, true, "Anual"),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          child: ListView.builder(
+                            itemCount: state.plans.length,
+                            itemBuilder: (context, index) {
+                              final plan = state.plans[index];
+                              final isCurrent = _currentPlanIndex == index;
+                              final isSelected = _selectedPlanIndex == null
+                                  ? isCurrent
+                                  : _selectedPlanIndex == index;
+
+                              return GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    _selectedPlanIndex = index;
+                                    _isCurrentPlanSelected =
+                                        _selectedPlanIndex == _currentPlanIndex;
+                                  });
+                                },
+                                child: PlanCard(
+                                  plan: plan,
+                                  isCurrent: isCurrent,
+                                  isSelected: isSelected,
+                                  isLoggedIn: isLoggedIn,
+                                  showAnnual: _showAnnual,
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    );
+                  } else {
+                    return const Center(child: Text('No plans available.'));
+                  }
+                },
               ),
-            ],
+            ),
           ),
           bottomNavigationBar: Container(
-            color: Colors.black.withOpacity(0.4),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
             child: DecoratedBox(
               decoration: BoxDecoration(

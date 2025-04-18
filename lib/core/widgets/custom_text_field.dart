@@ -21,6 +21,7 @@ class CustomTextField extends StatelessWidget {
     return SizedBox(
       height: 40.0,
       child: TextFormField(
+        cursorColor: Colors.cyanAccent,
         controller: controller,
         decoration: textFieldDecoration.copyWith(
           hintText: hintText,

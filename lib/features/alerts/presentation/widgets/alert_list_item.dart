@@ -1,5 +1,6 @@
 import 'dart:ui'; // Para BackdropFilter
 import 'package:flutter/material.dart';
+import 'package:tradevigil/core/styles/styles.dart';
 import '../../domain/models/alert_details.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/shared/presentation/widgets/general_widgets.dart'; // Asume que aquí se encuentra la función buildDot()
@@ -36,21 +37,18 @@ class AlertListItem extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.white.withOpacity(0.05),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: Colors.white.withOpacity(0.2),
-              ),
+              // border: Border.all(
+              //   color: Colors.white.withOpacity(0.2),
+              // ),
             ),
             child: ListTile(
               contentPadding:
                   const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
               title: Text(
                 alertDetails.condition,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w400,
-                ),
+                style: titleStyle,
               ),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,8 +72,7 @@ class AlertListItem extends StatelessWidget {
                         },
                       ),
                       const SizedBox(width: 8),
-                      Text(alertDetails.symbol,
-                          style: const TextStyle(color: Colors.white70)),
+                      Text(alertDetails.symbol, style: subtitleStyle),
                       buildDot(),
                       if (alertDetails.interval.isNotEmpty &&
                           typesShowInterval.contains(alertDetails.type)) ...[
@@ -85,7 +82,7 @@ class AlertListItem extends StatelessWidget {
                       ],
                       Text(
                         alertDetails.status,
-                        style: TextStyle(
+                        style: subtitleStyle.copyWith(
                           color: alertDetails.status == 'Active'
                               ? Colors.greenAccent
                               : Colors.orangeAccent,
@@ -93,9 +90,11 @@ class AlertListItem extends StatelessWidget {
                       ),
                       buildDot(),
                       IconTheme(
-                        data: const IconThemeData(
-                            size: 20, color: Colors.white70),
-                        child: alertDetails.type.iconWithColor(Colors.white70),
+                        data: const IconThemeData(),
+                        child: alertDetails.type.iconWithColor(
+                          Colors.white70,
+                          size: 18,
+                        ),
                       ),
                     ],
                   ),

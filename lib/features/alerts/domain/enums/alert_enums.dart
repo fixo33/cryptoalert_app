@@ -194,17 +194,18 @@ Map<AlertType, List<AlertConditionType>> alertTypeConditionMap = {
 };
 
 extension AlertTypeIcon on AlertType {
-  Iconify iconWithColor(Color color) {
+  Iconify iconWithColor(Color color, {double? size}) {
     switch (this) {
       case AlertType.PRICE:
       case AlertType.PERCENTAGE:
         return Iconify(MaterialSymbols.candlestick_chart_outline_rounded,
-            color: color);
+            color: color, size: size);
       case AlertType.VOLUME:
-        return Iconify(MaterialSymbols.bar_chart_rounded, color: color);
+        return Iconify(MaterialSymbols.bar_chart_rounded,
+            color: color, size: size);
       case AlertType.RSI:
       case AlertType.EMA:
-        return Iconify(Ph.wave_sine_bold, color: color);
+        return Iconify(Ph.wave_sine_bold, color: color, size: size);
     }
   }
 }

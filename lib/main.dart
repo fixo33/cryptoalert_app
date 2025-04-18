@@ -151,51 +151,69 @@ class _MainPageState extends State<MainPage> {
     return Scaffold(
       extendBody: true,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: SizedBox(
-        width: 65,
-        height: 65,
-        child: FloatingActionButton(
-          shape: const CircleBorder(), // Asegura una forma circular completa
-          backgroundColor: Colors.cyanAccent.withOpacity(0.75),
-          onPressed: () {
-            showModalBottomSheet(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              backgroundColor: Colors.transparent,
-              builder: (BuildContext context) {
-                return CreateAlertPage.builder(context);
-              },
-            );
-          },
-          tooltip: 'Crear Alerta',
-          child: Iconify(
-            MaterialSymbols.alarm_add_outline_rounded,
-            color: Colors.white,
-            size: 35,
+      floatingActionButton: Container(
+        width: 55,
+        height: 55,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: Colors.cyanAccent.withOpacity(0.6),
+              blurRadius: 30,
+              spreadRadius: -5,
+            ),
+          ],
+        ),
+        child: SizedBox(
+          width: 55,
+          height: 55,
+          child: FloatingActionButton(
+            shape: const CircleBorder(), // Asegura una forma circular completa
+            backgroundColor: Colors.cyanAccent.withOpacity(0.75),
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                useSafeArea: true,
+                backgroundColor: Colors.transparent,
+                builder: (BuildContext context) {
+                  return CreateAlertPage.builder(context);
+                },
+              );
+            },
+            tooltip: 'Crear Alerta',
+            child: Iconify(
+              MaterialSymbols.alarm_add_outline_rounded,
+              color: Colors.white,
+              size: 35,
+            ),
           ),
         ),
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(0xFF0F0C29),
-              Color(0xFF302B63),
-              Color(0xFF24243E),
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
+        color: Color(0xFF050716),
+        // color: Color.fromARGB(255, 28, 21, 66),
+        // color: Color(0xFF24243E),
+
+        // decoration: const BoxDecoration(
+        //   gradient: LinearGradient(
+        //     colors: [
+        //       Color(0xFF0F0C29),
+        //       Color(0xFF302B63),
+        //       Color(0xFF24243E),
+        //     ],
+        //     begin: Alignment.topLeft,
+        //     end: Alignment.bottomRight,
+        //   ),
+        // ),
         child: _pages[_selectedIndex],
       ),
       bottomNavigationBar: BottomAppBar(
-        color: Colors.black.withOpacity(0.4),
+        color: Colors.white.withOpacity(0.03),
         shape: const CircularNotchedRectangle(),
-        notchMargin: 14.0,
+        notchMargin: 10.0,
         child: SizedBox(
-          height: 60.0,
+          height: 40.0,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: <Widget>[

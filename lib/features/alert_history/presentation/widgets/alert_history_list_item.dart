@@ -5,6 +5,7 @@ import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/shared/presentation/widgets/general_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:tradevigil/core/styles/styles.dart';
 
 class AlertHistoryListItem extends StatelessWidget {
   final String title;
@@ -50,21 +51,18 @@ class AlertHistoryListItem extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.white.withOpacity(0.05),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: Colors.white.withOpacity(0.2),
-              ),
+              // border: Border.all(
+              //   color: Colors.white.withOpacity(0.2),
+              // ),
             ),
             child: ListTile(
               contentPadding:
                   const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
               title: Text(
                 formattedTitle,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w400,
-                ),
+                style: titleStyle,
               ),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,44 +86,42 @@ class AlertHistoryListItem extends StatelessWidget {
                         },
                       ),
                       const SizedBox(width: 8),
-                      Text(alertWithImagesDto.symbol,
-                          style: const TextStyle(color: Colors.white70)),
+                      Text(alertWithImagesDto.symbol, style: subtitleStyle),
                       buildDot(),
                       if (alertWithImagesDto.interval != null &&
                           typesShowInterval
                               .contains(alertWithImagesDto.alertType)) ...[
                         Text(alertWithImagesDto.interval!,
-                            style: const TextStyle(color: Colors.white70)),
+                            style: const TextStyle(color: Colors.white30)),
                         buildDot(),
                       ],
-                      Text(
-                        alertHistory.executedAt != null
-                            ? 'Executed'
-                            : 'Pending',
-                        style: TextStyle(
-                          color: alertHistory.executedAt != null
-                              ? Colors.orangeAccent
-                              : Colors.greenAccent,
-                        ),
-                      ),
-                      buildDot(),
+                      // Text(
+                      //   alertHistory.executedAt != null
+                      //       ? 'Executed'
+                      //       : 'Pending',
+                      //   style: TextStyle(
+                      //     color: alertHistory.executedAt != null
+                      //         ? Colors.orangeAccent
+                      //         : Colors.greenAccent,
+                      //   ),
+                      // ),
                       IconTheme(
-                        data: const IconThemeData(
-                            size: 20, color: Colors.white70),
+                        data: const IconThemeData(),
                         child: alertWithImagesDto.alertType
-                            .iconWithColor(Colors.white70),
+                            .iconWithColor(Colors.white70, size: 18),
                       ),
                       buildDot(),
                       Row(
                         children: [
                           const Icon(Icons.access_time,
-                              size: 20, color: Colors.white70),
+                              size: 16, color: Colors.white30),
                           const SizedBox(width: 4),
                           Text(
                             DateFormat("d MMM, HH:mm")
                                 .format(alertHistory.executedAt),
-                            style: const TextStyle(
-                                fontSize: 14, color: Colors.white70),
+                            style: subtitleStyle.copyWith(
+                              color: Colors.white30,
+                            ),
                           ),
                         ],
                       )
@@ -134,7 +130,7 @@ class AlertHistoryListItem extends StatelessWidget {
                 ],
               ),
               // trailing:
-              // const Icon(Icons.arrow_forward_ios, color: Colors.white70),
+              // const Icon(Icons.arrow_forward_ios, color: Colors.white30),
               onTap: onTap,
             ),
           ),
