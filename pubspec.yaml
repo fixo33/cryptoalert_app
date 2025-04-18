@@ -81,6 +81,14 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^5.0.0
 
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"  # Aquí pon la ruta de tu logo
+  adaptive_icon_background: "#050716" # O ruta de una imagen de fondo
+  adaptive_icon_foreground: "assets/icon/icon.png" # Usa el mismo icono o uno adaptado
+  min_sdk_android: 22
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
