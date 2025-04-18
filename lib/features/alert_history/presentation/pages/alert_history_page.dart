@@ -4,6 +4,7 @@ import 'package:tradevigil/features/alert_history/presentation/bloc/alert_histor
 import 'package:tradevigil/features/alert_history/presentation/widgets/alert_history_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
 
 class AlertHistoryPage extends StatefulWidget {
   const AlertHistoryPage({super.key});
@@ -49,8 +50,13 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
-        title: const Text('Historial de Alertas'),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: const SectionTitle(
+          text: 'Alertas Activas',
+        ),
       ),
       body: RefreshIndicator(
         onRefresh: _onRefresh,

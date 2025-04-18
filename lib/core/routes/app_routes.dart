@@ -8,6 +8,7 @@ import 'package:tradevigil/features/reset_password/presentation/pages/reset_pass
 import 'package:tradevigil/features/alerts/presentation/pages/alerts_page.dart';
 import 'package:tradevigil/features/settings/presentation/pages/settings_page.dart';
 import 'package:tradevigil/features/contact/presentation/pages/contact_us_page.dart';
+import 'package:tradevigil/features/alert_history/presentation/pages/alert_history_page.dart';
 // Importar las demás páginas según corresponda
 
 class Routes {
@@ -20,6 +21,8 @@ class Routes {
   static const String plans = '/plans'; // Nueva ruta para Plans
   static const String contact = '/contact'; // Nueva ruta para Contact Us
   static const String landing = '/landing'; // Nueva ruta para Landing
+  static const String alertHistory =
+      '/alert_history'; // Nueva ruta para Alert History
   // Agregar más rutas según se necesite
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
@@ -44,6 +47,8 @@ class Routes {
         );
       case landing:
         return MaterialPageRoute(builder: (_) => const LandingPage());
+      case alertHistory:
+        return MaterialPageRoute(builder: (_) => const AlertHistoryPage());
       default:
         return MaterialPageRoute(
           builder: (_) => const Scaffold(

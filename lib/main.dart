@@ -25,6 +25,7 @@ import 'package:tradevigil/features/menu/presentation/pages/menu_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/alerts/domain/usecases/get_user_active_alerts_paginated_usecase.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_bloc.dart';
+import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -83,6 +84,8 @@ class MyApp extends StatelessWidget {
         navigatorKey: NavigatorService.navigatorKey,
         initialRoute: Routes.main,
         onGenerateRoute: Routes.generateRoute,
+        builder: (context, child) =>
+            FuturisticBackground(child: child ?? const SizedBox()),
       ),
     );
   }
@@ -111,6 +114,28 @@ class _MainPageState extends State<MainPage> {
   ];
 
   void _onItemTapped(int index) {
+    if (index == 2) {
+      // Mostrar SettingsPage como modal de pantalla completa
+      showModalBottomSheet(
+        useSafeArea: true,
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (context) => const SettingsPage(),
+      );
+      return;
+    }
+    if (index == 3) {
+      // Mostrar MenuPage como modal de pantalla completa
+      showModalBottomSheet(
+        useSafeArea: true,
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (context) => const MenuPage(),
+      );
+      return;
+    }
     setState(() {
       _selectedIndex = index;
     });
