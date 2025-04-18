@@ -1,5 +1,6 @@
 import 'package:tradevigil/features/landing/presentation/pages/landing_page.dart';
 import 'package:tradevigil/features/plans/presentation/pages/plans_page.dart';
+import 'package:tradevigil/features/settings/presentation/pages/change_password_page.dart';
 import 'package:tradevigil/main.dart';
 import 'package:flutter/material.dart';
 import 'package:tradevigil/features/auth/presentation/pages/login_page.dart';
@@ -24,6 +25,8 @@ class Routes {
   static const String alertHistory =
       '/alert_history'; // Nueva ruta para Alert History
   // Agregar más rutas según se necesite
+  static const String changePassword =
+      '/change_password'; // Nueva ruta para Change Password
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -49,6 +52,10 @@ class Routes {
         return MaterialPageRoute(builder: (_) => const LandingPage());
       case alertHistory:
         return MaterialPageRoute(builder: (_) => const AlertHistoryPage());
+      case changePassword:
+        return MaterialPageRoute(
+          builder: (_) => const ChangePasswordPage(),
+        );
       default:
         return MaterialPageRoute(
           builder: (_) => const Scaffold(

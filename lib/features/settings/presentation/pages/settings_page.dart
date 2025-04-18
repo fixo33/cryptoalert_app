@@ -59,18 +59,18 @@ class SettingsPage extends StatelessWidget {
                           );
                         },
                       ),
-                      _SettingsMenuItem(
-                        icon: Icons.settings_outlined,
-                        text: 'Configuraciones generales',
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    const GeneralSettingsPage()),
-                          );
-                        },
-                      ),
+                      // _SettingsMenuItem(
+                      //   icon: Icons.settings_outlined,
+                      //   text: 'Configuraciones generales',
+                      //   onTap: () {
+                      //     Navigator.push(
+                      //       context,
+                      //       MaterialPageRoute(
+                      //           builder: (context) =>
+                      //               const GeneralSettingsPage()),
+                      //     );
+                      //   },
+                      // ),
                       _SettingsMenuItem(
                         icon: Icons.notifications_outlined,
                         text: 'Configuración de notificaciones',

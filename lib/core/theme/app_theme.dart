@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppTheme {
   static final ThemeData lightTheme = ThemeData(
-    colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+    colorScheme: ColorScheme.fromSeed(seedColor: Colors.cyanAccent),
     useMaterial3: true,
     textTheme: TextTheme(
       headlineLarge: TextStyle(
@@ -16,12 +16,19 @@ class AppTheme {
       ),
       // Agrega más estilos según sea necesario
     ),
+    checkboxTheme: CheckboxThemeData(
+      fillColor: MaterialStateProperty.resolveWith<Color>(
+        (states) => states.contains(MaterialState.selected)
+            ? Colors.cyanAccent // Color cuando está checked
+            : Colors.grey, // Color cuando NO está checked
+      ),
+    ),
     // Otros parámetros de personalización
   );
 
   static final ThemeData darkTheme = ThemeData(
     colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.deepPurple, brightness: Brightness.dark),
+        seedColor: Colors.cyanAccent, brightness: Brightness.dark),
     useMaterial3: true,
     textTheme: TextTheme(
       headlineLarge: TextStyle(

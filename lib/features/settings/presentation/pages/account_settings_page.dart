@@ -1,12 +1,14 @@
-import 'package:tradevigil/core/di/injector.dart';
-import 'package:tradevigil/core/routes/app_routes.dart';
+import 'dart:ui';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
+import 'package:tradevigil/core/routes/app_routes.dart';
+import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:tradevigil/features/settings/presentation/bloc/account_settings_bloc.dart';
 import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'change_password_page.dart'; // Importar la nueva página
+import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
+import 'change_password_page.dart';
 
 class AccountSettingsPage extends StatefulWidget {
   const AccountSettingsPage({super.key});
@@ -19,13 +21,8 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
   @override
   void initState() {
     super.initState();
-    _checkAuthentication();
-  }
-
-  void _checkAuthentication() {
     final authBloc = BlocProvider.of<AuthBloc>(context);
     if (authBloc.state is! Authenticated) {
-      // Si no está autenticado, redirigir a la página de login
       Future.microtask(
           () => NavigatorService.pushReplacementNamed(Routes.login));
     }
@@ -33,80 +30,200 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          sl<AccountSettingsBloc>()..add(LoadAccountSettings()),
+    return FuturisticBackground(
       child: Scaffold(
+        backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: const Text('Configuración de la cuenta'),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          title: const Text('Configuración de Cuenta',
+              style: TextStyle(color: Colors.white)),
+          centerTitle: true,
+          // actions: [
+          //   IconButton(
+          //     icon: const Icon(Icons.close, color: Colors.white),
+          //     onPressed: () => NavigatorService.goBack(),
+          //   ),
+          // ],
         ),
-        body: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: BlocBuilder<AccountSettingsBloc, AccountSettingsState>(
-            builder: (context, state) {
-              if (state is AccountSettingsLoading) {
-                return const Center(child: CircularProgressIndicator());
-              } else if (state is AccountSettingsLoaded) {
-                return ListView(
-                  children: [
-                    Text('Email: ${state.email}',
-                        style: const TextStyle(fontSize: 18)),
-                    const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        // Fondo degradado oscuro
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: BlocProvider(
+              create: (_) =>
+                  sl<AccountSettingsBloc>()..add(LoadAccountSettings()),
+              child: BlocBuilder<AccountSettingsBloc, AccountSettingsState>(
+                builder: (context, state) {
+                  if (state is AccountSettingsLoading) {
+                    return const Center(
+                        child: CircularProgressIndicator(
+                            color: Colors.cyanAccent));
+                  } else if (state is AccountSettingsLoaded) {
+                    // Calculamos porcentaje de uso
+                    final usagePercent = (1 / 3).clamp(0.0, 1.0);
+                    return Column(
                       children: [
-                        Text(
-                          'Plan actual: ${state.plan}',
-                          style: const TextStyle(fontSize: 18),
+                        // Glassmorphism card
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: BackdropFilter(
+                            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                            child: Container(
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                color: Colors.grey.withOpacity(0.10),
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                    color: Colors.cyanAccent.withOpacity(0.6),
+                                    width: 1.2),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Email
+                                  Text(
+                                    state.email,
+                                    style: const TextStyle(
+                                        color: Colors.white, fontSize: 18),
+                                  ),
+                                  const SizedBox(height: 20),
+                                  // Plan actual + botón actualizar
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        'Plan: ${state.plan}',
+                                        style: const TextStyle(
+                                            color: Colors.white70,
+                                            fontSize: 16),
+                                      ),
+                                      ElevatedButton(
+                                        onPressed: () =>
+                                            NavigatorService.pushNamed(
+                                                Routes.plans),
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Colors.cyanAccent
+                                              .withOpacity(0.2),
+                                          side: BorderSide(
+                                              color: Colors.cyanAccent,
+                                              width: 1.2),
+                                          shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(8)),
+                                        ),
+                                        child: const Text('Actualizar Plan',
+                                            style:
+                                                TextStyle(color: Colors.white)),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 12),
+                                  // Uso + progress bar
+                                  Text('Uso: ${1}/${3}',
+                                      style: const TextStyle(
+                                          color: Colors.white60)),
+                                  const SizedBox(height: 6),
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(6),
+                                    child: LinearProgressIndicator(
+                                      value: usagePercent,
+                                      minHeight: 8,
+                                      backgroundColor: Colors.white10,
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                          Colors.cyanAccent),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ),
-                        ElevatedButton(
-                          onPressed: () {
-                            // Acción para actualizar plan
-                            NavigatorService.pushNamed(Routes.plans);
+                        const SizedBox(height: 24),
+                        // Opciones secundarias
+                        _buildOption(
+                          icon: Icons.lock,
+                          label: 'Cambiar Contraseña',
+                          onTap: () =>
+                              NavigatorService.pushNamed(Routes.changePassword),
+                        ),
+                        const SizedBox(height: 16),
+                        _buildOption(
+                          icon: Icons.delete_forever,
+                          label: 'Eliminar Cuenta',
+                          iconColor: Colors.redAccent,
+                          onTap: () {
+                            // TODO: evento eliminar cuenta
                           },
-                          child: const Text('Actualizar Plan'),
+                        ),
+                        const Spacer(),
+                        // Cerrar sesión al final
+                        ElevatedButton.icon(
+                          onPressed: () async {
+                            await sl<TokenRepository>().clearToken();
+                            sl<AuthBloc>().add(AuthLoggedOut());
+                            NavigatorService.pushNamedAndRemoveUntil(
+                                Routes.login);
+                          },
+                          icon: const Icon(Icons.logout, color: Colors.white),
+                          label: const Text('Cerrar Sesión',
+                              style: TextStyle(color: Colors.white)),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.black.withOpacity(0.4),
+                            side: BorderSide(
+                                color: Colors.cyanAccent.withOpacity(0.6),
+                                width: 1.2),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8)),
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 14, horizontal: 20),
+                          ),
                         ),
                       ],
-                    ),
-                    const SizedBox(height: 20),
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const ChangePasswordPage()),
-                        );
-                      },
-                      child: const Text('Cambiar Contraseña'),
-                    ),
-                    const SizedBox(height: 20),
-                    ElevatedButton(
-                      onPressed: () {
-                        // Acción para eliminar cuenta
-                      },
-                      child: const Text('Eliminar Cuenta'),
-                    ),
-                    const SizedBox(height: 20),
-                    ElevatedButton(
-                      onPressed: () async {
-                        // Elimina el token de forma persistente
-                        await sl<TokenRepository>().clearToken();
-                        // Actualiza el estado global de autenticación a no autenticado
-                        sl<AuthBloc>().add(AuthLoggedOut());
-                        // Redirige a la pantalla de login
-                        NavigatorService.pushNamedAndRemoveUntil(Routes.login);
-                      },
-                      child: const Text('Cerrar Sesión'),
-                    ),
-                  ],
-                );
-              } else if (state is AccountSettingsError) {
-                return Center(child: Text('Error: ${state.message}'));
-              } else {
-                return const Center(child: Text('Unknown state'));
-              }
-            },
+                    );
+                  } else if (state is AccountSettingsError) {
+                    return Center(
+                        child: Text('Error: ${state.message}',
+                            style: const TextStyle(color: Colors.red)));
+                  }
+                  return const SizedBox.shrink();
+                },
+              ),
+            ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOption({
+    required IconData icon,
+    required String label,
+    Color iconColor = Colors.cyanAccent,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+        decoration: BoxDecoration(
+          color: Colors.white10,
+          borderRadius: BorderRadius.circular(12),
+          border:
+              Border.all(color: Colors.cyanAccent.withOpacity(0.4), width: 1),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: iconColor),
+            const SizedBox(width: 12),
+            Text(label,
+                style: const TextStyle(color: Colors.white70, fontSize: 16)),
+            const Spacer(),
+            const Icon(Icons.arrow_forward_ios,
+                color: Colors.white38, size: 16),
+          ],
         ),
       ),
     );
