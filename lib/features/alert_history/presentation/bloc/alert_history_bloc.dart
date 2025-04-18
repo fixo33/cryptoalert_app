@@ -19,7 +19,12 @@ class AlertHistoryBloc extends Bloc<AlertHistoryEvent, AlertHistoryState> {
   Future<void> _onFetchAlertHistory(
       FetchAlertHistory event, Emitter<AlertHistoryState> emit) async {
     emit(AlertHistoryLoading());
-    final params = PaginationQueryDto(page: 1, limit: limit);
+    final params = PaginationQueryDto(
+      page: 1,
+      limit: limit,
+      sortBy: event.sortBy,
+      direction: event.direction,
+    );
     final failureOrResponse = await getAlertHistoryPaginatedUseCase(params);
     failureOrResponse.fold(
       (failure) => emit(AlertHistoryError(failure.errorMessage)),
@@ -37,10 +42,15 @@ class AlertHistoryBloc extends Bloc<AlertHistoryEvent, AlertHistoryState> {
 
   Future<void> _onRefreshAlertHistory(
       RefreshAlertHistory event, Emitter<AlertHistoryState> emit) async {
-    final params = PaginationQueryDto(page: 1, limit: limit);
+    final params = PaginationQueryDto(
+      page: 1,
+      limit: limit,
+      sortBy: event.sortBy,
+      direction: event.direction,
+    );
     final failureOrResponse = await getAlertHistoryPaginatedUseCase(params);
     failureOrResponse.fold(
-      (failure) => emit(AlertHistoryError(failure.firstMessage)),
+      (failure) => emit(AlertHistoryError(failure.errorMessage)),
       (pageListResponse) {
         final alerts = pageListResponse.data;
         final totalPages = pageListResponse.totalPages;
@@ -58,7 +68,12 @@ class AlertHistoryBloc extends Bloc<AlertHistoryEvent, AlertHistoryState> {
     final currentState = state;
     if (currentState is AlertHistoryLoaded && !currentState.hasReachedMax) {
       final nextPage = event.page;
-      final params = PaginationQueryDto(page: nextPage, limit: limit);
+      final params = PaginationQueryDto(
+        page: nextPage,
+        limit: limit,
+        sortBy: event.sortBy,
+        direction: event.direction,
+      );
       final failureOrResponse = await getAlertHistoryPaginatedUseCase(params);
       failureOrResponse.fold(
         (failure) => emit(AlertHistoryError(failure.errorMessage)),

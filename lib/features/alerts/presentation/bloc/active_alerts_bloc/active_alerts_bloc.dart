@@ -19,7 +19,12 @@ class ActiveAlertsBloc extends Bloc<ActiveAlertsEvent, ActiveAlertsState> {
   Future<void> _onLoadActiveAlerts(
       LoadActiveAlerts event, Emitter<ActiveAlertsState> emit) async {
     emit(ActiveAlertsLoading());
-    final params = PaginationQueryDto(page: 1, limit: limit);
+    final params = PaginationQueryDto(
+      page: 1,
+      limit: limit,
+      sortBy: event.sortBy,
+      direction: event.direction,
+    );
     final failureOrResponse = await getUserActiveAlertsPaginatedUseCase(params);
     failureOrResponse.fold(
       (failure) => emit(ActiveAlertsError(failure.errorMessage)),
@@ -37,7 +42,12 @@ class ActiveAlertsBloc extends Bloc<ActiveAlertsEvent, ActiveAlertsState> {
 
   Future<void> _onRefreshActiveAlerts(
       RefreshActiveAlerts event, Emitter<ActiveAlertsState> emit) async {
-    final params = PaginationQueryDto(page: 1, limit: limit);
+    final params = PaginationQueryDto(
+      page: 1,
+      limit: limit,
+      sortBy: event.sortBy,
+      direction: event.direction,
+    );
     final failureOrResponse = await getUserActiveAlertsPaginatedUseCase(params);
     failureOrResponse.fold(
       (failure) => emit(ActiveAlertsError(failure.errorMessage)),
@@ -58,7 +68,12 @@ class ActiveAlertsBloc extends Bloc<ActiveAlertsEvent, ActiveAlertsState> {
     final currentState = state;
     if (currentState is ActiveAlertsLoaded && !currentState.hasReachedMax) {
       final nextPage = event.page;
-      final params = PaginationQueryDto(page: nextPage, limit: limit);
+      final params = PaginationQueryDto(
+        page: nextPage,
+        limit: limit,
+        sortBy: event.sortBy,
+        direction: event.direction,
+      );
       final failureOrResponse =
           await getUserActiveAlertsPaginatedUseCase(params);
       failureOrResponse.fold(

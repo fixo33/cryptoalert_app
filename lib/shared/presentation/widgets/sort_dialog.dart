@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
-enum SortField { creationDate, activationTime, message, name, symbol }
-
 enum SortDirection { asc, desc }
 
 class SortDialog extends StatefulWidget {
-  final SortField initialField;
+  final String initialField;
   final SortDirection initialDirection;
-  final void Function(SortField, SortDirection) onApply;
+  final void Function(String, SortDirection) onApply;
+  final Map<String, String> fields; // key: campo, value: label
 
   const SortDialog({
     required this.initialField,
     required this.initialDirection,
     required this.onApply,
+    required this.fields,
     super.key,
   });
 
@@ -21,7 +21,7 @@ class SortDialog extends StatefulWidget {
 }
 
 class _SortDialogState extends State<SortDialog> {
-  late SortField _field;
+  late String _field;
   late SortDirection _dir;
 
   @override
@@ -58,36 +58,12 @@ class _SortDialogState extends State<SortDialog> {
                 onChanged: (v) => setState(() => _dir = v!),
               ),
               const Divider(color: Colors.white24),
-              _buildRadio<SortField>(
-                title: 'Fecha de creación',
-                groupValue: _field,
-                value: SortField.creationDate,
-                onChanged: (v) => setState(() => _field = v!),
-              ),
-              _buildRadio<SortField>(
-                title: 'Tiempo de activación',
-                groupValue: _field,
-                value: SortField.activationTime,
-                onChanged: (v) => setState(() => _field = v!),
-              ),
-              _buildRadio<SortField>(
-                title: 'Mensaje',
-                groupValue: _field,
-                value: SortField.message,
-                onChanged: (v) => setState(() => _field = v!),
-              ),
-              _buildRadio<SortField>(
-                title: 'Nombre',
-                groupValue: _field,
-                value: SortField.name,
-                onChanged: (v) => setState(() => _field = v!),
-              ),
-              _buildRadio<SortField>(
-                title: 'Nombre del símbolo',
-                groupValue: _field,
-                value: SortField.symbol,
-                onChanged: (v) => setState(() => _field = v!),
-              ),
+              ...widget.fields.entries.map((entry) => _buildRadio<String>(
+                    title: entry.value,
+                    groupValue: _field,
+                    value: entry.key,
+                    onChanged: (v) => setState(() => _field = v!),
+                  )),
               const SizedBox(height: 12),
               ElevatedButton(
                 onPressed: () {

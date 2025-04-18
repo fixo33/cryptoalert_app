@@ -19,8 +19,16 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
   final ScrollController _scrollController = ScrollController();
   late AlertHistoryBloc _alerthistoryBloc;
 
-  // Estado local de orden
-  SortField _sortField = SortField.creationDate;
+  // Campos disponibles para ordenar según tu esquema
+  final Map<String, String> _sortFields = {
+    'executedAt': 'Fecha de ejecución',
+    'evaluatedValue': 'Valor evaluado',
+    'status': 'Estado',
+    'notifiedChannels': 'Canales',
+    // agrega más si tu backend lo soporta
+  };
+
+  String _sortField = 'executedAt';
   SortDirection _sortDirection = SortDirection.desc;
 
   void _openSortDialog() {
@@ -29,12 +37,16 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
       builder: (_) => SortDialog(
         initialField: _sortField,
         initialDirection: _sortDirection,
+        fields: _sortFields,
         onApply: (field, direction) {
           setState(() {
             _sortField = field;
             _sortDirection = direction;
           });
-          // aquí podrías disparar un evento al bloc si lo implementas
+          _alerthistoryBloc.add(FetchAlertHistory(
+            sortBy: _sortField,
+            direction: _sortDirection == SortDirection.desc ? 'desc' : 'asc',
+          ));
         },
       ),
     );
@@ -44,7 +56,10 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
   void initState() {
     super.initState();
     _alerthistoryBloc = BlocProvider.of<AlertHistoryBloc>(context);
-    _alerthistoryBloc.add(FetchAlertHistory());
+    _alerthistoryBloc.add(FetchAlertHistory(
+      sortBy: _sortField,
+      direction: _sortDirection == SortDirection.desc ? 'desc' : 'asc',
+    ));
     _scrollController.addListener(_onScroll);
   }
 
@@ -54,14 +69,21 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
       final state = _alerthistoryBloc.state;
       if (state is AlertHistoryLoaded && !state.hasReachedMax) {
         _alerthistoryBloc.add(
-          LoadMoreAlertHistory(page: state.currentPage + 1),
+          LoadMoreAlertHistory(
+            page: state.currentPage + 1,
+            sortBy: _sortField,
+            direction: _sortDirection == SortDirection.desc ? 'desc' : 'asc',
+          ),
         );
       }
     }
   }
 
   Future<void> _onRefresh() async {
-    _alerthistoryBloc.add(RefreshAlertHistory());
+    _alerthistoryBloc.add(RefreshAlertHistory(
+      sortBy: _sortField,
+      direction: _sortDirection == SortDirection.desc ? 'desc' : 'asc',
+    ));
   }
 
   @override
@@ -176,18 +198,5 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
     );
   }
 
-  String _fieldLabel(SortField f) {
-    switch (f) {
-      case SortField.creationDate:
-        return 'Fecha de creación';
-      case SortField.activationTime:
-        return 'Tiempo de activación';
-      case SortField.message:
-        return 'Mensaje';
-      case SortField.name:
-        return 'Nombre';
-      case SortField.symbol:
-        return 'Nombre del símbolo';
-    }
-  }
+  String _fieldLabel(String f) => _sortFields[f] ?? f;
 }

@@ -6,13 +6,32 @@ abstract class ActiveAlertsEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class LoadActiveAlerts extends ActiveAlertsEvent {}
+class LoadActiveAlerts extends ActiveAlertsEvent {
+  final String sortBy;
+  final String direction;
+  const LoadActiveAlerts({this.sortBy = 'createdAt', this.direction = 'desc'});
+  @override
+  List<Object> get props => [sortBy, direction];
+}
 
-class RefreshActiveAlerts extends ActiveAlertsEvent {}
+class RefreshActiveAlerts extends ActiveAlertsEvent {
+  final String sortBy;
+  final String direction;
+  const RefreshActiveAlerts(
+      {this.sortBy = 'createdAt', this.direction = 'desc'});
+  @override
+  List<Object> get props => [sortBy, direction];
+}
 
 class LoadMoreActiveAlerts extends ActiveAlertsEvent {
   final int page;
-  const LoadMoreActiveAlerts({required this.page});
+  final String sortBy;
+  final String direction;
+  const LoadMoreActiveAlerts({
+    required this.page,
+    this.sortBy = 'createdAt',
+    this.direction = 'desc',
+  });
   @override
-  List<Object> get props => [page];
+  List<Object> get props => [page, sortBy, direction];
 }

@@ -59,8 +59,8 @@ class NotificationHelper {
       channelId = 'push_channel_$sound';
     }
 
-    // String icon = 'ic_stat_tradevigil';
-    String icon = 'ic_stat_tradevigil_2';
+    String icon = 'ic_stat_tradevigil';
+    // String icon = 'ic_stat_tradevigil_2';
 
     AndroidNotificationDetails androidDetails;
     if (imageUrl != null && imageUrl.isNotEmpty) {

@@ -25,17 +25,32 @@ class _AlertsPageState extends State<AlertsPage> {
   final ScrollController _scrollController = ScrollController();
   late ActiveAlertsBloc _activeAlertsBloc;
 
-  // estado local de sorting
-  SortField _sortField = SortField.creationDate;
+  // Campos disponibles para ordenar
+  final Map<String, String> _sortFields = {
+    'createdAt': 'Fecha de creación',
+    'lastNotifiedAt': 'Última notificación',
+    'symbol': 'Símbolo',
+    'alertType': 'Tipo de alerta',
+    'status': 'Estado',
+    // agrega más según tu backend
+  };
+
+  String _sortField = 'createdAt';
   SortDirection _sortDirection = SortDirection.desc;
 
   @override
-  
   void initState() {
     super.initState();
     _activeAlertsBloc = BlocProvider.of<ActiveAlertsBloc>(context);
-    _activeAlertsBloc.add(LoadActiveAlerts());
+    _loadAlerts();
     _scrollController.addListener(_onScroll);
+  }
+
+  void _loadAlerts() {
+    _activeAlertsBloc.add(LoadActiveAlerts(
+      sortBy: _sortField,
+      direction: _sortDirection == SortDirection.desc ? 'desc' : 'asc',
+    ));
   }
 
   void _onScroll() {
@@ -43,8 +58,11 @@ class _AlertsPageState extends State<AlertsPage> {
         _scrollController.position.maxScrollExtent - 100) {
       final state = _activeAlertsBloc.state;
       if (state is ActiveAlertsLoaded && !state.hasReachedMax) {
-        _activeAlertsBloc
-            .add(LoadMoreActiveAlerts(page: state.currentPage + 1));
+        _activeAlertsBloc.add(LoadMoreActiveAlerts(
+          page: state.currentPage + 1,
+          sortBy: _sortField,
+          direction: _sortDirection == SortDirection.desc ? 'desc' : 'asc',
+        ));
       }
     }
   }
@@ -56,7 +74,7 @@ class _AlertsPageState extends State<AlertsPage> {
   }
 
   Future<void> _onRefresh() async {
-    _activeAlertsBloc.add(RefreshActiveAlerts());
+    _loadAlerts();
   }
 
   // abre el modal de filtro
@@ -66,32 +84,19 @@ class _AlertsPageState extends State<AlertsPage> {
       builder: (_) => SortDialog(
         initialField: _sortField,
         initialDirection: _sortDirection,
+        fields: _sortFields,
         onApply: (field, direction) {
           setState(() {
             _sortField = field;
             _sortDirection = direction;
           });
-          // aquí podrías disparar un evento al bloc si existiera:
-          // _activeAlertsBloc.add(SortActiveAlertsEvent(field, direction));
+          _loadAlerts();
         },
       ),
     );
   }
 
-  String _fieldLabel(SortField f) {
-    switch (f) {
-      case SortField.creationDate:
-        return 'Fecha de creación';
-      case SortField.activationTime:
-        return 'Tiempo de activación';
-      case SortField.message:
-        return 'Mensaje';
-      case SortField.name:
-        return 'Nombre';
-      case SortField.symbol:
-        return 'Nombre del símbolo';
-    }
-  }
+  String _fieldLabel(String f) => _sortFields[f] ?? f;
 
   @override
   Widget build(BuildContext context) {
