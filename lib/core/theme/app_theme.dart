@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+// Añade este import para los colores centralizados
+import 'package:tradevigil/shared/theme/app_colors.dart';
 
 class AppTheme {
   static final ThemeData lightTheme = ThemeData(
-    colorScheme: ColorScheme.fromSeed(seedColor: Colors.cyanAccent),
+    colorScheme: ColorScheme.fromSeed(seedColor: AppColors.accent),
     useMaterial3: true,
     textTheme: TextTheme(
       headlineLarge: TextStyle(
@@ -19,8 +21,15 @@ class AppTheme {
     checkboxTheme: CheckboxThemeData(
       fillColor: MaterialStateProperty.resolveWith<Color>(
         (states) => states.contains(MaterialState.selected)
-            ? Colors.cyanAccent // Color cuando está checked
+            ? AppColors.accent // Color cuando está checked
             : Colors.grey, // Color cuando NO está checked
+      ),
+    ),
+    // Aquí defines el aspecto por defecto de todos los Dialogs:
+    dialogTheme: DialogTheme(
+      backgroundColor: AppColors.primary,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
       ),
     ),
     // Otros parámetros de personalización
@@ -28,7 +37,7 @@ class AppTheme {
 
   static final ThemeData darkTheme = ThemeData(
     colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.cyanAccent, brightness: Brightness.dark),
+        seedColor: AppColors.accent, brightness: Brightness.dark),
     useMaterial3: true,
     textTheme: TextTheme(
       headlineLarge: TextStyle(
@@ -46,7 +55,7 @@ class AppTheme {
     checkboxTheme: CheckboxThemeData(
       fillColor: MaterialStateProperty.resolveWith<Color>(
         (states) => states.contains(MaterialState.selected)
-            ? Colors.cyanAccent // Color cuando está checked
+            ? AppColors.accent // Color cuando está checked
             : Colors.grey, // Color cuando NO está checked
       ),
     ),

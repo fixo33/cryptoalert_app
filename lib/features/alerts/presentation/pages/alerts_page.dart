@@ -1,4 +1,4 @@
-import 'dart:ui'; // Para el uso de BackdropFilter
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/alerts/domain/constants/active_alert_templates.dart';
@@ -6,6 +6,7 @@ import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/pages/login_page.dart';
 import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
+import 'package:tradevigil/shared/presentation/widgets/sort_dialog.dart';
 import 'create_alert_page.dart';
 import '../widgets/alert_list_item.dart';
 import '../../domain/models/alert_details.dart';
@@ -24,31 +25,72 @@ class _AlertsPageState extends State<AlertsPage> {
   final ScrollController _scrollController = ScrollController();
   late ActiveAlertsBloc _activeAlertsBloc;
 
+  // estado local de sorting
+  SortField _sortField = SortField.creationDate;
+  SortDirection _sortDirection = SortDirection.desc;
+
   @override
+  
   void initState() {
     super.initState();
     _activeAlertsBloc = BlocProvider.of<ActiveAlertsBloc>(context);
     _activeAlertsBloc.add(LoadActiveAlerts());
-    _scrollController.addListener(() {
-      if (_scrollController.position.pixels >=
-          _scrollController.position.maxScrollExtent - 100) {
-        final state = _activeAlertsBloc.state;
-        if (state is ActiveAlertsLoaded && !state.hasReachedMax) {
-          _activeAlertsBloc
-              .add(LoadMoreActiveAlerts(page: state.currentPage + 1));
-        }
-      }
-    });
+    _scrollController.addListener(_onScroll);
   }
 
-  Future<void> _onRefresh() async {
-    _activeAlertsBloc.add(RefreshActiveAlerts());
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 100) {
+      final state = _activeAlertsBloc.state;
+      if (state is ActiveAlertsLoaded && !state.hasReachedMax) {
+        _activeAlertsBloc
+            .add(LoadMoreActiveAlerts(page: state.currentPage + 1));
+      }
+    }
   }
 
   @override
   void dispose() {
     _scrollController.dispose();
     super.dispose();
+  }
+
+  Future<void> _onRefresh() async {
+    _activeAlertsBloc.add(RefreshActiveAlerts());
+  }
+
+  // abre el modal de filtro
+  void _openSortDialog() {
+    showDialog(
+      context: context,
+      builder: (_) => SortDialog(
+        initialField: _sortField,
+        initialDirection: _sortDirection,
+        onApply: (field, direction) {
+          setState(() {
+            _sortField = field;
+            _sortDirection = direction;
+          });
+          // aquí podrías disparar un evento al bloc si existiera:
+          // _activeAlertsBloc.add(SortActiveAlertsEvent(field, direction));
+        },
+      ),
+    );
+  }
+
+  String _fieldLabel(SortField f) {
+    switch (f) {
+      case SortField.creationDate:
+        return 'Fecha de creación';
+      case SortField.activationTime:
+        return 'Tiempo de activación';
+      case SortField.message:
+        return 'Mensaje';
+      case SortField.name:
+        return 'Nombre';
+      case SortField.symbol:
+        return 'Nombre del símbolo';
+    }
   }
 
   @override
@@ -58,25 +100,19 @@ class _AlertsPageState extends State<AlertsPage> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const SectionTitle(
-          text: 'Alertas Activas',
-        ),
-        actions: <Widget>[
+        title: const SectionTitle(text: 'Alertas Activas'),
+        actions: [
+          // Login si no autenticado
           BlocBuilder<AuthBloc, dynamic>(
-            builder: (context, state) {
-              if (state is Unauthenticated || state is AuthInitial) {
+            builder: (ctx, st) {
+              if (st is Unauthenticated || st is AuthInitial) {
                 return TextButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const LoginPage()),
-                    );
-                  },
-                  child: const Text(
-                    'Login',
-                    style: TextStyle(color: Colors.white70),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const LoginPage()),
                   ),
+                  child: const Text('Login',
+                      style: TextStyle(color: Colors.white70)),
                 );
               }
               return const SizedBox.shrink();
@@ -84,72 +120,134 @@ class _AlertsPageState extends State<AlertsPage> {
           ),
         ],
       ),
-      body: BlocBuilder<ActiveAlertsBloc, ActiveAlertsState>(
-        builder: (context, state) {
-          if (state is ActiveAlertsLoading) {
-            return const Center(child: CircularProgressIndicator());
-          } else if (state is ActiveAlertsError) {
-            return Center(
-                child: Text(state.message,
-                    style: const TextStyle(color: Colors.white)));
-          } else if (state is ActiveAlertsLoaded) {
-            final alerts = state.alerts;
-            return RefreshIndicator(
-              onRefresh: _onRefresh,
-              child: ListView.builder(
-                controller: _scrollController,
-                padding: const EdgeInsets.only(bottom: 80.0),
-                itemCount: alerts.length + 1,
-                itemBuilder: (context, index) {
-                  if (index >= alerts.length) {
-                    return state.hasReachedMax
-                        ? const SizedBox.shrink()
-                        : const Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: Center(child: CircularProgressIndicator()),
-                          );
-                  }
-                  final alert = alerts[index];
-                  final formattedTitle = formatActiveCondition(
-                    alertType: alert.alertType.key,
-                    condition: alert.alertCondition?.key ?? 'default',
-                    params: {
-                      'symbol': alert.symbol,
-                      'conditionValue': alert.conditionValue.toString(),
-                      'changePercent': alert.conditionValue.toString(),
-                      'period': alert.indicatorValue.toString(),
-                      'volumeMultiplier': alert.volumeMultiplier.toString(),
-                      'bars': alert.conditionValue2.toString(),
-                    },
-                  );
-                  final alertDetails = AlertDetails(
-                    symbol: alert.symbol,
-                    interval: alert.interval ?? '',
-                    type: alert.alertType,
-                    status: 'Active',
-                    condition: formattedTitle,
-                    image: alert.baseImageUrl,
-                  );
-                  return AlertListItem(
-                    title: alertDetails.symbol,
-                    description: 'Detalle de alerta',
-                    alertDetails: alertDetails,
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              CreateAlertPage.builder(context, alert: alert),
+      body: Column(
+        children: [
+          // ROW DE FILTRO / SORT
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.4),
+                    border: Border.all(
+                      color: const Color(0xFF18FFFF).withOpacity(0.6),
+                      width: 1.2,
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text('Filtro:',
+                          style: TextStyle(color: Colors.white70)),
+                      const SizedBox(width: 8),
+                      GestureDetector(
+                        onTap: _openSortDialog,
+                        child: Row(
+                          children: [
+                            Text(
+                              _fieldLabel(_sortField),
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(width: 4),
+                            Icon(
+                              _sortDirection == SortDirection.desc
+                                  ? Icons.arrow_downward
+                                  : Icons.arrow_upward,
+                              size: 20,
+                              color: const Color(0xFF18FFFF),
+                            ),
+                          ],
                         ),
-                      );
-                    },
-                  );
-                },
+                      ),
+                    ],
+                  ),
+                ),
               ),
-            );
-          }
-          return const SizedBox.shrink();
-        },
+            ),
+          ),
+
+          // LISTADO
+          Expanded(
+            child: BlocBuilder<ActiveAlertsBloc, ActiveAlertsState>(
+              builder: (ctx, st) {
+                if (st is ActiveAlertsLoading) {
+                  return const Center(
+                      child:
+                          CircularProgressIndicator(color: Color(0xFF18FFFF)));
+                } else if (st is ActiveAlertsError) {
+                  return Center(
+                      child: Text(st.message,
+                          style: const TextStyle(color: Colors.redAccent)));
+                } else if (st is ActiveAlertsLoaded) {
+                  final alerts = st.alerts;
+                  return RefreshIndicator(
+                    onRefresh: _onRefresh,
+                    color: const Color(0xFF18FFFF),
+                    child: ListView.builder(
+                      controller: _scrollController,
+                      padding: const EdgeInsets.only(bottom: 80),
+                      itemCount: alerts.length + 1,
+                      itemBuilder: (c, i) {
+                        if (i >= alerts.length) {
+                          return st.hasReachedMax
+                              ? const SizedBox.shrink()
+                              : const Padding(
+                                  padding: EdgeInsets.all(8),
+                                  child: Center(
+                                      child: CircularProgressIndicator(
+                                          color: Color(0xFF18FFFF))),
+                                );
+                        }
+                        final a = alerts[i];
+                        final title = formatActiveCondition(
+                          alertType: a.alertType.key,
+                          condition: a.alertCondition?.key ?? 'default',
+                          params: {
+                            'symbol': a.symbol,
+                            'conditionValue': a.conditionValue.toString(),
+                            'changePercent': a.conditionValue.toString(),
+                            'period': a.indicatorValue.toString(),
+                            'volumeMultiplier': a.volumeMultiplier.toString(),
+                            'bars': a.conditionValue2.toString(),
+                          },
+                        );
+                        final details = AlertDetails(
+                          symbol: a.symbol,
+                          interval: a.interval ?? '',
+                          type: a.alertType,
+                          status: 'Active',
+                          condition: title,
+                          image: a.baseImageUrl,
+                        );
+                        return AlertListItem(
+                          title: details.symbol,
+                          description: 'Detalle de alerta',
+                          alertDetails: details,
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  CreateAlertPage.builder(context, alert: a),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

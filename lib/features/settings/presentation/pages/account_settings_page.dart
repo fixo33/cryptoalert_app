@@ -39,12 +39,10 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
           title: const Text('Configuración de Cuenta',
               style: TextStyle(color: Colors.white)),
           centerTitle: true,
-          // actions: [
-          //   IconButton(
-          //     icon: const Icon(Icons.close, color: Colors.white),
-          //     onPressed: () => NavigatorService.goBack(),
-          //   ),
-          // ],
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back, color: Colors.white),
+            onPressed: () => NavigatorService.goBack(),
+          ),
         ),
         // Fondo degradado oscuro
         body: SafeArea(

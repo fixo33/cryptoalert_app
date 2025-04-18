@@ -5,6 +5,8 @@ import 'package:tradevigil/features/alert_history/presentation/widgets/alert_his
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
+import 'package:tradevigil/shared/presentation/widgets/sort_dialog.dart';
+import 'dart:ui';
 
 class AlertHistoryPage extends StatefulWidget {
   const AlertHistoryPage({super.key});
@@ -16,6 +18,27 @@ class AlertHistoryPage extends StatefulWidget {
 class _AlertHistoryPageState extends State<AlertHistoryPage> {
   final ScrollController _scrollController = ScrollController();
   late AlertHistoryBloc _alerthistoryBloc;
+
+  // Estado local de orden
+  SortField _sortField = SortField.creationDate;
+  SortDirection _sortDirection = SortDirection.desc;
+
+  void _openSortDialog() {
+    showDialog(
+      context: context,
+      builder: (_) => SortDialog(
+        initialField: _sortField,
+        initialDirection: _sortDirection,
+        onApply: (field, direction) {
+          setState(() {
+            _sortField = field;
+            _sortDirection = direction;
+          });
+          // aquí podrías disparar un evento al bloc si lo implementas
+        },
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -58,40 +81,113 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
           text: 'Alertas Activas',
         ),
       ),
-      body: RefreshIndicator(
-        onRefresh: _onRefresh,
-        child: BlocBuilder<AlertHistoryBloc, AlertHistoryState>(
-          builder: (context, state) {
-            if (state is AlertHistoryLoading || state is AlertHistoryInitial) {
-              return const Center(child: CircularProgressIndicator());
-            } else if (state is AlertHistoryLoaded) {
-              final alerts = state.alerts;
-              return ListView.builder(
-                controller: _scrollController,
-                itemCount: alerts.length,
-                itemBuilder: (context, index) {
-                  if (index >= alerts.length) {
-                    return state.hasReachedMax
-                        ? const SizedBox.shrink()
-                        : const Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: Center(child: CircularProgressIndicator()),
-                          );
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.4),
+                    border: Border.all(
+                      color: const Color(0xFF18FFFF).withOpacity(0.6),
+                      width: 1.2,
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text('Filtro:',
+                          style: TextStyle(color: Colors.white70)),
+                      const SizedBox(width: 8),
+                      GestureDetector(
+                        onTap: _openSortDialog,
+                        child: Row(
+                          children: [
+                            Text(
+                              _fieldLabel(_sortField),
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(width: 4),
+                            Icon(
+                              _sortDirection == SortDirection.desc
+                                  ? Icons.arrow_downward
+                                  : Icons.arrow_upward,
+                              size: 20,
+                              color: const Color(0xFF18FFFF),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: _onRefresh,
+              child: BlocBuilder<AlertHistoryBloc, AlertHistoryState>(
+                builder: (context, state) {
+                  if (state is AlertHistoryLoading ||
+                      state is AlertHistoryInitial) {
+                    return const Center(child: CircularProgressIndicator());
+                  } else if (state is AlertHistoryLoaded) {
+                    final alerts = state.alerts;
+                    return ListView.builder(
+                      controller: _scrollController,
+                      itemCount: alerts.length,
+                      itemBuilder: (context, index) {
+                        if (index >= alerts.length) {
+                          return state.hasReachedMax
+                              ? const SizedBox.shrink()
+                              : const Padding(
+                                  padding: EdgeInsets.all(8.0),
+                                  child: Center(
+                                      child: CircularProgressIndicator()),
+                                );
+                        }
+                        final alert = alerts[index];
+                        return AlertHistoryListItem(
+                            title: alert.alert.symbol,
+                            onTap: () {},
+                            alertHistory: alert);
+                      },
+                    );
+                  } else if (state is AlertHistoryError) {
+                    return Center(child: Text(state.message));
                   }
-                  final alert = alerts[index];
-                  return AlertHistoryListItem(
-                      title: alert.alert.symbol,
-                      onTap: () {},
-                      alertHistory: alert);
+                  return const SizedBox();
                 },
-              );
-            } else if (state is AlertHistoryError) {
-              return Center(child: Text(state.message));
-            }
-            return const SizedBox();
-          },
-        ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
+  }
+
+  String _fieldLabel(SortField f) {
+    switch (f) {
+      case SortField.creationDate:
+        return 'Fecha de creación';
+      case SortField.activationTime:
+        return 'Tiempo de activación';
+      case SortField.message:
+        return 'Mensaje';
+      case SortField.name:
+        return 'Nombre';
+      case SortField.symbol:
+        return 'Nombre del símbolo';
+    }
   }
 }
