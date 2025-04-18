@@ -43,5 +43,12 @@ class AppTheme {
       // Agrega más estilos según sea necesario
     ),
     // Otros parámetros de personalización
+    checkboxTheme: CheckboxThemeData(
+      fillColor: MaterialStateProperty.resolveWith<Color>(
+        (states) => states.contains(MaterialState.selected)
+            ? Colors.cyanAccent // Color cuando está checked
+            : Colors.grey, // Color cuando NO está checked
+      ),
+    ),
   );
 }

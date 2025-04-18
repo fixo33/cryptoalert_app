@@ -158,7 +158,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                     builder: (context, selectedInterval) {
                       return CustomDropdownButtonFormField<String>(
                         decoration: dropdownDecoration,
-                        dropdownColor: const Color(0xFF424242),
+                        dropdownColor: Colors.black,
                         value: selectedInterval,
                         items: timeIntervals.map((String value) {
                           return DropdownMenuItem<String>(
@@ -198,7 +198,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
         const SizedBox(height: 5),
         CustomDropdownButtonFormField<AlertType>(
           decoration: dropdownDecoration,
-          dropdownColor: const Color(0xFF424242),
+          dropdownColor: Colors.black,
           value: selectedType,
           items: tipos.map((AlertType value) {
             return DropdownMenuItem<AlertType>(
@@ -209,7 +209,13 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           }).toList(),
           onChanged: (value) {
             if (value != null) {
+              // Resetear la condición al primer valor disponible para el tipo seleccionado
+              final availableConditions =
+                  alertTypeConditionMap[value] ?? AlertConditionType.values;
               context.read<AlertFormBloc>().add(AlertTypeChangedEvent(value));
+              context
+                  .read<AlertFormBloc>()
+                  .add(ConditionChangedEvent(availableConditions.first));
             }
           },
         ),
@@ -252,7 +258,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
         builder: (context, selectedVolumeIncrement) {
           return CustomDropdownButtonFormField<String>(
             decoration: dropdownDecoration,
-            dropdownColor: const Color(0xFF424242),
+            dropdownColor: Colors.black,
             value: selectedVolumeIncrement,
             items: volumeIncrements.map((int value) {
               return DropdownMenuItem<String>(
@@ -275,7 +281,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
         builder: (context, selectedAlertCondition) {
           return CustomDropdownButtonFormField<AlertConditionType>(
             decoration: dropdownDecoration,
-            dropdownColor: const Color(0xFF424242),
+            dropdownColor: Colors.black,
             value: selectedAlertCondition ?? availableConditions.first,
             items: availableConditions.map((AlertConditionType value) {
               return DropdownMenuItem<AlertConditionType>(
@@ -298,7 +304,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
         builder: (context, selectedAlertCondition) {
           return CustomDropdownButtonFormField<AlertConditionType>(
             decoration: dropdownDecoration,
-            dropdownColor: const Color(0xFF424242),
+            dropdownColor: Colors.black,
             value: selectedAlertCondition ?? availableConditions.first,
             items: availableConditions.map((AlertConditionType value) {
               return DropdownMenuItem<AlertConditionType>(
@@ -391,7 +397,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                             }
                           },
                     backgroundColor: const Color(0xFF616161),
-                    selectedColor: const Color(0xFF424242),
+                    selectedColor: Colors.black,
                   ),
                   if (selectedType != AlertType.PRICE)
                     ChoiceChip(
@@ -406,7 +412,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                         }
                       },
                       backgroundColor: const Color(0xFF616161),
-                      selectedColor: const Color(0xFF424242),
+                      selectedColor: Colors.black,
                     ),
                 ],
               ),

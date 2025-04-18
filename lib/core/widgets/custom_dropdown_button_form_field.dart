@@ -29,6 +29,9 @@ class CustomDropdownButtonFormField<T> extends StatelessWidget {
         value: value,
         items: items,
         onChanged: onChanged,
+        icon: Center(
+          child: Icon(Icons.arrow_drop_down, color: Colors.white, size: 20),
+        ),
       ),
     );
   }

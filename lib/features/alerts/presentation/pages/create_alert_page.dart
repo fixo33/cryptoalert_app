@@ -91,7 +91,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
           child: Scaffold(
             backgroundColor: Colors.transparent,
             appBar: AppBar(
-              backgroundColor: Colors.black.withOpacity(0.4),
+              backgroundColor: Colors.transparent,
               title: const Text(
                 'Crear Alerta',
                 style: TextStyle(color: Colors.white),
@@ -126,7 +126,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
               children: [
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.4),
+                    color: Colors.transparent,
                   ),
                 ),
                 Padding(
