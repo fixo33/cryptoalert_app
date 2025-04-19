@@ -6,6 +6,7 @@ import 'package:tradevigil/core/network/error/failures.dart';
 import 'package:dio/dio.dart';
 import 'package:dartz/dartz.dart';
 import '../data_sources/abstract_subscription_api.dart';
+import 'package:tradevigil/features/subscriptions/domain/model/alert_limit_status_dto.dart';
 
 class SubscriptionRepositoryImpl implements SubscriptionRepository {
   final AbstractSubscriptionApi _subscriptionApi;
@@ -62,6 +63,19 @@ class SubscriptionRepositoryImpl implements SubscriptionRepository {
       getCurrentSubscription() async {
     try {
       final result = await _subscriptionApi.getCurrentSubscription();
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    } on DioException catch (e) {
+      return Left(
+          ServerFailure(e.response?.data['message'], e.response?.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AlertLimitStatusDto>> getAlertLimitStatus() async {
+    try {
+      final result = await _subscriptionApi.getAlertLimitStatus();
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message, e.statusCode));

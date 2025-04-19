@@ -1,3 +1,4 @@
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 import 'package:iconify_flutter/icons/material_symbols.dart';
 import 'package:tradevigil/core/service/firebase_service.dart';
@@ -30,6 +31,8 @@ import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dar
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await setupDependencies();
+  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   await Firebase.initializeApp();
 
   // Inicializar NotificationHelper junto con Firebase
@@ -37,6 +40,7 @@ void main() async {
   await sl<FirebaseService>().init();
 
   runApp(const MyApp());
+  FlutterNativeSplash.remove();
 }
 
 class MyApp extends StatelessWidget {

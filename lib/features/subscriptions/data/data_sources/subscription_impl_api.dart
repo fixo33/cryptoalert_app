@@ -2,6 +2,7 @@ import 'package:tradevigil/core/network/dio_client.dart';
 import 'package:tradevigil/core/network/error/exceptions.dart';
 import 'package:tradevigil/features/subscriptions/domain/model/current_subscription_dto.dart';
 import 'package:tradevigil/features/subscriptions/domain/model/subscription.dart';
+import 'package:tradevigil/features/subscriptions/domain/model/alert_limit_status_dto.dart';
 import 'abstract_subscription_api.dart';
 import 'package:dio/dio.dart';
 
@@ -70,6 +71,22 @@ class SubscriptionImplApi implements AbstractSubscriptionApi {
     try {
       final response = await _dioClient.dio.get('/subscriptions/current');
       return CurrentSubscriptionDto.fromJson(response.data);
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
+    } on ServerException {
+      rethrow;
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+
+  @override
+  Future<AlertLimitStatusDto> getAlertLimitStatus() async {
+    try {
+      final response =
+          await _dioClient.dio.get('/subscriptions/alert-limit-status');
+      return AlertLimitStatusDto.fromJson(response.data);
     } on DioException catch (e) {
       throw ServerException(
           e.response?.data['message'], e.response?.statusCode);

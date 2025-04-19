@@ -1,129 +1,236 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:tradevigil/core/routes/app_routes.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
 
-class LandingPage extends StatelessWidget {
+class LandingPage extends StatefulWidget {
   const LandingPage({super.key});
+
+  @override
+  State<LandingPage> createState() => _LandingPageState();
+}
+
+class _LandingPageState extends State<LandingPage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _animController;
+  late final Animation<double> _fadeIn;
+
+  @override
+  void initState() {
+    super.initState();
+    _animController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    );
+    _fadeIn = CurvedAnimation(
+      parent: _animController,
+      curve: Curves.easeOut,
+    );
+    _animController.forward();
+  }
+
+  @override
+  void dispose() {
+    _animController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Colors.blue.shade900, Colors.blue.shade400],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+      // 1) Fondo degradado oscuro
+      backgroundColor: Colors.transparent,
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Color(0xFF0F0C29),
+              Color(0xFF302B63),
+              Color(0xFF24243E),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                const SizedBox(height: 40),
+                // 2) Glassmorphism header con fade-in
+                FadeTransition(
+                  opacity: _fadeIn,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 24),
+                        padding: const EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.4),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: const Color(0xFF18FFFF).withOpacity(0.6),
+                            width: 1.2,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Crypto Alert',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineLarge
+                                  ?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                shadows: const [
+                                  Shadow(
+                                    blurRadius: 4,
+                                    color: Color(0xFF18FFFF),
+                                    offset: Offset(1, 1),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            const Text(
+                              'Recibe alertas personalizadas de criptomonedas al instante.',
+                              style: TextStyle(
+                                color: Colors.white70,
+                                fontSize: 16,
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: () => NavigatorService.pushNamed(
+                                        Routes.login),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: const Color(0xFF18FFFF),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 14),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      'Iniciar sesión',
+                                      style: TextStyle(
+                                          color: Colors.black, fontSize: 16),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: OutlinedButton(
+                                    onPressed: () => NavigatorService.pushNamed(
+                                        Routes.signup),
+                                    style: OutlinedButton.styleFrom(
+                                      side: const BorderSide(
+                                          color: Color(0xFF18FFFF), width: 1.2),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 14),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      'Regístrate',
+                                      style: TextStyle(
+                                          color: Color(0xFF18FFFF),
+                                          fontSize: 16),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 50),
-                  const Text(
-                    'Crypto Alert',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    'Recibe alertas personalizadas de criptomonedas al instante.',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 16,
-                    ),
-                  ),
-                  const SizedBox(height: 30),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.amber,
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 10, horizontal: 20),
-                    ),
-                    onPressed: () {
-                      NavigatorService.pushNamed(Routes.login);
-                    },
-                    child: const Text(
-                      'Iniciar sesión',
-                      style: TextStyle(fontSize: 18),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  featureTile(Icons.attach_money, 'Alertas por Precio',
-                      'Recibe notificaciones cuando una criptomoneda alcance el precio que deseas.'),
-                  featureTile(Icons.percent, 'Alertas por Porcentaje',
-                      'Sé el primero en saber cuándo una criptomoneda cambia de valor significativamente.'),
-                  featureTile(Icons.trending_up, 'Alertas RSI',
-                      'Aprovecha oportunidades basadas en el indicador RSI.'),
-                  featureTile(Icons.show_chart, 'Alertas EMA',
-                      'Configura alertas según el indicador de medias móviles EMA.'),
-                  featureTile(Icons.bar_chart, 'Alertas por Volumen',
-                      'Detecta movimientos fuertes en el volumen de mercado.'),
-                  const SizedBox(height: 40),
-                  Center(
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 12, horizontal: 30),
+
+                const SizedBox(height: 40),
+                // 3) Sección de features con contenedores neón
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    children: [
+                      _featureItem(
+                        icon: Icons.attach_money,
+                        title: 'Alertas por Precio',
+                        desc:
+                            'Recibe notificaciones cuando alcance el precio que deseas.',
                       ),
-                      onPressed: () {
-                        NavigatorService.pushNamed(Routes.signup);
-                      },
-                      child: const Text(
-                        'Regístrate Ahora',
-                        style: TextStyle(fontSize: 18, color: Colors.white),
+                      _featureItem(
+                        icon: Icons.percent,
+                        title: 'Alertas por %',
+                        desc: 'Sé el primero en cambios significativos.',
                       ),
-                    ),
+                      _featureItem(
+                        icon: Icons.show_chart,
+                        title: 'Alertas EMA',
+                        desc: 'Basadas en medias móviles exponenciales.',
+                      ),
+                      _featureItem(
+                        icon: Icons.bar_chart,
+                        title: 'Alertas por Volumen',
+                        desc: 'Detecta movimientos en el mercado.',
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 40),
-                ],
-              ),
+                ),
+
+                const SizedBox(height: 40),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  Widget featureTile(IconData icon, String title, String description) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+  Widget _featureItem({
+    required IconData icon,
+    required String title,
+    required String desc,
+  }) {
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.4),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: const Color(0xFF18FFFF).withOpacity(0.6),
+          width: 1,
+        ),
+      ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: Colors.blue, size: 30),
-          const SizedBox(width: 10),
+          Icon(icon, color: const Color(0xFF18FFFF), size: 28),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  description,
-                  style: const TextStyle(fontSize: 14, color: Colors.grey),
-                ),
+                Text(title,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold)),
+                const SizedBox(height: 4),
+                Text(desc,
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 14)),
               ],
             ),
           ),
