@@ -11,6 +11,8 @@ import 'package:tradevigil/features/subscriptions/domain/usecases/get_current_su
 import 'package:tradevigil/features/subscriptions/data/data_sources/in_app_purchase_service.dart';
 import 'package:tradevigil/features/subscriptions/domain/usecases/buy_subscription_usecase.dart';
 import 'package:tradevigil/features/subscriptions/domain/usecases/restore_purchases_usecase.dart';
+import 'package:tradevigil/features/subscriptions/domain/usecases/get_alert_limit_status_usecase.dart';
+import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_bloc.dart';
 
 initSubscriptionInjections() {
   // Register the Subscription API as a singleton
@@ -31,6 +33,11 @@ initSubscriptionInjections() {
   sl.registerFactory(() => ChangePlanUseCase(sl<SubscriptionRepository>()));
   sl.registerFactory(
       () => GetCurrentSubscriptionUseCase(sl<SubscriptionRepository>()));
+  sl.registerFactory(
+      () => GetAlertLimitStatusUseCase(sl<SubscriptionRepository>()));
+
+  // AlertLimitBloc para el banner de límite de alertas
+  sl.registerFactory(() => AlertLimitBloc(sl<GetAlertLimitStatusUseCase>()));
 
   // Agregar casos de uso para compras in-app
   sl.registerFactory(() => BuySubscriptionUseCase(sl<InAppPurchaseService>()));
