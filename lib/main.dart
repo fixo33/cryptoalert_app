@@ -27,7 +27,10 @@ import 'package:tradevigil/features/menu/presentation/pages/menu_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/alerts/domain/usecases/get_user_active_alerts_paginated_usecase.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_bloc.dart';
+import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_event.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
+import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_bloc.dart';
+import 'package:tradevigil/shared/presentation/widgets/main_scaffold.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -80,6 +83,9 @@ class MyApp extends StatelessWidget {
           create: (context) => EmailNotificationBloc(
               getSessionUseCase: sl(), sendTestEmailUseCase: sl()),
         ),
+        BlocProvider<AlertLimitBloc>(
+          create: (context) => sl<AlertLimitBloc>(),
+        ),
       ],
       child: MaterialApp(
         title: 'Crypto Alert',
@@ -111,7 +117,6 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int _selectedIndex = 0;
 
-  // Lista de páginas principales
   final List<Widget> _pages = const [
     AlertsPage(),
     AlertHistoryPage(),
@@ -119,9 +124,17 @@ class _MainPageState extends State<MainPage> {
     MenuPage(),
   ];
 
+  @override
+  void initState() {
+    super.initState();
+    // Chequeo inicial del límite de alertas
+    Future.microtask(() {
+      context.read<AlertLimitBloc>().add(CheckAlertLimitEvent());
+    });
+  }
+
   void _onItemTapped(int index) {
     if (index == 2) {
-      // Mostrar SettingsPage como modal de pantalla completa
       showModalBottomSheet(
         useSafeArea: true,
         context: context,
@@ -132,7 +145,6 @@ class _MainPageState extends State<MainPage> {
       return;
     }
     if (index == 3) {
-      // Mostrar MenuPage como modal de pantalla completa
       showModalBottomSheet(
         useSafeArea: true,
         context: context,
@@ -145,6 +157,8 @@ class _MainPageState extends State<MainPage> {
     setState(() {
       _selectedIndex = index;
     });
+    // Chequeo al cambiar de sección
+    context.read<AlertLimitBloc>().add(CheckAlertLimitEvent());
   }
 
   @override
@@ -154,8 +168,8 @@ class _MainPageState extends State<MainPage> {
     if (!isAuthenticated) {
       return const LandingPage();
     }
-    return Scaffold(
-      extendBody: true,
+    return MainScaffold(
+      body: _pages[_selectedIndex],
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: Container(
         width: 55,
@@ -174,7 +188,7 @@ class _MainPageState extends State<MainPage> {
           width: 55,
           height: 55,
           child: FloatingActionButton(
-            shape: const CircleBorder(), // Asegura una forma circular completa
+            shape: const CircleBorder(),
             backgroundColor: Colors.cyanAccent.withOpacity(0.75),
             onPressed: () {
               showModalBottomSheet(
@@ -195,24 +209,6 @@ class _MainPageState extends State<MainPage> {
             ),
           ),
         ),
-      ),
-      body: Container(
-        color: Color(0xFF050716),
-        // color: Color.fromARGB(255, 28, 21, 66),
-        // color: Color(0xFF24243E),
-
-        // decoration: const BoxDecoration(
-        //   gradient: LinearGradient(
-        //     colors: [
-        //       Color(0xFF0F0C29),
-        //       Color(0xFF302B63),
-        //       Color(0xFF24243E),
-        //     ],
-        //     begin: Alignment.topLeft,
-        //     end: Alignment.bottomRight,
-        //   ),
-        // ),
-        child: _pages[_selectedIndex],
       ),
       bottomNavigationBar: BottomAppBar(
         color: Colors.white.withOpacity(0.03),
@@ -239,7 +235,7 @@ class _MainPageState extends State<MainPage> {
                   size: 25,
                 ),
               ),
-              const SizedBox(width: 40), // Espacio para el FAB centrado
+              const SizedBox(width: 40),
               IconButton(
                 onPressed: () => _onItemTapped(2),
                 icon: Iconify(
