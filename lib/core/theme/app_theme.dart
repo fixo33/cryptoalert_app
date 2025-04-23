@@ -32,6 +32,17 @@ class AppTheme {
         borderRadius: BorderRadius.circular(12),
       ),
     ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: Color.alphaBlend(
+        Colors.white.withOpacity(0.10), // Color que va encima
+        AppColors.primary, // Color base
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      textStyle: const TextStyle(color: Colors.white),
+      elevation: 8,
+    ),
     // Otros parámetros de personalización
   );
 
@@ -58,6 +69,17 @@ class AppTheme {
             ? AppColors.accent // Color cuando está checked
             : Colors.grey, // Color cuando NO está checked
       ),
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: Color.alphaBlend(
+        Colors.white.withOpacity(0.10), // Color que va encima
+        AppColors.primary, // Color base
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      textStyle: const TextStyle(color: Colors.white),
+      elevation: 8,
     ),
   );
 }

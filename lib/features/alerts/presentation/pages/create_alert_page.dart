@@ -83,6 +83,11 @@ class CreateAlertPageState extends State<CreateAlertPage>
             listener: (context, state) {
               if (state is AlertSavingFailure) {
                 SnackbarHelper.showErrorSnackbar(state.message);
+              } else if (state is AlertCreated || state is AlertUpdated) {
+                SnackbarHelper.showSuccessSnackbar(state is AlertCreated
+                    ? 'Alerta creada exitosamente'
+                    : 'Alerta actualizada exitosamente');
+                NavigatorService.pushReplacementNamed(Routes.main);
               }
             },
           ),

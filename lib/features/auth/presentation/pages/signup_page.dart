@@ -6,6 +6,7 @@ import 'package:tradevigil/core/di/injector.dart'; // para usar sl()
 import 'package:tradevigil/features/terms/presentation/pages/terms_page.dart';
 import 'package:tradevigil/features/auth/presentation/pages/login_page.dart';
 import 'package:tradevigil/core/utils/snackbar_helper.dart';
+import 'package:tradevigil/shared/presentation/widgets/public_scaffold.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -25,8 +26,7 @@ class _SignUpPageState extends State<SignUpPage> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<SignupBloc>(),
-      child: Scaffold(
-        // Eliminamos el appBar para mantener la coherencia con la pantalla de login
+      child: PublicScaffold(
         body: Container(
           decoration: const BoxDecoration(
             // Gradiente futurista

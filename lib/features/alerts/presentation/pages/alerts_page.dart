@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/alerts/domain/constants/active_alert_templates.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
+import 'package:tradevigil/features/alerts/domain/models/alert.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/pages/login_page.dart';
 import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
@@ -233,8 +234,6 @@ class _AlertsPageState extends State<AlertsPage> {
                           image: a.baseImageUrl,
                         );
                         return AlertListItem(
-                          title: details.symbol,
-                          description: 'Detalle de alerta',
                           alertDetails: details,
                           onTap: () => Navigator.push(
                             context,
@@ -243,6 +242,16 @@ class _AlertsPageState extends State<AlertsPage> {
                                   CreateAlertPage.builder(context, alert: a),
                             ),
                           ),
+                          onEdit: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  CreateAlertPage.builder(context, alert: a),
+                            ),
+                          ),
+                          onToggleActive: () {},
+                          onDelete: () {},
+                          onDuplicate: () => _onAlertDuplicate(a),
                         );
                       },
                     ),
@@ -253,6 +262,27 @@ class _AlertsPageState extends State<AlertsPage> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  void _onAlertDuplicate(Alert alert) {
+    final duplicatedAlert = alert.copyWith(
+      id: null,
+      createdAt: null,
+      updatedAt: null,
+      userCreated: null,
+      userUpdated: null,
+      notified: false,
+      lastNotifiedAt: null,
+    );
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CreateAlertPage.builder(
+          context,
+          alert: duplicatedAlert,
+        ),
       ),
     );
   }

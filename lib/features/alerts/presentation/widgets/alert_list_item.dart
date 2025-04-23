@@ -1,33 +1,90 @@
-import 'dart:ui'; // Para BackdropFilter
+import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:tradevigil/core/styles/styles.dart';
+import 'package:tradevigil/shared/theme/app_colors.dart';
 import '../../domain/models/alert_details.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
-import 'package:tradevigil/shared/presentation/widgets/general_widgets.dart'; // Asume que aquí se encuentra la función buildDot()
+import 'package:tradevigil/shared/presentation/widgets/general_widgets.dart';
 
 class AlertListItem extends StatelessWidget {
-  final String title; // Opcional, se puede generar a partir de alertDetails
-  final String description; // Texto descriptivo adicional
-  final VoidCallback onTap;
   final AlertDetails alertDetails;
+  final VoidCallback onTap;
+  final VoidCallback onEdit;
+  final VoidCallback onToggleActive;
+  final VoidCallback onDelete;
+  final VoidCallback onDuplicate; // Nuevo callback
 
   const AlertListItem({
-    required this.title,
-    required this.description,
-    required this.onTap,
     required this.alertDetails,
+    required this.onTap,
+    required this.onEdit,
+    required this.onToggleActive,
+    required this.onDelete,
+    required this.onDuplicate, // Agregar el nuevo callback
+
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
-    // Tipos para los cuales se mostrará el intervalo
     const typesShowInterval = [
       AlertType.PERCENTAGE,
       AlertType.RSI,
       AlertType.EMA,
       AlertType.VOLUME,
     ];
+
+    final isActive = alertDetails.status == 'Active';
+
+    Future<void> _showDeleteConfirmationDialog() async {
+      return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+            child: AlertDialog(
+              backgroundColor: Colors.black87,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(
+                  color: Colors.red.shade900,
+                  width: 1,
+                ),
+              ),
+              title: const Text(
+                '¿Eliminar alerta?',
+                style: TextStyle(color: Colors.white),
+              ),
+              content: const Text(
+                '¿Estás seguro de que deseas eliminar esta alerta? Esta acción no se puede deshacer.',
+                style: TextStyle(color: Colors.white70),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text(
+                    'Cancelar',
+                    style: TextStyle(color: Colors.white70),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    onDelete();
+                  },
+                  style: TextButton.styleFrom(
+                    backgroundColor: Colors.red.shade900.withOpacity(0.3),
+                  ),
+                  child: const Text(
+                    'Eliminar',
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+    }
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -40,15 +97,20 @@ class AlertListItem extends StatelessWidget {
               color: Colors.white.withOpacity(0.05),
               borderRadius: BorderRadius.circular(16),
               // border: Border.all(
-              //   color: Colors.white.withOpacity(0.2),
+              //   color: const Color(0xFF18FFFF).withOpacity(0.4),
+              //   width: 1,
               // ),
             ),
             child: ListTile(
               contentPadding:
-                  const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                  const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+              onTap: onTap,
               title: Text(
                 alertDetails.condition,
-                style: titleStyle,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,41 +118,36 @@ class AlertListItem extends StatelessWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
+                      // Símbolo
                       Image.network(
                         alertDetails.image,
-                        width: 22,
-                        height: 22,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            height: 22,
-                            width: 22,
-                            decoration: BoxDecoration(
-                              color: Colors.grey,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                          );
-                        },
+                        width: 20,
+                        height: 20,
+                        errorBuilder: (_, __, ___) => Container(
+                            width: 20, height: 20, color: Colors.grey),
                       ),
                       const SizedBox(width: 8),
-                      Text(alertDetails.symbol, style: subtitleStyle),
+                      Text(alertDetails.symbol,
+                          style: const TextStyle(color: Colors.white70)),
                       buildDot(),
-                      if (alertDetails.interval.isNotEmpty &&
-                          typesShowInterval.contains(alertDetails.type)) ...[
+                      if (typesShowInterval.contains(alertDetails.type) &&
+                          alertDetails.interval.isNotEmpty) ...[
                         Text(alertDetails.interval,
                             style: const TextStyle(color: Colors.white70)),
                         buildDot(),
                       ],
                       Text(
                         alertDetails.status,
-                        style: subtitleStyle.copyWith(
-                          color: alertDetails.status == 'Active'
+                        style: TextStyle(
+                          color: isActive
                               ? Colors.greenAccent
                               : Colors.orangeAccent,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       buildDot(),
                       IconTheme(
-                        data: const IconThemeData(),
+                        data: const IconThemeData(size: 18),
                         child: alertDetails.type.iconWithColor(
                           Colors.white70,
                           size: 18,
@@ -100,13 +157,71 @@ class AlertListItem extends StatelessWidget {
                   ),
                 ],
               ),
-              trailing:
-                  const Icon(Icons.arrow_forward_ios, color: Colors.white70),
-              onTap: onTap,
+              trailing: PopupMenuButton<_Action>(
+                icon: const Icon(Icons.more_vert, color: Colors.white70),
+                // color: Colors.black.withOpacity(0.8),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                itemBuilder: (_) => [
+                  PopupMenuItem(
+                    value: _Action.edit,
+                    child: _buildMenuItem(Icons.edit, 'Editar'),
+                  ),
+                  PopupMenuItem(
+                    value: isActive ? _Action.deactivate : _Action.activate,
+                    child: _buildMenuItem(
+                      isActive ? Icons.pause_circle : Icons.play_circle_fill,
+                      isActive ? 'Desactivar' : 'Activar',
+                    ),
+                  ),
+                  // Luego, en el PopupMenuButton, agregar el nuevo ítem antes del PopupMenuDivider:
+                  PopupMenuItem(
+                    value: _Action.duplicate,
+                    child: _buildMenuItem(Icons.content_copy, 'Duplicar'),
+                  ),
+                  const PopupMenuDivider(),
+                  PopupMenuItem(
+                    value: _Action.delete,
+                    child: _buildMenuItem(Icons.delete, 'Eliminar',
+                        color: Colors.redAccent),
+                  ),
+                ],
+                onSelected: (action) {
+                  switch (action) {
+                    case _Action.edit:
+                      onEdit();
+                      break;
+                    case _Action.activate:
+                    case _Action.deactivate:
+                      onToggleActive();
+                      break;
+                    case _Action.delete:
+                      _showDeleteConfirmationDialog();
+                      break;
+                    case _Action.duplicate:
+                      onDuplicate();
+                      break;
+                  }
+                },
+              ),
             ),
           ),
         ),
       ),
     );
   }
+
+  Widget _buildMenuItem(IconData icon, String text, {Color? color}) {
+    final textColor = color ?? Colors.white;
+    return Row(
+      children: [
+        Icon(icon, size: 20, color: textColor),
+        const SizedBox(width: 8),
+        Text(text, style: TextStyle(color: textColor)),
+      ],
+    );
+  }
 }
+
+enum _Action { edit, activate, deactivate, delete, duplicate }

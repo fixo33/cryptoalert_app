@@ -37,12 +37,14 @@ class AlertsBloc extends Bloc<AlertsEvent, AlertsState> {
 
   Future<void> _onCreateAlert(
       CreateAlert event, Emitter<AlertsState> emit) async {
-    emit(
-        AlertSavingLoading()); // Opcional: Mostrar un estado de carga mientras se crea la alerta
+    emit(AlertSavingLoading());
     final failureOrVoid = await createAlertUseCase(event.alert);
     failureOrVoid.fold(
       (failure) => emit(AlertSavingFailure(failure.firstMessage)),
-      (_) => emit(AlertCreated()), // Emitir un estado de éxito
+      (_) {
+        emit(AlertCreated());
+        add(LoadAlerts()); // Recargar la lista de alertas
+      },
     );
   }
 
@@ -53,7 +55,10 @@ class AlertsBloc extends Bloc<AlertsEvent, AlertsState> {
         UpdateAlertParams(id: event.id, alert: event.alert));
     failureOrVoid.fold(
       (failure) => emit(AlertSavingFailure(failure.firstMessage)),
-      (_) => emit(AlertUpdated()),
+      (_) {
+        emit(AlertUpdated());
+        add(LoadAlerts()); // Recargar la lista de alertas
+      },
     );
   }
 

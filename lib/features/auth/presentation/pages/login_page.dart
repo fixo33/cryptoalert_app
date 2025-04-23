@@ -9,6 +9,7 @@ import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart'
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/login_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/pages/signup_page.dart';
 import 'package:tradevigil/features/reset_password/presentation/pages/reset_password_page.dart';
+import 'package:tradevigil/shared/presentation/widgets/public_scaffold.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -46,8 +47,7 @@ class _LoginPageState extends State<LoginPage> {
           });
         }
       },
-      child: Scaffold(
-        // El gradiente de fondo lo hacemos más futurista
+      child: PublicScaffold(
         body: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(

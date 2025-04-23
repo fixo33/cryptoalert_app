@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:tradevigil/core/routes/app_routes.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
+import 'package:tradevigil/shared/presentation/widgets/public_scaffold.dart';
 
 class LandingPage extends StatefulWidget {
   const LandingPage({super.key});
@@ -37,9 +38,7 @@ class _LandingPageState extends State<LandingPage>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      // 1) Fondo degradado oscuro
-      backgroundColor: Colors.transparent,
+    return PublicScaffold(
       body: Container(
         width: double.infinity,
         height: double.infinity,
