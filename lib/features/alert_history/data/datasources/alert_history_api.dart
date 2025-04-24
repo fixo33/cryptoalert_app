@@ -41,6 +41,8 @@ class AlertHistoryApiImpl implements AlertHistoryApi {
         queryParameters: {
           'page': paginationQueryDto.page,
           'limit': paginationQueryDto.limit,
+          'sortBy': paginationQueryDto.sortBy,
+          'direction': paginationQueryDto.direction,
         },
       );
       final data = (response.data['data'] as List)

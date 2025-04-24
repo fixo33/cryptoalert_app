@@ -159,10 +159,14 @@ class AlertListItem extends StatelessWidget {
               ),
               trailing: PopupMenuButton<_Action>(
                 icon: const Icon(Icons.more_vert, color: Colors.white70),
-                // color: Colors.black.withOpacity(0.8),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
+                constraints: const BoxConstraints(
+                  minWidth: 180,
+                  maxWidth: 180,
+                ),
+                position: PopupMenuPosition.under,
                 itemBuilder: (_) => [
                   PopupMenuItem(
                     value: _Action.edit,
@@ -170,12 +174,14 @@ class AlertListItem extends StatelessWidget {
                   ),
                   PopupMenuItem(
                     value: isActive ? _Action.deactivate : _Action.activate,
-                    child: _buildMenuItem(
-                      isActive ? Icons.pause_circle : Icons.play_circle_fill,
-                      isActive ? 'Desactivar' : 'Activar',
+                    child: Container(
+                      width: double.infinity,
+                      child: _buildMenuItem(
+                        isActive ? Icons.pause_circle : Icons.play_circle_fill,
+                        isActive ? 'Desactivar' : 'Activar',
+                      ),
                     ),
                   ),
-                  // Luego, en el PopupMenuButton, agregar el nuevo ítem antes del PopupMenuDivider:
                   PopupMenuItem(
                     value: _Action.duplicate,
                     child: _buildMenuItem(Icons.content_copy, 'Duplicar'),
@@ -214,12 +220,20 @@ class AlertListItem extends StatelessWidget {
 
   Widget _buildMenuItem(IconData icon, String text, {Color? color}) {
     final textColor = color ?? Colors.white;
-    return Row(
-      children: [
-        Icon(icon, size: 20, color: textColor),
-        const SizedBox(width: 8),
-        Text(text, style: TextStyle(color: textColor)),
-      ],
+    return Container(
+      width: double.infinity,
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: textColor),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(color: textColor),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

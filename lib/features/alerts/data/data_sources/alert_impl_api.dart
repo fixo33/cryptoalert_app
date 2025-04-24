@@ -99,6 +99,8 @@ class AlertImplApi implements AbstractAlertApi {
         queryParameters: {
           'page': paginationQueryDto.page,
           'limit': paginationQueryDto.limit,
+          'sortBy': paginationQueryDto.sortBy,
+          'direction': paginationQueryDto.direction,
         },
       );
       final alerts = (response.data['data'] as List)
@@ -129,6 +131,8 @@ class AlertImplApi implements AbstractAlertApi {
           // 'userId': paginationQueryDto.userId,
           'page': paginationQueryDto.page,
           'limit': paginationQueryDto.limit,
+          'sortBy': paginationQueryDto.sortBy,
+          'direction': paginationQueryDto.direction,
         },
       );
       final alerts = (response.data['data'] as List)
