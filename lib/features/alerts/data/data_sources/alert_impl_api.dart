@@ -152,4 +152,22 @@ class AlertImplApi implements AbstractAlertApi {
       throw ServerException(e.toString(), null);
     }
   }
+
+  @override
+  Future<Alert> changeAlertActiveStatus(String id, bool active) async {
+    try {
+      final response = await _dioClient.dio.post(
+        '/alerts/$id/active',
+        data: {'active': active},
+      );
+      return Alert.fromJson(response.data);
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
+    } on ServerException {
+      rethrow;
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
 }

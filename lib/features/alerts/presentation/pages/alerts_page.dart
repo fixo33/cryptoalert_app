@@ -121,6 +121,23 @@ class _AlertsPageState extends State<AlertsPage> {
           );
           // Recargar la lista de alertas
           context.read<AlertsBloc>().add(LoadAlerts());
+        } else if (state is AlertActiveStatusChanged) {
+          // Mostrar mensaje de éxito al cambiar el estado
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.alert.active
+                  ? 'Alerta activada exitosamente'
+                  : 'Alerta desactivada exitosamente'),
+              backgroundColor: Colors.green,
+              behavior: SnackBarBehavior.floating,
+              margin: const EdgeInsets.all(16),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+          );
+          // Recargar la lista de alertas
+          _loadAlerts();
         } else if (state is AlertSavingFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -287,7 +304,14 @@ class _AlertsPageState extends State<AlertsPage> {
                                     CreateAlertPage.builder(context, alert: a),
                               ),
                             ),
-                            onToggleActive: () {},
+                            onToggleActive: () {
+                              context.read<AlertsBloc>().add(
+                                    ChangeAlertActiveStatus(
+                                      id: a.id!,
+                                      active: !a.active,
+                                    ),
+                                  );
+                            },
                             onDelete: () {
                               context
                                   .read<AlertsBloc>()

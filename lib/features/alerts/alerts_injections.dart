@@ -11,6 +11,7 @@ import 'package:tradevigil/features/alerts/domain/usecases/create_alert_usecase.
 import 'package:tradevigil/features/alerts/domain/usecases/get_all_alerts_usecase.dart';
 import 'package:tradevigil/features/alerts/domain/usecases/delete_alert_usecase.dart';
 import 'package:tradevigil/features/alerts/domain/usecases/update_alert_usecase.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/change_alert_active_status_usecase.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
 
 initAlertInjections() {
@@ -29,6 +30,8 @@ initAlertInjections() {
       () => DeleteAlertUseCase(sl<AbstractAlertRepository>()));
   sl.registerLazySingleton<UpdateAlertUseCase>(
       () => UpdateAlertUseCase(sl<AbstractAlertRepository>()));
+  sl.registerLazySingleton<ChangeAlertActiveStatusUseCase>(
+      () => ChangeAlertActiveStatusUseCase(sl<AbstractAlertRepository>()));
   sl.registerLazySingleton<GetUserActiveAlertsPaginatedUseCase>(() =>
       GetUserActiveAlertsPaginatedUseCase(sl<AbstractAlertRepository>(), sl()));
 
@@ -43,5 +46,6 @@ initAlertInjections() {
         getAllAlertsUseCase: sl<GetAllAlertsUseCase>(),
         deleteAlertUseCase: sl<DeleteAlertUseCase>(),
         updateAlertUseCase: sl<UpdateAlertUseCase>(),
+        changeAlertActiveStatusUseCase: sl<ChangeAlertActiveStatusUseCase>(),
       ));
 }

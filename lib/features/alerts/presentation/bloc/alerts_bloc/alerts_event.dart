@@ -37,3 +37,13 @@ class DeleteAlert extends AlertsEvent {
   @override
   List<Object> get props => [id];
 }
+
+class ChangeAlertActiveStatus extends AlertsEvent {
+  final String id;
+  final bool active;
+
+  const ChangeAlertActiveStatus({required this.id, required this.active});
+
+  @override
+  List<Object> get props => [id, active];
+}

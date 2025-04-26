@@ -9,6 +9,8 @@ abstract class AbstractAlertRepository {
   Future<Either<Failure, Alert>> getAlertById(String id);
   Future<Either<Failure, void>> updateAlert(String id, Alert alert);
   Future<Either<Failure, void>> deleteAlert(String id);
+  Future<Either<Failure, Alert>> changeAlertActiveStatus(
+      String id, bool active); // Nuevo método
 
   // Nuevos métodos, ahora usando PaginationQueryDto
   Future<Either<Failure, PageListResponseDto<Alert>>>

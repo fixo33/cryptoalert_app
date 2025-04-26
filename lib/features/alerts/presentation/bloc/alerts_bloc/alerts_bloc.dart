@@ -1,4 +1,5 @@
 import 'package:tradevigil/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/features/alerts/domain/usecases/change_alert_active_status_usecase.dart';
 import 'package:tradevigil/features/alerts/domain/usecases/create_alert_usecase.dart';
 import 'package:tradevigil/features/alerts/domain/usecases/delete_alert_usecase.dart';
 import 'package:tradevigil/features/alerts/domain/usecases/get_all_alerts_usecase.dart';
@@ -12,17 +13,20 @@ class AlertsBloc extends Bloc<AlertsEvent, AlertsState> {
   final GetAllAlertsUseCase getAllAlertsUseCase;
   final DeleteAlertUseCase deleteAlertUseCase;
   final UpdateAlertUseCase updateAlertUseCase;
+  final ChangeAlertActiveStatusUseCase changeAlertActiveStatusUseCase;
 
   AlertsBloc({
     required this.createAlertUseCase,
     required this.getAllAlertsUseCase,
     required this.deleteAlertUseCase,
     required this.updateAlertUseCase,
+    required this.changeAlertActiveStatusUseCase,
   }) : super(AlertsInitial()) {
     on<LoadAlerts>(_onLoadAlerts);
     on<CreateAlert>(_onCreateAlert);
     on<UpdateAlert>(_onUpdateAlert);
     on<DeleteAlert>(_onDeleteAlert);
+    on<ChangeAlertActiveStatus>(_onChangeAlertActiveStatus);
   }
 
   Future<void> _onLoadAlerts(
@@ -69,6 +73,26 @@ class AlertsBloc extends Bloc<AlertsEvent, AlertsState> {
     failureOrVoid.fold(
       (failure) => emit(AlertSavingFailure(failure.errorMessage)),
       (_) => emit(AlertDeleted()),
+    );
+  }
+
+  Future<void> _onChangeAlertActiveStatus(
+    ChangeAlertActiveStatus event,
+    Emitter<AlertsState> emit,
+  ) async {
+    emit(AlertSavingLoading());
+    final result = await changeAlertActiveStatusUseCase(
+      ChangeAlertActiveStatusParams(
+        id: event.id,
+        active: event.active,
+      ),
+    );
+    result.fold(
+      (failure) => emit(AlertSavingFailure(failure.errorMessage)),
+      (alert) {
+        emit(AlertActiveStatusChanged(alert));
+        add(LoadAlerts()); // Recargar la lista de alertas
+      },
     );
   }
 }

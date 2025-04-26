@@ -7,6 +7,7 @@ abstract class AbstractAlertApi {
   Future<Alert> getAlertById(String id);
   Future<void> updateAlert(String id, Alert alert);
   Future<void> deleteAlert(String id);
+  Future<Alert> changeAlertActiveStatus(String id, bool active); // Nuevo método
 
   // Nuevos métodos para endpoints paginados
   Future<PageListResponseDto<Alert>> getUserActiveAlertsPaginated(

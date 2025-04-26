@@ -86,4 +86,15 @@ class AlertRepositoryImpl implements AbstractAlertRepository {
       return Left(ServerFailure(e.message, e.statusCode));
     }
   }
+
+  @override
+  Future<Either<Failure, Alert>> changeAlertActiveStatus(
+      String id, bool active) async {
+    try {
+      final result = await _alertApi.changeAlertActiveStatus(id, active);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
 }

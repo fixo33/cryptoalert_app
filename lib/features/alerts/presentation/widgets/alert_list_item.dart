@@ -1,6 +1,5 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:tradevigil/shared/theme/app_colors.dart';
 import '../../domain/models/alert_details.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/shared/presentation/widgets/general_widgets.dart';
@@ -77,6 +76,64 @@ class AlertListItem extends StatelessWidget {
                   child: const Text(
                     'Eliminar',
                     style: TextStyle(color: Colors.red),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+    }
+
+    Future<void> _showToggleActiveConfirmationDialog() async {
+      return showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+            child: AlertDialog(
+              backgroundColor: Colors.black87,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(
+                  color:
+                      isActive ? Colors.orange.shade900 : Colors.green.shade900,
+                  width: 1,
+                ),
+              ),
+              title: Text(
+                isActive ? '¿Desactivar alerta?' : '¿Activar alerta?',
+                style: const TextStyle(color: Colors.white),
+              ),
+              content: Text(
+                isActive
+                    ? '¿Estás seguro de que deseas desactivar esta alerta? No recibirás más notificaciones hasta que la vuelvas a activar.'
+                    : '¿Estás seguro de que deseas activar esta alerta? Comenzarás a recibir notificaciones cuando se cumplan las condiciones.',
+                style: const TextStyle(color: Colors.white70),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text(
+                    'Cancelar',
+                    style: TextStyle(color: Colors.white70),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    onToggleActive();
+                  },
+                  style: TextButton.styleFrom(
+                    backgroundColor: (isActive
+                            ? Colors.orange.shade900
+                            : Colors.green.shade900)
+                        .withOpacity(0.3),
+                  ),
+                  child: Text(
+                    isActive ? 'Desactivar' : 'Activar',
+                    style: TextStyle(
+                        color: isActive ? Colors.orange : Colors.green),
                   ),
                 ),
               ],
@@ -200,7 +257,7 @@ class AlertListItem extends StatelessWidget {
                       break;
                     case _Action.activate:
                     case _Action.deactivate:
-                      onToggleActive();
+                      _showToggleActiveConfirmationDialog();
                       break;
                     case _Action.delete:
                       _showDeleteConfirmationDialog();
