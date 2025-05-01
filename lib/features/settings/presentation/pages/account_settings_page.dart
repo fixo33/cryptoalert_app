@@ -6,9 +6,11 @@ import 'package:tradevigil/core/routes/app_routes.dart';
 import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:tradevigil/features/settings/presentation/bloc/account_settings_bloc.dart';
+import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_bloc.dart';
+import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_event.dart';
+import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_state.dart';
 import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
-import 'change_password_page.dart';
 
 class AccountSettingsPage extends StatefulWidget {
   const AccountSettingsPage({super.key});
@@ -25,6 +27,9 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
     if (authBloc.state is! Authenticated) {
       Future.microtask(
           () => NavigatorService.pushReplacementNamed(Routes.login));
+    } else {
+      // Disparar el evento para obtener el límite de alertas
+      context.read<AlertLimitBloc>().add(CheckAlertLimitEvent());
     }
   }
 
@@ -58,8 +63,6 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                         child: CircularProgressIndicator(
                             color: Colors.cyanAccent));
                   } else if (state is AccountSettingsLoaded) {
-                    // Calculamos porcentaje de uso
-                    final usagePercent = (1 / 3).clamp(0.0, 1.0);
                     return Column(
                       children: [
                         // Glassmorphism card
@@ -119,19 +122,48 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                                   ),
                                   const SizedBox(height: 12),
                                   // Uso + progress bar
-                                  Text('Uso: ${1}/${3}',
-                                      style: const TextStyle(
-                                          color: Colors.white60)),
-                                  const SizedBox(height: 6),
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(6),
-                                    child: LinearProgressIndicator(
-                                      value: usagePercent,
-                                      minHeight: 8,
-                                      backgroundColor: Colors.white10,
-                                      valueColor: AlwaysStoppedAnimation<Color>(
-                                          Colors.cyanAccent),
-                                    ),
+                                  BlocBuilder<AlertLimitBloc, AlertLimitState>(
+                                    builder: (context, alertState) {
+                                      double usagePercent = 0.0;
+                                      String usageText = '0/0';
+
+                                      if (alertState is AlertLimitOk ||
+                                          alertState is AlertLimitReached) {
+                                        final status = alertState
+                                                is AlertLimitOk
+                                            ? alertState.status
+                                            : (alertState as AlertLimitReached)
+                                                .status;
+                                        usagePercent = (status.alertsUsed /
+                                                status.alertLimit)
+                                            .clamp(0.0, 1.0);
+                                        usageText =
+                                            '${status.alertsUsed}/${status.alertLimit}';
+                                      }
+
+                                      return Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text('Uso: $usageText',
+                                              style: const TextStyle(
+                                                  color: Colors.white60)),
+                                          const SizedBox(height: 6),
+                                          ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(6),
+                                            child: LinearProgressIndicator(
+                                              value: usagePercent,
+                                              minHeight: 8,
+                                              backgroundColor: Colors.white10,
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
+                                                      Colors.cyanAccent),
+                                            ),
+                                          ),
+                                        ],
+                                      );
+                                    },
                                   ),
                                 ],
                               ),
