@@ -1,7 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:tradevigil/core/network/error/failures.dart';
 import 'package:tradevigil/core/utils/usecases/usecase.dart';
-import 'package:tradevigil/features/alert_history/domain/models/alert_history.dart';
 import 'package:tradevigil/features/alert_history/domain/models/alert_history_with_images_dto.dart';
 import 'package:tradevigil/features/alert_history/domain/repositories/alert_history_repository.dart';
 import 'package:tradevigil/features/alerts/domain/models/alert_with_images_dto.dart';
@@ -27,10 +26,12 @@ class GetAlertHistoryPaginatedUseCase
       (pageData) async {
         final List<AlertHistoryWithImagesDto> dtos = [];
         for (var alertHistory in pageData.data) {
-          final baseImageEither = await pairRepository
-              .getBaseImageByPair(alertHistory.alert.symbol);
-          final quoteImageEither = await pairRepository
-              .getQuoteImageByPair(alertHistory.alert.symbol);
+          final symbol =
+              alertHistory.alertSnapshot?.symbol ?? alertHistory.alert.symbol;
+          final baseImageEither =
+              await pairRepository.getBaseImageByPair(symbol);
+          final quoteImageEither =
+              await pairRepository.getQuoteImageByPair(symbol);
           final baseImageUrl = baseImageEither.fold((_) => '', (url) => url);
           final quoteImageUrl = quoteImageEither.fold((_) => '', (url) => url);
           final alertWithImages = AlertWithImagesDto.fromAlert(

@@ -1,3 +1,4 @@
+import 'package:tradevigil/features/alert_history/data/dtos/alert_snapshot_dto.dart';
 import 'package:tradevigil/features/alerts/domain/models/alert.dart';
 
 class AlertHistoryDTO {
@@ -8,6 +9,7 @@ class AlertHistoryDTO {
   final String status;
   final List<String> notifiedChannels;
   final Map<String, dynamic>? metadata;
+  final AlertSnapshotDTO? alertSnapshot;
 
   AlertHistoryDTO({
     required this.alert,
@@ -17,6 +19,7 @@ class AlertHistoryDTO {
     required this.status,
     required this.notifiedChannels,
     this.metadata,
+    this.alertSnapshot,
   });
 
   factory AlertHistoryDTO.fromJson(Map<String, dynamic> json) {
@@ -30,6 +33,9 @@ class AlertHistoryDTO {
       metadata: json['metadata'] != null
           ? Map<String, dynamic>.from(json['metadata'])
           : null,
+      alertSnapshot: json['alertSnapshot'] != null
+          ? AlertSnapshotDTO.fromJson(json['alertSnapshot'])
+          : null,
     );
   }
 
@@ -42,6 +48,7 @@ class AlertHistoryDTO {
       'status': status,
       'notifiedChannels': notifiedChannels,
       'metadata': metadata,
+      'alertSnapshot': alertSnapshot?.toJson(),
     };
   }
 }

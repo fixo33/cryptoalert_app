@@ -6,6 +6,7 @@ import 'package:tradevigil/shared/presentation/widgets/general_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:tradevigil/core/styles/styles.dart';
+import 'package:tradevigil/features/alert_history/domain/extensions/alert_history_data_extension.dart';
 
 class AlertHistoryListItem extends StatelessWidget {
   final String title;
@@ -28,18 +29,21 @@ class AlertHistoryListItem extends StatelessWidget {
       AlertType.VOLUME,
     ];
 
-    final alertWithImagesDto = alertHistory.alert;
+    final combinedData = alertHistory.combinedAlertData;
 
     final formattedTitle = formatNotification(
-      alertType: alertWithImagesDto.alertType.key,
-      condition: alertWithImagesDto.alertCondition?.key ?? 'default',
+      alertType: (combinedData['alertType'] as AlertType).key,
+      condition: (combinedData['alertCondition'] as AlertConditionType?)?.key ??
+          'default',
       params: {
-        'symbol': alertWithImagesDto.symbol,
-        'conditionValue': alertWithImagesDto.conditionValue.toString(),
-        'changePercent': alertWithImagesDto.conditionValue.toString(),
-        'period': alertWithImagesDto.indicatorValue.toString(),
-        'volumeMultiplier': alertWithImagesDto.volumeMultiplier.toString(),
-        'bars': alertWithImagesDto.conditionValue2.toString(),
+        'symbol': combinedData['symbol'] as String,
+        'conditionValue': (combinedData['conditionValue'] as double).toString(),
+        'changePercent': (combinedData['conditionValue'] as double).toString(),
+        'period':
+            (combinedData['indicatorValue'] as double?)?.toString() ?? '0',
+        'volumeMultiplier':
+            (combinedData['volumeMultiplier'] as String?)?.toString() ?? '',
+        'bars': (combinedData['conditionValue2'] as double?)?.toString() ?? '0',
       },
     );
 
@@ -71,7 +75,7 @@ class AlertHistoryListItem extends StatelessWidget {
                   Row(
                     children: [
                       Image.network(
-                        alertWithImagesDto.baseImageUrl,
+                        combinedData['baseImageUrl'] as String,
                         width: 22,
                         height: 22,
                         errorBuilder: (context, error, stackTrace) {
@@ -86,12 +90,13 @@ class AlertHistoryListItem extends StatelessWidget {
                         },
                       ),
                       const SizedBox(width: 8),
-                      Text(alertWithImagesDto.symbol, style: subtitleStyle),
+                      Text(combinedData['symbol'] as String,
+                          style: subtitleStyle),
                       buildDot(),
-                      if (alertWithImagesDto.interval != null &&
+                      if (combinedData['interval'] != null &&
                           typesShowInterval
-                              .contains(alertWithImagesDto.alertType)) ...[
-                        Text(alertWithImagesDto.interval!,
+                              .contains(combinedData['alertType'])) ...[
+                        Text(combinedData['interval'] as String,
                             style: const TextStyle(color: Colors.white30)),
                         buildDot(),
                       ],
@@ -107,7 +112,7 @@ class AlertHistoryListItem extends StatelessWidget {
                       // ),
                       IconTheme(
                         data: const IconThemeData(),
-                        child: alertWithImagesDto.alertType
+                        child: (combinedData['alertType'] as AlertType)
                             .iconWithColor(Colors.white70, size: 18),
                       ),
                       buildDot(),

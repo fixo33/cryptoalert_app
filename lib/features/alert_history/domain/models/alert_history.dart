@@ -1,3 +1,4 @@
+import 'package:tradevigil/features/alert_history/data/dtos/alert_snapshot_dto.dart';
 import 'package:tradevigil/features/alerts/domain/models/alert.dart';
 import 'package:tradevigil/features/alert_history/data/dtos/alert_history_dto.dart';
 
@@ -9,6 +10,7 @@ class AlertHistory {
   final String status;
   final List<String> notifiedChannels;
   final Map<String, dynamic>? metadata;
+  final AlertSnapshotDTO? alertSnapshot;
 
   AlertHistory({
     required this.alert,
@@ -18,6 +20,7 @@ class AlertHistory {
     required this.status,
     required this.notifiedChannels,
     this.metadata,
+    this.alertSnapshot,
   });
 
   factory AlertHistory.fromDto(AlertHistoryDTO dto) {
@@ -29,6 +32,7 @@ class AlertHistory {
       status: dto.status,
       notifiedChannels: dto.notifiedChannels,
       metadata: dto.metadata,
+      alertSnapshot: dto.alertSnapshot,
     );
   }
 }
