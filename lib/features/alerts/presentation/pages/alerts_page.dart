@@ -6,6 +6,8 @@ import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/features/alerts/domain/models/alert.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/pages/login_page.dart';
+import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_bloc.dart';
+import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_event.dart';
 import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
 import 'package:tradevigil/shared/presentation/widgets/sort_dialog.dart';
 import 'create_alert_page.dart';
@@ -120,7 +122,7 @@ class _AlertsPageState extends State<AlertsPage> {
             ),
           );
           // Recargar la lista de alertas
-          context.read<AlertsBloc>().add(LoadAlerts());
+          _loadAlerts();
         } else if (state is AlertActiveStatusChanged) {
           // Mostrar mensaje de éxito al cambiar el estado
           ScaffoldMessenger.of(context).showSnackBar(
@@ -150,6 +152,10 @@ class _AlertsPageState extends State<AlertsPage> {
               ),
             ),
           );
+        }
+
+        if (state is AlertCreated || state is AlertDeleted) {
+          context.read<AlertLimitBloc>().add(CheckAlertLimitEvent());
         }
       },
       child: Scaffold(
