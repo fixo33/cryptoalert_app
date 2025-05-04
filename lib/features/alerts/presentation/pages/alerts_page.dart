@@ -241,9 +241,10 @@ class _AlertsPageState extends State<AlertsPage> {
                     final alerts = st.alerts;
                     return RefreshIndicator(
                       onRefresh: _onRefresh,
-                      color: const Color(0xFF18FFFF),
+                      // color: const Color(0xFF18FFFF),
                       child: ListView.builder(
                         controller: _scrollController,
+                        physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.only(bottom: 80),
                         itemCount: alerts.length + 1,
                         itemBuilder: (c, i) {

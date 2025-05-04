@@ -56,10 +56,7 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
   void initState() {
     super.initState();
     _alerthistoryBloc = BlocProvider.of<AlertHistoryBloc>(context);
-    _alerthistoryBloc.add(FetchAlertHistory(
-      sortBy: _sortField,
-      direction: _sortDirection == SortDirection.desc ? 'desc' : 'asc',
-    ));
+    _onLoadHistory();
     _scrollController.addListener(_onScroll);
   }
 
@@ -79,8 +76,8 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
     }
   }
 
-  Future<void> _onRefresh() async {
-    _alerthistoryBloc.add(RefreshAlertHistory(
+  Future<void> _onLoadHistory() async {
+    _alerthistoryBloc.add(FetchAlertHistory(
       sortBy: _sortField,
       direction: _sortDirection == SortDirection.desc ? 'desc' : 'asc',
     ));
@@ -157,16 +154,19 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
           ),
           Expanded(
             child: RefreshIndicator(
-              onRefresh: _onRefresh,
+              onRefresh: _onLoadHistory,
               child: BlocBuilder<AlertHistoryBloc, AlertHistoryState>(
                 builder: (context, state) {
                   if (state is AlertHistoryLoading ||
                       state is AlertHistoryInitial) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const Center(
+                        child: CircularProgressIndicator(
+                            color: Color(0xFF18FFFF)));
                   } else if (state is AlertHistoryLoaded) {
                     final alerts = state.alerts;
                     return ListView.builder(
                       controller: _scrollController,
+                      physics: const AlwaysScrollableScrollPhysics(),
                       itemCount: alerts.length,
                       itemBuilder: (context, index) {
                         if (index >= alerts.length) {
@@ -175,7 +175,8 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
                               : const Padding(
                                   padding: EdgeInsets.all(8.0),
                                   child: Center(
-                                      child: CircularProgressIndicator()),
+                                      child: CircularProgressIndicator(
+                                          color: Color(0xFF18FFFF))),
                                 );
                         }
                         final alert = alerts[index];
