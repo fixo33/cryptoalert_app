@@ -140,18 +140,6 @@ class _AlertsPageState extends State<AlertsPage> {
           );
           // Recargar la lista de alertas
           _loadAlerts();
-        } else if (state is AlertSavingFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: Colors.red,
-              behavior: SnackBarBehavior.floating,
-              margin: const EdgeInsets.all(16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-          );
         }
 
         if (state is AlertCreated || state is AlertDeleted) {
