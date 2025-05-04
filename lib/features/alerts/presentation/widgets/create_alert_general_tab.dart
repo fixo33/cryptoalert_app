@@ -134,11 +134,16 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
             Expanded(
               child: BlocProvider<PairSelectOptionsCubit>(
                 create: (context) => sl<PairSelectOptionsCubit>(),
-                child: BlocSelector<AlertFormBloc, AlertFormState, String?>(
-                  selector: (state) => state.selectedSymbol,
-                  builder: (context, selectedSymbol) {
+                child: BlocSelector<AlertFormBloc, AlertFormState,
+                    Map<String, dynamic>>(
+                  selector: (state) => {
+                    'selectedSymbol': state.selectedSymbol,
+                    'selectedBroker': state.selectedBroker,
+                  },
+                  builder: (context, data) {
                     return PairDropdown(
-                      selectedPair: selectedSymbol,
+                      selectedPair: data['selectedSymbol'],
+                      selectedBroker: data['selectedBroker'],
                       onChanged: (pairDto) {
                         context
                             .read<AlertFormBloc>()

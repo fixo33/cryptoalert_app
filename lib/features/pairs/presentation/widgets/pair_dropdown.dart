@@ -8,8 +8,13 @@ import 'package:tradevigil/core/styles/styles.dart'; // Si usas estilos personal
 class PairDropdown extends StatefulWidget {
   final Function(PairWithAssetImageDto?) onChanged;
   final String? selectedPair;
+  final String selectedBroker;
 
-  const PairDropdown({Key? key, required this.onChanged, this.selectedPair})
+  const PairDropdown(
+      {Key? key,
+      required this.onChanged,
+      this.selectedPair,
+      required this.selectedBroker})
       : super(key: key);
 
   @override
@@ -20,8 +25,15 @@ class _PairDropdownState extends State<PairDropdown> {
   @override
   void initState() {
     super.initState();
-    // Se asume la existencia de un cubit para cargar las opciones de pares
-    context.read<PairSelectOptionsCubit>().loadPairs();
+    context.read<PairSelectOptionsCubit>().loadPairs(widget.selectedBroker);
+  }
+
+  @override
+  void didUpdateWidget(covariant PairDropdown oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.selectedBroker != widget.selectedBroker) {
+      context.read<PairSelectOptionsCubit>().loadPairs(widget.selectedBroker);
+    }
   }
 
   @override

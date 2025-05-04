@@ -9,4 +9,7 @@ abstract class AbstractPairApi {
   // Nuevos métodos para los endpoints de imágenes
   Future<String> getBaseImageByPair(String pair);
   Future<String> getQuoteImageByPair(String pair);
+
+  // Nuevo método para buscar por broker y mercado
+  Future<List<Pair>> findByBrokerAndMarket(String value);
 }

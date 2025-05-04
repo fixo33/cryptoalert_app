@@ -11,4 +11,7 @@ abstract class AbstractPairRepository {
   // Nuevos métodos para obtener imágenes según pair
   Future<Either<Failure, String>> getBaseImageByPair(String pair);
   Future<Either<Failure, String>> getQuoteImageByPair(String pair);
+
+  // Nuevo método para buscar por broker y mercado
+  Future<Either<Failure, List<Pair>>> findByBrokerAndMarket(String value);
 }

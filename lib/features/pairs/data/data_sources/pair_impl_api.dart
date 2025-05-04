@@ -70,4 +70,21 @@ class PairImplApi implements AbstractPairApi {
   Future<String> getQuoteImageByPair(String pair) async {
     return '$baseUrl/pairs/quote-image/$pair';
   }
+
+  // Implementación del nuevo método para buscar por broker y mercado
+  @override
+  Future<List<Pair>> findByBrokerAndMarket(String value) async {
+    try {
+      final response =
+          await _dioClient.dio.get('/pairs/by-broker-and-market/$value');
+      return (response.data as List)
+          .map((pairJson) => Pair.fromJson(pairJson))
+          .toList();
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
 }

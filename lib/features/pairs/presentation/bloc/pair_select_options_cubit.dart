@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:tradevigil/core/network/error/failures.dart';
-import 'package:tradevigil/core/utils/usecases/usecase.dart';
 import 'package:tradevigil/features/pairs/domain/dto/pair_with_asset_image_dto.dart';
 import 'package:tradevigil/features/pairs/domain/usecases/get_pairs_with_asset_image_usecase.dart';
 
@@ -26,9 +25,9 @@ class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
   PairSelectOptionsCubit({required this.useCase})
       : super(PairSelectOptionsInitial());
 
-  Future<void> loadPairs() async {
+  Future<void> loadPairs(String broker) async {
     emit(PairSelectOptionsLoading());
-    final result = await useCase(NoParams());
+    final result = await useCase(broker);
     result.fold(
       (failure) => emit(PairSelectOptionsError(_mapFailureToMessage(failure))),
       (pairs) => emit(PairSelectOptionsLoaded(pairs)),

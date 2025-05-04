@@ -69,4 +69,15 @@ class PairRepositoryImpl implements AbstractPairRepository {
       return Left(ServerFailure(e.message, e.statusCode));
     }
   }
+
+  @override
+  Future<Either<Failure, List<Pair>>> findByBrokerAndMarket(
+      String value) async {
+    try {
+      final result = await _pairApi.findByBrokerAndMarket(value);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
 }

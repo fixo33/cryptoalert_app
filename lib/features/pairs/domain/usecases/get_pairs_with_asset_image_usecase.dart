@@ -5,15 +5,16 @@ import '../dto/pair_with_asset_image_dto.dart';
 import '../repositories/abstract_pair_repository.dart';
 
 class GetPairsWithAssetImageUseCase
-    implements UseCase<List<PairWithAssetImageDto>, NoParams> {
+    implements UseCase<List<PairWithAssetImageDto>, String> {
   final AbstractPairRepository repository;
 
   GetPairsWithAssetImageUseCase(this.repository);
 
   @override
   Future<Either<Failure, List<PairWithAssetImageDto>>> call(
-      NoParams params) async {
-    final pairsResult = await repository.findAllPairs();
+      String value) async {
+    // final pairsResult = await repository.findAllPairs();
+    final pairsResult = await repository.findByBrokerAndMarket(value);
     return await pairsResult.fold((failure) async => Left(failure),
         (pairs) async {
       final dtos = <PairWithAssetImageDto>[];
