@@ -23,7 +23,6 @@ class _BrokerDropdownState extends State<BrokerDropdown> {
   @override
   void initState() {
     super.initState();
-    context.read<BrokerSelectOptionsCubit>().loadBrokers();
   }
 
   @override
@@ -34,10 +33,26 @@ class _BrokerDropdownState extends State<BrokerDropdown> {
       ),
       child: BlocBuilder<BrokerSelectOptionsCubit, BrokerSelectOptionsState>(
         builder: (context, state) {
-          if (state is BrokerSelectOptionsLoading) {
-            return const Center(child: CircularProgressIndicator());
-          } else if (state is BrokerSelectOptionsError) {
-            return Center(child: Text(state.message));
+          if (state is BrokerSelectOptionsLoading ||
+              state is BrokerSelectOptionsError) {
+            // Mostrar DropdownSearch vacío si está cargando o hay error
+            return DropdownSearch<BrokerSelectOptionWithImageDto>(
+              items: (filter, infiniteScrollProps) => [],
+              selectedItem: null,
+              dropdownBuilder: _customDropDown,
+              compareFn: (item, selectedItem) =>
+                  item.value == selectedItem.value,
+              filterFn: (item, filter) => false,
+              itemAsString: (item) => item.label,
+              onChanged: widget.onChanged,
+              decoratorProps: DropDownDecoratorProps(
+                decoration: dropdownDecoration,
+              ),
+              popupProps: PopupProps.menu(
+                showSearchBox: false,
+                itemBuilder: _customPopupItemBuilder,
+              ),
+            );
           } else if (state is BrokerSelectOptionsLoaded) {
             // Busca la opción cuyo value coincida con el seleccionado (si existe)
             BrokerSelectOptionWithImageDto? selectedItem;

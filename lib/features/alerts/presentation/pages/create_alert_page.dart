@@ -8,6 +8,8 @@ import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tradevigil/features/brokers/presentation/bloc/broker_select_options_cubit.dart';
+import 'package:tradevigil/features/pairs/presentation/bloc/pair_select_options_cubit.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
 import '../widgets/create_alert_general_tab.dart';
 import '../widgets/create_alert_notifications_tab.dart';
@@ -22,18 +24,29 @@ class CreateAlertPage extends StatefulWidget {
   CreateAlertPageState createState() => CreateAlertPageState();
 
   static Widget builder(BuildContext context, {Alert? alert}) {
-    return BlocProvider<AlertFormBloc>(
-      create: (context) {
-        final bloc = sl<AlertFormBloc>();
-        if (bloc.state is AlertFormInitial) {
-          bloc.add(AlertInitialEvent());
-        }
-        // Si se pasa alerta, cargar datos para editar
-        if (alert != null) {
-          bloc.add(LoadAlertToEditEvent(alert: alert));
-        }
-        return bloc;
-      },
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<BrokerSelectOptionsCubit>(
+          create: (context) => sl<BrokerSelectOptionsCubit>()..loadBrokers(),
+        ),
+        BlocProvider<PairSelectOptionsCubit>(
+          create: (context) => sl<PairSelectOptionsCubit>()
+            ..loadPairs('binance_Spot'), // o el broker por defecto
+        ),
+        BlocProvider<AlertFormBloc>(
+          create: (context) {
+            final bloc = sl<AlertFormBloc>();
+            if (bloc.state is AlertFormInitial) {
+              bloc.add(AlertInitialEvent());
+            }
+            // Si se pasa alerta, cargar datos para editar
+            if (alert != null) {
+              bloc.add(LoadAlertToEditEvent(alert: alert));
+            }
+            return bloc;
+          },
+        ),
+      ],
       child: CreateAlertPage(alert: alert),
     );
   }
@@ -58,6 +71,8 @@ class CreateAlertPageState extends State<CreateAlertPage>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    // context.read<BrokerSelectOptionsCubit>().loadBrokers();
+    // context.read<PairSelectOptionsCubit>().loadPairs('');
   }
 
   @override

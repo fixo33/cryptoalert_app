@@ -86,17 +86,16 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
             children: [
               const Text('Broker', style: TextStyle(color: Colors.white)),
               const SizedBox(height: 5),
-              BlocProvider<BrokerSelectOptionsCubit>(
-                create: (context) => sl<BrokerSelectOptionsCubit>(),
-                child: BrokerDropdown(
-                  selectedBroker: selectedBroker,
-                  onChanged: (broker) {
-                    // manejar la selección del broker
-                    context
-                        .read<AlertFormBloc>()
-                        .add(BrokerChangedEvent(broker?.value ?? ''));
-                  },
-                ),
+              BrokerDropdown(
+                selectedBroker: selectedBroker,
+                onChanged: (broker) {
+                  context
+                      .read<AlertFormBloc>()
+                      .add(BrokerChangedEvent(broker?.value ?? ''));
+                  context
+                      .read<PairSelectOptionsCubit>()
+                      .loadPairs(broker?.value ?? '');
+                },
               ),
             ],
           );
@@ -132,26 +131,23 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: BlocProvider<PairSelectOptionsCubit>(
-                create: (context) => sl<PairSelectOptionsCubit>(),
-                child: BlocSelector<AlertFormBloc, AlertFormState,
-                    Map<String, dynamic>>(
-                  selector: (state) => {
-                    'selectedSymbol': state.selectedSymbol,
-                    'selectedBroker': state.selectedBroker,
-                  },
-                  builder: (context, data) {
-                    return PairDropdown(
-                      selectedPair: data['selectedSymbol'],
-                      selectedBroker: data['selectedBroker'],
-                      onChanged: (pairDto) {
-                        context
-                            .read<AlertFormBloc>()
-                            .add(SymbolChangedEvent(pairDto?.pair.pair ?? ''));
-                      },
-                    );
-                  },
-                ),
+              child: BlocSelector<AlertFormBloc, AlertFormState,
+                  Map<String, dynamic>>(
+                selector: (state) => {
+                  'selectedSymbol': state.selectedSymbol,
+                  'selectedBroker': state.selectedBroker,
+                },
+                builder: (context, data) {
+                  return PairDropdown(
+                    selectedPair: data['selectedSymbol'],
+                    selectedBroker: data['selectedBroker'],
+                    onChanged: (pairDto) {
+                      context
+                          .read<AlertFormBloc>()
+                          .add(SymbolChangedEvent(pairDto?.pair.pair ?? ''));
+                    },
+                  );
+                },
               ),
             ),
             if (selectedType != AlertType.PRICE) ...[
