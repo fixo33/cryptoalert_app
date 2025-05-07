@@ -22,6 +22,9 @@ class PairDropdown extends StatefulWidget {
 }
 
 class _PairDropdownState extends State<PairDropdown> {
+  final GlobalKey<DropdownSearchState<PairWithAssetImageDto>> _dropdownKey =
+      GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -37,57 +40,107 @@ class _PairDropdownState extends State<PairDropdown> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<PairSelectOptionsCubit, PairSelectOptionsState>(
-      builder: (context, state) {
-        PairWithAssetImageDto? selectedItem;
-        List<PairWithAssetImageDto> allPairs = [];
-        bool hasReachedMax = false;
-
+    return BlocListener<PairSelectOptionsCubit, PairSelectOptionsState>(
+      listener: (context, state) {
         if (state is PairSelectOptionsLoaded) {
-          allPairs = state.pairs;
-          hasReachedMax = state.hasReachedMax;
-          if (widget.selectedPair != null) {
-            for (var option in allPairs) {
-              if (option.pair.pair == widget.selectedPair) {
-                selectedItem = option;
-                break;
+          // Forzar actualización del popup si está abierto
+          _dropdownKey.currentState?.updatePopupState();
+        }
+      },
+      child: BlocBuilder<PairSelectOptionsCubit, PairSelectOptionsState>(
+        builder: (context, state) {
+          PairWithAssetImageDto? selectedItem;
+          List<PairWithAssetImageDto> allPairs = [];
+          bool hasReachedMax = false;
+          int currentPage = 1;
+
+          if (state is PairSelectOptionsLoaded) {
+            allPairs = state.pairs;
+            hasReachedMax = state.hasReachedMax;
+            currentPage = state.currentPage;
+            if (widget.selectedPair != null) {
+              for (var option in allPairs) {
+                if (option.pair.pair == widget.selectedPair) {
+                  selectedItem = option;
+                  break;
+                }
               }
             }
           }
-        }
 
-        return DropdownSearch<PairWithAssetImageDto>(
-          items: (filter, loadProps) async {
-            final skip = loadProps?.skip ?? 0;
-            final take = loadProps?.take ?? 20;
-            final page = take > 0 ? (skip ~/ take) + 1 : 1;
-            // Si es la primera página, carga normalmente
-            if (page == 1) {
-              context
-                  .read<PairSelectOptionsCubit>()
-                  .loadPairs(widget.selectedBroker, refresh: true);
-            } else if (!hasReachedMax) {
-              // Si se solicita una nueva página y no se ha llegado al final, carga más
-              context.read<PairSelectOptionsCubit>().loadMorePairs();
-            }
-            // Devuelve la lista acumulada
-            return allPairs;
-          },
-          selectedItem: selectedItem,
-          onChanged: widget.onChanged,
-          dropdownBuilder: _customDropDown,
-          itemAsString: (item) => item.pair.pair,
-          compareFn: (item, selectedItem) =>
-              item.pair.pair == selectedItem.pair.pair,
-          decoratorProps: DropDownDecoratorProps(
-            decoration: dropdownDecoration,
-          ),
-          popupProps: PopupProps.menu(
-            showSearchBox: true,
-            itemBuilder: _customPopupItemBuilder,
-          ),
-        );
-      },
+          return DropdownSearch<PairWithAssetImageDto>(
+            key: _dropdownKey,
+            items: (filter, loadProps) async {
+              PairSelectOptionsLoaded? internalSate;
+
+              final skip = loadProps?.skip ?? 0;
+              final take = loadProps?.take ?? 20;
+              final page = take > 0 ? (skip ~/ take) + 1 : 1;
+              // Si es la primera página, carga normalmente
+              if (page == 1 && allPairs.length <= take) {
+                await context.read<PairSelectOptionsCubit>().loadPairs(
+                    widget.selectedBroker,
+                    filter: filter,
+                    refresh: true);
+
+                if (state is PairSelectOptionsLoaded) {
+                  internalSate = state;
+                }
+              } else if (!hasReachedMax) {
+                // Espera a que el estado cambie a la nueva página
+                final cubit = context.read<PairSelectOptionsCubit>();
+                final prevPage =
+                    (state is PairSelectOptionsLoaded) ? state.currentPage : 1;
+                internalSate = await cubit.loadMorePairs();
+                currentPage = internalSate.currentPage;
+
+                // Espera hasta que el estado tenga la nueva página cargada
+                await Future.doWhile(() async {
+                  final currentState = cubit.state;
+                  if (currentState is PairSelectOptionsLoaded &&
+                      currentState.currentPage > prevPage) {
+                    return false; // Ya cargó la nueva página
+                  }
+                  await Future.delayed(const Duration(milliseconds: 30));
+                  return true;
+                });
+              }
+              // Devuelve solo los elementos de la página solicitada
+              if (internalSate != null) {
+                final loaded = internalSate.pairs;
+                final lastPage = page < currentPage ? currentPage : page;
+                final lastPageStart = (lastPage - 1) * take;
+                final lastPageEnd = lastPageStart + take;
+                if (lastPageStart < loaded.length) {
+                  return loaded.sublist(
+                    lastPageStart,
+                    lastPageEnd > loaded.length ? loaded.length : lastPageEnd,
+                  );
+                }
+              }
+              return [];
+              // return allPairs;
+            },
+            selectedItem: selectedItem,
+            onChanged: widget.onChanged,
+            dropdownBuilder: _customDropDown,
+            itemAsString: (item) => item.pair.pair,
+            compareFn: (item, selectedItem) =>
+                item.pair.pair == selectedItem.pair.pair,
+            decoratorProps: DropDownDecoratorProps(
+              decoration: dropdownDecoration,
+            ),
+            popupProps: PopupProps.menu(
+              showSearchBox: true,
+              itemBuilder: _customPopupItemBuilder,
+              infiniteScrollProps: InfiniteScrollProps(
+                loadProps: LoadProps(take: 20),
+              ),
+              disableFilter: true, // Obligatorio con infiniteScrollProps
+            ),
+          );
+        },
+      ),
     );
   }
 

@@ -117,14 +117,18 @@ class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
     }
   }
 
-  Future<void> loadMorePairs() async {
+  Future<PairSelectOptionsLoaded> loadMorePairs() async {
     final currentState = state;
     if (currentState is PairSelectOptionsLoaded &&
         !currentState.hasReachedMax) {
       _page++;
       await loadPairs(_lastBroker ?? '',
           filter: _currentFilter, refresh: false);
+      if (state is PairSelectOptionsLoaded) {
+        return (state as PairSelectOptionsLoaded);
+      }
     }
+    return currentState as PairSelectOptionsLoaded;
   }
 
   String _mapFailureToMessage(Failure failure) {
