@@ -43,3 +43,32 @@ class PaginationQueryDto {
     this.direction = 'desc',
   });
 }
+
+class PairsPaginatedQueryDto {
+  final String brokerMarket;
+  final PaginationQueryDto paginationQueryDto;
+
+  PairsPaginatedQueryDto({
+    required this.brokerMarket,
+    required this.paginationQueryDto,
+  });
+}
+
+class PairSearchQueryDto extends PaginationQueryDto {
+  final String? q;
+  final String? brokerMarketType;
+
+  PairSearchQueryDto({
+    this.q,
+    this.brokerMarketType,
+    int page = 1,
+    int limit = 10,
+    String sortBy = 'createdAt',
+    String direction = 'desc',
+  }) : super(
+          page: page,
+          limit: limit,
+          sortBy: sortBy,
+          direction: direction,
+        );
+}

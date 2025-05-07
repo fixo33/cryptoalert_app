@@ -2,6 +2,8 @@ import 'package:bloc/bloc.dart';
 import 'package:tradevigil/core/network/error/failures.dart';
 import 'package:tradevigil/features/pairs/domain/dto/pair_with_asset_image_dto.dart';
 import 'package:tradevigil/features/pairs/domain/usecases/get_pairs_with_asset_image_usecase.dart';
+import 'package:tradevigil/features/pairs/domain/usecases/search_pairs_with_asset_image_usecase.dart';
+import 'package:tradevigil/shared/domain/models/data_request_params.dart';
 
 abstract class PairSelectOptionsState {}
 
@@ -11,7 +13,15 @@ class PairSelectOptionsLoading extends PairSelectOptionsState {}
 
 class PairSelectOptionsLoaded extends PairSelectOptionsState {
   final List<PairWithAssetImageDto> pairs;
-  PairSelectOptionsLoaded(this.pairs);
+  final int currentPage;
+  final int totalPages;
+  final bool hasReachedMax;
+  PairSelectOptionsLoaded({
+    required this.pairs,
+    required this.currentPage,
+    required this.totalPages,
+    this.hasReachedMax = false,
+  });
 }
 
 class PairSelectOptionsError extends PairSelectOptionsState {
@@ -20,18 +30,101 @@ class PairSelectOptionsError extends PairSelectOptionsState {
 }
 
 class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
-  final GetPairsWithAssetImageUseCase useCase;
+  final GetPairsWithAssetImageUseCase getPairsWithAssetImageUseCase;
+  final SearchPairsWithAssetImageUseCase searchPairsWithAssetImageUseCase;
 
-  PairSelectOptionsCubit({required this.useCase})
-      : super(PairSelectOptionsInitial());
+  PairSelectOptionsCubit({
+    required this.getPairsWithAssetImageUseCase,
+    required this.searchPairsWithAssetImageUseCase,
+  }) : super(PairSelectOptionsInitial());
 
-  Future<void> loadPairs(String broker) async {
-    emit(PairSelectOptionsLoading());
-    final result = await useCase(broker);
-    result.fold(
-      (failure) => emit(PairSelectOptionsError(_mapFailureToMessage(failure))),
-      (pairs) => emit(PairSelectOptionsLoaded(pairs)),
-    );
+  int _page = 1;
+  static const int _limit = 20;
+  String? _lastBroker;
+  String? _currentFilter;
+  List<PairWithAssetImageDto> _allPairs = [];
+  int _totalPages = 1;
+
+  Future<void> loadPairs(String broker,
+      {String? filter, bool refresh = false}) async {
+    final isNewBroker = _lastBroker != broker;
+    final isNewFilter = _currentFilter != filter;
+    if (refresh || isNewBroker || isNewFilter) {
+      _page = 1;
+      _allPairs = [];
+      _lastBroker = broker;
+      _currentFilter = filter;
+      emit(PairSelectOptionsLoading());
+    }
+
+    if (filter != null && filter.isNotEmpty) {
+      // Búsqueda con filtro
+      final params = PairSearchQueryDto(
+        q: filter,
+        brokerMarketType: broker,
+        page: _page,
+        limit: _limit,
+      );
+      final result = await searchPairsWithAssetImageUseCase(params);
+      result.fold(
+        (failure) =>
+            emit(PairSelectOptionsError(_mapFailureToMessage(failure))),
+        (pageData) {
+          if (_page == 1) {
+            _allPairs = pageData.data;
+          } else {
+            _allPairs.addAll(pageData.data);
+          }
+          _totalPages = pageData.totalPages;
+          final hasReachedMax = _page >= _totalPages;
+          emit(PairSelectOptionsLoaded(
+            pairs: _allPairs,
+            currentPage: _page,
+            totalPages: _totalPages,
+            hasReachedMax: hasReachedMax,
+          ));
+        },
+      );
+    } else {
+      // Listado normal
+      final params = PairsPaginatedQueryDto(
+        brokerMarket: broker,
+        paginationQueryDto: PaginationQueryDto(
+          page: _page,
+          limit: _limit,
+        ),
+      );
+      final result = await getPairsWithAssetImageUseCase(params);
+      result.fold(
+        (failure) =>
+            emit(PairSelectOptionsError(_mapFailureToMessage(failure))),
+        (pageData) {
+          if (_page == 1) {
+            _allPairs = pageData.data;
+          } else {
+            _allPairs.addAll(pageData.data);
+          }
+          _totalPages = pageData.totalPages;
+          final hasReachedMax = _page >= _totalPages;
+          emit(PairSelectOptionsLoaded(
+            pairs: _allPairs,
+            currentPage: _page,
+            totalPages: _totalPages,
+            hasReachedMax: hasReachedMax,
+          ));
+        },
+      );
+    }
+  }
+
+  Future<void> loadMorePairs() async {
+    final currentState = state;
+    if (currentState is PairSelectOptionsLoaded &&
+        !currentState.hasReachedMax) {
+      _page++;
+      await loadPairs(_lastBroker ?? '',
+          filter: _currentFilter, refresh: false);
+    }
   }
 
   String _mapFailureToMessage(Failure failure) {

@@ -3,6 +3,7 @@ import 'package:tradevigil/core/network/error/exceptions.dart';
 import 'package:tradevigil/features/pairs/domain/models/pair.dart';
 import 'package:tradevigil/features/pairs/data/data_sources/abstract_pair_api.dart';
 import 'package:dio/dio.dart';
+import 'package:tradevigil/shared/domain/models/data_request_params.dart';
 
 class PairImplApi implements AbstractPairApi {
   final DioClient _dioClient;
@@ -14,9 +15,10 @@ class PairImplApi implements AbstractPairApi {
   Future<List<Pair>> findAllPairs() async {
     try {
       final response = await _dioClient.dio.get('/pairs');
-      return (response.data as List)
+      final pairs = (response.data as List)
           .map((pairJson) => Pair.fromJson(pairJson))
           .toList();
+      return pairs;
     } on DioException catch (e) {
       throw ServerException(
           e.response?.data['message'], e.response?.statusCode);
@@ -60,7 +62,6 @@ class PairImplApi implements AbstractPairApi {
     }
   }
 
-  // Implementación de los nuevos métodos para endpoints de imágenes
   @override
   Future<String> getBaseImageByPair(String pair) async {
     return '$baseUrl/pairs/base-image/$pair';
@@ -71,15 +72,62 @@ class PairImplApi implements AbstractPairApi {
     return '$baseUrl/pairs/quote-image/$pair';
   }
 
-  // Implementación del nuevo método para buscar por broker y mercado
   @override
-  Future<List<Pair>> findByBrokerAndMarket(String value) async {
+  Future<PageListResponseDto<Pair>> findByBrokerAndMarket(
+      String value, PaginationQueryDto paginationQueryDto) async {
     try {
-      final response =
-          await _dioClient.dio.get('/pairs/by-broker-and-market/$value');
-      return (response.data as List)
+      final response = await _dioClient.dio.get(
+        '/pairs/by-broker-and-market/$value',
+        queryParameters: {
+          'page': paginationQueryDto.page,
+          'limit': paginationQueryDto.limit,
+          'sortBy': paginationQueryDto.sortBy,
+          'direction': paginationQueryDto.direction,
+        },
+      );
+      final pairs = (response.data['data'] as List)
           .map((pairJson) => Pair.fromJson(pairJson))
           .toList();
+      return PageListResponseDto<Pair>(
+        data: pairs,
+        total: response.data['total'],
+        page: response.data['page'],
+        limit: response.data['limit'],
+        totalPages: response.data['totalPages'],
+      );
+    } on DioException catch (e) {
+      throw ServerException(
+          e.response?.data['message'], e.response?.statusCode);
+    } catch (e) {
+      throw ServerException(e.toString(), null);
+    }
+  }
+
+  @override
+  Future<PageListResponseDto<Pair>> searchPairs(
+      PairSearchQueryDto queryDto) async {
+    try {
+      final response = await _dioClient.dio.get(
+        '/pairs/search',
+        queryParameters: {
+          'q': queryDto.q,
+          'broker_marketType': queryDto.brokerMarketType,
+          'page': queryDto.page,
+          'limit': queryDto.limit,
+          'sortBy': queryDto.sortBy,
+          'direction': queryDto.direction,
+        },
+      );
+      final pairs = (response.data['data'] as List)
+          .map((pairJson) => Pair.fromJson(pairJson))
+          .toList();
+      return PageListResponseDto<Pair>(
+        data: pairs,
+        total: response.data['total'],
+        page: response.data['page'],
+        limit: response.data['limit'],
+        totalPages: response.data['totalPages'],
+      );
     } on DioException catch (e) {
       throw ServerException(
           e.response?.data['message'], e.response?.statusCode);

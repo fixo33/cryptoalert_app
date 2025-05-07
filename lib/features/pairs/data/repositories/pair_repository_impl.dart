@@ -4,6 +4,7 @@ import 'package:tradevigil/features/pairs/domain/models/pair.dart';
 import 'package:tradevigil/features/pairs/data/data_sources/abstract_pair_api.dart';
 import 'package:tradevigil/features/pairs/domain/repositories/abstract_pair_repository.dart';
 import 'package:dartz/dartz.dart';
+import 'package:tradevigil/shared/domain/models/data_request_params.dart';
 
 class PairRepositoryImpl implements AbstractPairRepository {
   final AbstractPairApi _pairApi;
@@ -71,10 +72,22 @@ class PairRepositoryImpl implements AbstractPairRepository {
   }
 
   @override
-  Future<Either<Failure, List<Pair>>> findByBrokerAndMarket(
-      String value) async {
+  Future<Either<Failure, PageListResponseDto<Pair>>> findByBrokerAndMarket(
+      String value, PaginationQueryDto paginationQueryDto) async {
     try {
-      final result = await _pairApi.findByBrokerAndMarket(value);
+      final result =
+          await _pairApi.findByBrokerAndMarket(value, paginationQueryDto);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
+  Future<Either<Failure, PageListResponseDto<Pair>>> searchPairs(
+      PairSearchQueryDto queryDto) async {
+    try {
+      final result = await _pairApi.searchPairs(queryDto);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message, e.statusCode));
