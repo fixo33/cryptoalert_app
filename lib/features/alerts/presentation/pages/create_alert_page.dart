@@ -31,7 +31,7 @@ class CreateAlertPage extends StatefulWidget {
         ),
         BlocProvider<PairSelectOptionsCubit>(
           create: (context) => sl<PairSelectOptionsCubit>()
-            ..loadPairs('binance_Spot'), // o el broker por defecto
+            ..loadPairs('binance_Futures'), // o el broker por defecto
         ),
         BlocProvider<AlertFormBloc>(
           create: (context) {

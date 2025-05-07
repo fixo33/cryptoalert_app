@@ -43,6 +43,32 @@ class AppTheme {
       textStyle: const TextStyle(color: Colors.white),
       elevation: 8,
     ),
+    dropdownMenuTheme: DropdownMenuThemeData(
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: Color.alphaBlend(
+          Colors.white.withOpacity(0.10), // Color que va encima
+          AppColors.primary, // Color base
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 12.0,
+          horizontal: 12.0,
+        ),
+        hintStyle: const TextStyle(color: Colors.white),
+      ),
+      menuStyle: MenuStyle(
+        backgroundColor: MaterialStateProperty.all<Color>(
+          Color.alphaBlend(
+            Colors.white.withOpacity(0.10), // Color que va encima
+            AppColors.primary, // Color base
+          ),
+        ),
+      ),
+    ),
     // Otros parámetros de personalización
   );
 
@@ -80,6 +106,32 @@ class AppTheme {
       ),
       textStyle: const TextStyle(color: Colors.white),
       elevation: 8,
+    ),
+    dropdownMenuTheme: DropdownMenuThemeData(
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: Color.alphaBlend(
+          Colors.white.withOpacity(0.10), // Color que va encima
+          AppColors.primary, // Color base
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 12.0,
+          horizontal: 12.0,
+        ),
+        hintStyle: const TextStyle(color: Colors.white),
+      ),
+      menuStyle: MenuStyle(
+        backgroundColor: MaterialStateProperty.all<Color>(
+          Color.alphaBlend(
+            Colors.white.withOpacity(0.10), // Color que va encima
+            AppColors.primary, // Color base
+          ),
+        ),
+      ),
     ),
   );
 }

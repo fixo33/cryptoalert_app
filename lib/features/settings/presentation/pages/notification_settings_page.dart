@@ -4,7 +4,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/core/di/injector.dart';
-import 'package:tradevigil/core/routes/app_routes.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/features/settings/presentation/bloc/email_notification/email_notification_bloc.dart';
 import 'package:tradevigil/features/settings/presentation/bloc/push_notification/push_notification_bloc.dart';

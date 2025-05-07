@@ -1,15 +1,14 @@
-import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/core/styles/styles.dart';
 import 'package:tradevigil/core/widgets/custom_dropdown_button_form_field.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/core/widgets/custom_text_field.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
-import 'package:tradevigil/features/brokers/presentation/bloc/broker_select_options_cubit.dart';
 import 'package:tradevigil/features/brokers/presentation/widgets/broker_dropdown.dart';
 import 'package:tradevigil/features/pairs/presentation/bloc/pair_select_options_cubit.dart';
 import 'package:tradevigil/features/pairs/presentation/widgets/pair_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tradevigil/shared/theme/app_colors.dart';
 
 class CreateAlertGeneralTab extends StatefulWidget {
   const CreateAlertGeneralTab({super.key});
@@ -29,7 +28,6 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
     return BlocBuilder<AlertFormBloc, AlertFormState>(
       builder: (context, state) {
         final selectedType = state.selectedType;
-        print('Selected type: $selectedType');
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,8 +156,9 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                     selector: (state) => state.selectedInterval,
                     builder: (context, selectedInterval) {
                       return CustomDropdownButtonFormField<String>(
+                        height: null,
                         decoration: dropdownDecoration,
-                        dropdownColor: Colors.black,
+                        dropdownColor: AppColors.blendedOverlay,
                         value: selectedInterval,
                         items: timeIntervals.map((String value) {
                           return DropdownMenuItem<String>(
@@ -199,7 +198,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
         const SizedBox(height: 5),
         CustomDropdownButtonFormField<AlertType>(
           decoration: dropdownDecoration,
-          dropdownColor: Colors.black,
+          dropdownColor: AppColors.blendedOverlay,
           value: selectedType,
           items: tipos.map((AlertType value) {
             return DropdownMenuItem<AlertType>(
@@ -259,7 +258,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
         builder: (context, selectedVolumeIncrement) {
           return CustomDropdownButtonFormField<String>(
             decoration: dropdownDecoration,
-            dropdownColor: Colors.black,
+            dropdownColor: AppColors.blendedOverlay,
             value: selectedVolumeIncrement,
             items: volumeIncrements.map((int value) {
               return DropdownMenuItem<String>(
@@ -282,7 +281,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
         builder: (context, selectedAlertCondition) {
           return CustomDropdownButtonFormField<AlertConditionType>(
             decoration: dropdownDecoration,
-            dropdownColor: Colors.black,
+            dropdownColor: AppColors.blendedOverlay,
             value: selectedAlertCondition ?? availableConditions.first,
             items: availableConditions.map((AlertConditionType value) {
               return DropdownMenuItem<AlertConditionType>(
@@ -305,7 +304,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
         builder: (context, selectedAlertCondition) {
           return CustomDropdownButtonFormField<AlertConditionType>(
             decoration: dropdownDecoration,
-            dropdownColor: Colors.black,
+            dropdownColor: AppColors.blendedOverlay,
             value: selectedAlertCondition ?? availableConditions.first,
             items: availableConditions.map((AlertConditionType value) {
               return DropdownMenuItem<AlertConditionType>(

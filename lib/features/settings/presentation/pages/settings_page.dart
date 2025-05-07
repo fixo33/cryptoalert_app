@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
 import 'account_settings_page.dart';
-import 'general_settings_page.dart';
 import 'notification_settings_page.dart';
 
 class SettingsPage extends StatelessWidget {

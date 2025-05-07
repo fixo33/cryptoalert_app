@@ -121,7 +121,8 @@ class _PairDropdownState extends State<PairDropdown> {
       leading: item.baseAssetImageUrl.isNotEmpty
           ? Image.network(item.baseAssetImageUrl, height: 24, width: 24)
           : null,
-      title: Text(item.pair.pair),
+      title: Text(item.pair.pair,
+          style: const TextStyle(fontSize: 16, color: Colors.white)),
       tileColor: isSelected ? Colors.white : null,
     );
   }

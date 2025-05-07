@@ -26,9 +26,7 @@ class EmailNotificationBloc
     final result = await getSessionUseCase(NoParams());
 
     result.fold(
-      (failure) => emit(EmailNotificationError(
-          message: failure.firstMessage ??
-              'Error al obtener los datos del usuario')),
+      (failure) => emit(EmailNotificationError(message: failure.firstMessage)),
       (user) => emit(UserSessionLoaded(user: user)),
     );
   }
@@ -41,8 +39,7 @@ class EmailNotificationBloc
     final result = await sendTestEmailUseCase(event.email);
 
     result.fold(
-      (failure) => emit(EmailNotificationError(
-          message: failure.firstMessage ?? 'Error al enviar email de prueba')),
+      (failure) => emit(EmailNotificationError(message: failure.firstMessage)),
       (_) => emit(EmailNotificationSendSuccess()),
     );
   }

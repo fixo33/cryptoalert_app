@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:tradevigil/shared/theme/app_colors.dart';
 
 final InputDecoration dropdownDecoration = InputDecoration(
-  // filled: true,
+  filled: true,
   // fillColor: const Color(0xFF424242),
+  fillColor: Color.alphaBlend(
+    Colors.white.withOpacity(0.10), // Color que va encima
+    AppColors.primary, // Color base
+  ),
   contentPadding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0),
   enabledBorder: OutlineInputBorder(
     borderSide: BorderSide(
@@ -25,8 +30,8 @@ final InputDecoration dropdownDecoration = InputDecoration(
 );
 
 final InputDecoration textFieldDecoration = InputDecoration(
-  // filled: true,
-  // fillColor: const Color(0xFF424242),
+  filled: true,
+  fillColor: AppColors.blendedOverlay,
   // border: OutlineInputBorder(
   //   borderRadius: BorderRadius.circular(5.0),
   //   borderSide: BorderSide.none,

@@ -7,6 +7,7 @@ class CustomDropdownButtonFormField<T> extends StatelessWidget {
   final ValueChanged<T?>? onChanged;
   final InputDecoration decoration;
   final Color dropdownColor;
+  final double? height;
 
   const CustomDropdownButtonFormField({
     required this.items,
@@ -15,12 +16,13 @@ class CustomDropdownButtonFormField<T> extends StatelessWidget {
     required this.decoration,
     required this.dropdownColor,
     super.key,
+    this.height = 40.0,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 40.0,
+      height: height,
       child: DropdownButtonFormField<T>(
         isExpanded: true,
         decoration: decoration,

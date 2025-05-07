@@ -23,7 +23,7 @@ class AlertFormState extends Equatable {
     this.isSuccess = false,
     this.isFailure = false,
     this.errorMessage = '',
-    this.selectedBroker = 'binance_Spot',
+    this.selectedBroker = 'binance_Futures',
     this.selectedSymbol = 'BTCUSDT',
     this.selectedType = AlertType.PRICE,
     this.indicatorValueController,

@@ -118,7 +118,8 @@ class _BrokerDropdownState extends State<BrokerDropdown> {
       leading: item.imageUrl.isNotEmpty
           ? Image.network(item.imageUrl, height: 24, width: 24)
           : null,
-      title: Text(item.label),
+      title: Text(item.label,
+          style: const TextStyle(fontSize: 16, color: Colors.white)),
       tileColor: isSelected ? Colors.white : null,
     );
   }

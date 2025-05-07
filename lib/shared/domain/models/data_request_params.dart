@@ -40,7 +40,7 @@ class PaginationQueryDto {
     this.page = 1,
     this.limit = 10,
     this.sortBy = 'createdAt',
-    this.direction = 'desc',
+    this.direction = 'asc',
   });
 }
 

@@ -1,10 +1,8 @@
 // dart
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tradevigil/core/network/error/failures.dart';
 import 'package:tradevigil/core/utils/usecases/usecase.dart';
 import 'package:tradevigil/features/brokers/domain/dto/broker_select_option_with_image_dto.dart';
 import 'package:tradevigil/features/brokers/domain/usecases/get_broker_select_options_usecase.dart';
-import 'package:dartz/dartz.dart';
 
 abstract class BrokerSelectOptionsState {}
 
