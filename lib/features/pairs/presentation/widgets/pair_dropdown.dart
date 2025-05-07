@@ -47,10 +47,12 @@ class _PairDropdownState extends State<PairDropdown> {
           allPairs = state.pairs;
           hasReachedMax = state.hasReachedMax;
           if (widget.selectedPair != null) {
-            selectedItem = allPairs.firstWhere(
-              (option) => option.pair.pair == widget.selectedPair,
-              orElse: () => allPairs.first,
-            );
+            for (var option in allPairs) {
+              if (option.pair.pair == widget.selectedPair) {
+                selectedItem = option;
+                break;
+              }
+            }
           }
         }
 
@@ -59,16 +61,16 @@ class _PairDropdownState extends State<PairDropdown> {
             final skip = loadProps?.skip ?? 0;
             final take = loadProps?.take ?? 20;
             final page = take > 0 ? (skip ~/ take) + 1 : 1;
-            // Si cambia el filtro, recarga desde la primera página
+            // Si es la primera página, carga normalmente
             if (page == 1) {
-              context.read<PairSelectOptionsCubit>().loadPairs(
-                    widget.selectedBroker,
-                    filter: filter,
-                    refresh: true,
-                  );
+              context
+                  .read<PairSelectOptionsCubit>()
+                  .loadPairs(widget.selectedBroker, refresh: true);
             } else if (!hasReachedMax) {
+              // Si se solicita una nueva página y no se ha llegado al final, carga más
               context.read<PairSelectOptionsCubit>().loadMorePairs();
             }
+            // Devuelve la lista acumulada
             return allPairs;
           },
           selectedItem: selectedItem,
