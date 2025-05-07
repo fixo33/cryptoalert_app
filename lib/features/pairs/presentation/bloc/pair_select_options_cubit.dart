@@ -45,7 +45,7 @@ class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
   List<PairWithAssetImageDto> _allPairs = [];
   int _totalPages = 1;
 
-  Future<void> loadPairs(String broker,
+  Future<PairSelectOptionsLoaded> loadPairs(String broker,
       {String? filter, bool refresh = false}) async {
     final isNewBroker = _lastBroker != broker;
     final isNewFilter = _currentFilter != filter;
@@ -115,6 +115,17 @@ class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
         },
       );
     }
+
+    if (state is PairSelectOptionsLoaded) {
+      return (state as PairSelectOptionsLoaded);
+    }
+
+    return PairSelectOptionsLoaded(
+      pairs: [],
+      currentPage: 1,
+      totalPages: 1,
+      hasReachedMax: false,
+    );
   }
 
   Future<PairSelectOptionsLoaded> loadMorePairs() async {

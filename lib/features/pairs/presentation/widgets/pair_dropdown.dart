@@ -76,19 +76,21 @@ class _PairDropdownState extends State<PairDropdown> {
               final skip = loadProps?.skip ?? 0;
               final take = loadProps?.take ?? 20;
               final page = take > 0 ? (skip ~/ take) + 1 : 1;
+              final cubit = context.read<PairSelectOptionsCubit>();
+
+              if (filter.isNotEmpty) {
+                allPairs.clear();
+              }
+
               // Si es la primera página, carga normalmente
               if (page == 1 && allPairs.length <= take) {
-                await context.read<PairSelectOptionsCubit>().loadPairs(
-                    widget.selectedBroker,
-                    filter: filter,
-                    refresh: true);
-
-                if (state is PairSelectOptionsLoaded) {
-                  internalSate = state;
-                }
+                internalSate = await cubit.loadPairs(widget.selectedBroker,
+                    filter: filter, refresh: true);
+                currentPage = internalSate.currentPage;
+              } else if (page == 1 && allPairs.length > take) {
+                return allPairs;
               } else if (!hasReachedMax) {
                 // Espera a que el estado cambie a la nueva página
-                final cubit = context.read<PairSelectOptionsCubit>();
                 final prevPage =
                     (state is PairSelectOptionsLoaded) ? state.currentPage : 1;
                 internalSate = await cubit.loadMorePairs();
@@ -137,6 +139,15 @@ class _PairDropdownState extends State<PairDropdown> {
                 loadProps: LoadProps(take: 20),
               ),
               disableFilter: true, // Obligatorio con infiniteScrollProps
+              searchFieldProps: TextFieldProps(
+                style: const TextStyle(color: Colors.white),
+                decoration: const InputDecoration(
+                  hintText: "Buscar par",
+                  hintStyle: TextStyle(color: Colors.white54),
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.only(left: 8, top: 8),
+                ),
+              ),
             ),
           );
         },
