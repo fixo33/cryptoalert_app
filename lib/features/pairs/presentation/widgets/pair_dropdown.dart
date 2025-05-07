@@ -39,54 +39,52 @@ class _PairDropdownState extends State<PairDropdown> {
   Widget build(BuildContext context) {
     return BlocBuilder<PairSelectOptionsCubit, PairSelectOptionsState>(
       builder: (context, state) {
-        if (state is PairSelectOptionsLoading ||
-            state is PairSelectOptionsError) {
-          // Mostrar DropdownSearch vacío si está cargando o hay error
-          return DropdownSearch<PairWithAssetImageDto>(
-            items: (filter, infiniteScrollProps) => [],
-            selectedItem: null,
-            onChanged: widget.onChanged,
-            dropdownBuilder: _customDropDown,
-            itemAsString: (item) => item.pair.pair,
-            compareFn: (item, selectedItem) =>
-                item.pair.pair == selectedItem.pair.pair,
-            decoratorProps: DropDownDecoratorProps(
-              decoration: dropdownDecoration,
-            ),
-            popupProps: PopupProps.menu(
-              showSearchBox: false,
-              itemBuilder: _customPopupItemBuilder,
-            ),
-          );
-        } else if (state is PairSelectOptionsLoaded) {
-          // Busca la opción cuyo "pair" coincida con el seleccionado (si existe)
-          PairWithAssetImageDto? selectedItem;
+        PairWithAssetImageDto? selectedItem;
+        List<PairWithAssetImageDto> allPairs = [];
+        bool hasReachedMax = false;
+
+        if (state is PairSelectOptionsLoaded) {
+          allPairs = state.pairs;
+          hasReachedMax = state.hasReachedMax;
           if (widget.selectedPair != null) {
-            for (var option in state.pairs) {
-              if (option.pair.pair == widget.selectedPair) {
-                selectedItem = option;
-                break;
-              }
-            }
+            selectedItem = allPairs.firstWhere(
+              (option) => option.pair.pair == widget.selectedPair,
+              orElse: () => allPairs.first,
+            );
           }
-          return DropdownSearch<PairWithAssetImageDto>(
-            items: (filter, infiniteScrollProps) => state.pairs,
-            selectedItem: selectedItem,
-            onChanged: widget.onChanged,
-            dropdownBuilder: _customDropDown,
-            itemAsString: (item) => item.pair.pair,
-            compareFn: (item, selectedItem) =>
-                item.pair.pair == selectedItem.pair.pair,
-            decoratorProps: DropDownDecoratorProps(
-              decoration: dropdownDecoration,
-            ),
-            popupProps: PopupProps.menu(
-              showSearchBox: true,
-              itemBuilder: _customPopupItemBuilder,
-            ),
-          );
         }
-        return const SizedBox();
+
+        return DropdownSearch<PairWithAssetImageDto>(
+          items: (filter, loadProps) async {
+            final skip = loadProps?.skip ?? 0;
+            final take = loadProps?.take ?? 20;
+            final page = take > 0 ? (skip ~/ take) + 1 : 1;
+            // Si cambia el filtro, recarga desde la primera página
+            if (page == 1) {
+              context.read<PairSelectOptionsCubit>().loadPairs(
+                    widget.selectedBroker,
+                    filter: filter,
+                    refresh: true,
+                  );
+            } else if (!hasReachedMax) {
+              context.read<PairSelectOptionsCubit>().loadMorePairs();
+            }
+            return allPairs;
+          },
+          selectedItem: selectedItem,
+          onChanged: widget.onChanged,
+          dropdownBuilder: _customDropDown,
+          itemAsString: (item) => item.pair.pair,
+          compareFn: (item, selectedItem) =>
+              item.pair.pair == selectedItem.pair.pair,
+          decoratorProps: DropDownDecoratorProps(
+            decoration: dropdownDecoration,
+          ),
+          popupProps: PopupProps.menu(
+            showSearchBox: true,
+            itemBuilder: _customPopupItemBuilder,
+          ),
+        );
       },
     );
   }

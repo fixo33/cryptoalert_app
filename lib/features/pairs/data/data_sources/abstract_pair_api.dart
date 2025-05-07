@@ -1,4 +1,5 @@
 import 'package:tradevigil/features/pairs/domain/models/pair.dart';
+import 'package:tradevigil/shared/domain/models/data_request_params.dart';
 
 abstract class AbstractPairApi {
   Future<List<Pair>> findAllPairs();
@@ -11,5 +12,8 @@ abstract class AbstractPairApi {
   Future<String> getQuoteImageByPair(String pair);
 
   // Nuevo método para buscar por broker y mercado
-  Future<List<Pair>> findByBrokerAndMarket(String value);
+  Future<PageListResponseDto<Pair>> findByBrokerAndMarket(
+      String value, PaginationQueryDto paginationQueryDto);
+
+  Future<PageListResponseDto<Pair>> searchPairs(PairSearchQueryDto queryDto);
 }
