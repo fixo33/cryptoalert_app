@@ -1,0 +1,120 @@
+import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/service/subscription_status_manager.dart';
+
+class AdInterstitialManager {
+  static const String _adsShownKey = 'ads_shown_today';
+  static const String _lastShownDayKey = 'ads_last_shown_day';
+  static const String _lastAdTimestampKey = 'ads_last_shown_timestamp';
+  static const String _firstAppOpenKey = 'ads_first_app_open_timestamp';
+  static const int maxAdsPerDay = 5; // Recomendado
+  static const int minMinutesBetweenAds = 60; // 1 hora entre anuncios
+  static const int minMinutesSinceFirstOpen = 5; // 1 minuto desde primer uso
+  InterstitialAd? _interstitialAd;
+  bool _isLoading = false;
+
+  Future<void> _ensureFirstOpenTimestamp() async {
+    final prefs = sl<SharedPreferences>();
+    if (!prefs.containsKey(_firstAppOpenKey)) {
+      await prefs.setInt(
+          _firstAppOpenKey, DateTime.now().millisecondsSinceEpoch);
+    }
+  }
+
+  Future<void> _loadInterstitialAd() async {
+    if (_isLoading) return;
+    _isLoading = true;
+    InterstitialAd.load(
+      adUnitId: 'ca-app-pub-3940256099942544/1033173712',
+      request: const AdRequest(),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (InterstitialAd ad) {
+          _interstitialAd = ad;
+          _isLoading = false;
+        },
+        onAdFailedToLoad: (LoadAdError error) {
+          _interstitialAd = null;
+          _isLoading = false;
+        },
+      ),
+    );
+  }
+
+  Future<bool> _canShowAd() async {
+    final prefs = sl<SharedPreferences>();
+    await _ensureFirstOpenTimestamp();
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day).toIso8601String();
+    final lastDay = prefs.getString(_lastShownDayKey);
+    int adsShown = prefs.getInt(_adsShownKey) ?? 0;
+    if (lastDay != today) {
+      await prefs.setString(_lastShownDayKey, today);
+      await prefs.setInt(_adsShownKey, 0);
+      adsShown = 0;
+    }
+    // Control de intervalo mínimo
+    final lastTimestamp = prefs.getInt(_lastAdTimestampKey) ?? 0;
+    final lastAdTime = DateTime.fromMillisecondsSinceEpoch(lastTimestamp);
+    if (lastTimestamp != 0 &&
+        now.difference(lastAdTime).inMinutes < minMinutesBetweenAds) {
+      return false;
+    }
+    // Control de primer minuto de uso
+    final firstOpenTimestamp = prefs.getInt(_firstAppOpenKey) ?? 0;
+    final firstOpenTime =
+        DateTime.fromMillisecondsSinceEpoch(firstOpenTimestamp);
+    if (now.difference(firstOpenTime).inMinutes < minMinutesSinceFirstOpen) {
+      return false;
+    }
+    return adsShown < maxAdsPerDay;
+  }
+
+  Future<void> _incrementAdsShown() async {
+    final prefs = sl<SharedPreferences>();
+    int adsShown = prefs.getInt(_adsShownKey) ?? 0;
+    await prefs.setInt(_adsShownKey, adsShown + 1);
+    await prefs.setInt(
+        _lastAdTimestampKey, DateTime.now().millisecondsSinceEpoch);
+  }
+
+  Future<void> showIfAllowed(BuildContext context,
+      {VoidCallback? onAdClosed}) async {
+    // Verifica si el usuario es Hobby antes de mostrar el anuncio
+    final isHobby = await SubscriptionStatusManager().isHobbyPlan();
+    if (!isHobby) {
+      onAdClosed?.call();
+      return;
+    }
+
+    if (await _canShowAd()) {
+      if (_interstitialAd == null) {
+        await _loadInterstitialAd();
+        onAdClosed?.call();
+        return;
+      }
+      _interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
+        onAdDismissedFullScreenContent: (ad) async {
+          ad.dispose();
+          await _incrementAdsShown();
+          await _loadInterstitialAd();
+          onAdClosed?.call();
+        },
+        onAdFailedToShowFullScreenContent: (ad, error) async {
+          ad.dispose();
+          await _loadInterstitialAd();
+          onAdClosed?.call();
+        },
+      );
+      _interstitialAd!.show();
+      _interstitialAd = null;
+    } else {
+      onAdClosed?.call();
+    }
+  }
+
+  void preload() {
+    _loadInterstitialAd();
+  }
+}

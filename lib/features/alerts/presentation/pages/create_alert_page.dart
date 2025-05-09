@@ -1,5 +1,6 @@
 import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/core/routes/app_routes.dart';
+import 'package:tradevigil/core/service/ad_interstitial_manager.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
@@ -222,8 +223,11 @@ class CreateAlertPageState extends State<CreateAlertPage>
       NavigatorService.pushNamed(Routes.login);
       return;
     }
-    // Emitir el evento para guardar y crear alerta
-    context.read<AlertFormBloc>().add(SaveAlertFormEvent());
+    sl<AdInterstitialManager>().showIfAllowed(context, onAdClosed: () {
+      // Acción a ejecutar después del anuncio, por ejemplo guardar la alerta.
+      // Emitir el evento para guardar y crear alerta
+      context.read<AlertFormBloc>().add(SaveAlertFormEvent());
+    });
   }
 
   _onDelete() {

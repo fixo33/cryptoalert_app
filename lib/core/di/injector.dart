@@ -17,6 +17,7 @@ import 'package:get_it/get_it.dart';
 import 'package:tradevigil/core/network/dio_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tradevigil/features/subscriptions/data/data_sources/in_app_purchase_service.dart';
+import 'package:tradevigil/core/service/ad_interstitial_manager.dart';
 
 final sl = GetIt.instance;
 
@@ -42,6 +43,9 @@ setupDependencies() async {
 
   sl.registerLazySingleton<FirebaseService>(() => FirebaseService(
       registerFirebaseTokenUseCase: sl<RegisterFirebaseTokenUseCase>()));
+
+  sl.registerLazySingleton<AdInterstitialManager>(
+      () => AdInterstitialManager());
 }
 
 initSharedPrefsInjections() async {

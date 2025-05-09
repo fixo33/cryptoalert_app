@@ -49,8 +49,18 @@ class _BrokerDropdownState extends State<BrokerDropdown> {
                 decoration: dropdownDecoration,
               ),
               popupProps: PopupProps.menu(
-                showSearchBox: false,
+                showSearchBox: true,
                 itemBuilder: _customPopupItemBuilder,
+                disableFilter: true,
+                searchFieldProps: TextFieldProps(
+                  style: const TextStyle(color: Colors.white),
+                  decoration: const InputDecoration(
+                    hintText: "Buscar par",
+                    hintStyle: TextStyle(color: Colors.white54),
+                    border: InputBorder.none,
+                    contentPadding: EdgeInsets.only(left: 8, top: 8),
+                  ),
+                ),
               ),
             );
           } else if (state is BrokerSelectOptionsLoaded) {
@@ -82,6 +92,15 @@ class _BrokerDropdownState extends State<BrokerDropdown> {
               popupProps: PopupProps.menu(
                 showSearchBox: true,
                 itemBuilder: _customPopupItemBuilder,
+                searchFieldProps: TextFieldProps(
+                  style: const TextStyle(color: Colors.white),
+                  decoration: const InputDecoration(
+                    hintText: "Buscar par",
+                    hintStyle: TextStyle(color: Colors.white54),
+                    border: InputBorder.none,
+                    contentPadding: EdgeInsets.only(left: 8, top: 8),
+                  ),
+                ),
               ),
             );
           }

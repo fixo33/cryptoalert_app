@@ -1,9 +1,12 @@
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 import 'package:iconify_flutter/icons/material_symbols.dart';
+import 'package:tradevigil/core/service/ad_interstitial_manager.dart';
 import 'package:tradevigil/core/service/firebase_service.dart';
 import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/core/routes/app_routes.dart';
+import 'package:tradevigil/core/service/subscription_status_manager.dart';
 import 'package:tradevigil/core/theme/app_theme.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/core/utils/notification_helper.dart';
@@ -33,8 +36,10 @@ import 'package:tradevigil/shared/presentation/widgets/main_scaffold.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // MobileAds.instance.initialize();
   await setupDependencies();
+  await SubscriptionStatusManager().refresh(); // Refresca al iniciar
+  MobileAds.instance.initialize();
+
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   await Firebase.initializeApp();
@@ -113,7 +118,7 @@ class MainPage extends StatefulWidget {
   }
 }
 
-class _MainPageState extends State<MainPage> {
+class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
   int _selectedIndex = 0;
 
   final List<Widget> _pages = const [
@@ -126,10 +131,25 @@ class _MainPageState extends State<MainPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // Chequeo inicial del límite de alertas
     Future.microtask(() {
       context.read<AlertLimitBloc>().add(CheckAlertLimitEvent());
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      SubscriptionStatusManager()
+          .refresh(); // Refresca al volver a primer plano
+    }
   }
 
   void _onItemTapped(int index) {
@@ -190,15 +210,19 @@ class _MainPageState extends State<MainPage> {
             shape: const CircleBorder(),
             backgroundColor: Colors.cyanAccent.withOpacity(0.75),
             onPressed: () {
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                useSafeArea: true,
-                backgroundColor: Colors.transparent,
-                builder: (BuildContext context) {
-                  return CreateAlertPage.builder(context);
-                },
-              );
+              sl<AdInterstitialManager>().showIfAllowed(context,
+                  onAdClosed: () {
+                // Acción a ejecutar después del anuncio, por ejemplo abrir un modal.
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  useSafeArea: true,
+                  backgroundColor: Colors.transparent,
+                  builder: (BuildContext context) {
+                    return CreateAlertPage.builder(context);
+                  },
+                );
+              });
             },
             tooltip: 'Crear Alerta',
             child: Iconify(
