@@ -213,14 +213,11 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
               sl<AdInterstitialManager>().showIfAllowed(context,
                   onAdClosed: () {
                 // Acción a ejecutar después del anuncio, por ejemplo abrir un modal.
-                showModalBottomSheet(
-                  context: context,
-                  isScrollControlled: true,
-                  useSafeArea: true,
-                  backgroundColor: Colors.transparent,
-                  builder: (BuildContext context) {
-                    return CreateAlertPage.builder(context);
-                  },
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => CreateAlertPage.builder(context),
+                  ),
                 );
               });
             },

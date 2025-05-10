@@ -3,6 +3,8 @@ import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:flutter/material.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
 import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
+import 'terms_of_service_page.dart';
+import 'privacy_policy_page.dart';
 
 class MenuPage extends StatelessWidget {
   const MenuPage({super.key});
@@ -66,12 +68,20 @@ class MenuPage extends StatelessWidget {
                       _MenuItem(
                         icon: Icons.description_outlined,
                         text: 'Terms of Service',
-                        onTap: null, // Añadir funcionalidad si es necesario
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => const TermsOfServicePage(),
+                          ),
+                        ),
                       ),
                       _MenuItem(
                         icon: Icons.privacy_tip_outlined,
                         text: 'Privacy Policy',
-                        onTap: null, // Añadir funcionalidad si es necesario
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => const PrivacyPolicyPage(),
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 16),
                     ],

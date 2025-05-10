@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../domain/models/alert_details.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/shared/presentation/widgets/general_widgets.dart';
+import 'package:tradevigil/core/styles/styles.dart';
 
 class AlertListItem extends StatelessWidget {
   final AlertDetails alertDetails;
@@ -164,10 +165,7 @@ class AlertListItem extends StatelessWidget {
               onTap: onTap,
               title: Text(
                 alertDetails.condition,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: titleStyle,
               ),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,19 +176,20 @@ class AlertListItem extends StatelessWidget {
                       // Símbolo
                       Image.network(
                         alertDetails.image,
-                        width: 20,
-                        height: 20,
+                        width: 22,
+                        height: 22,
                         errorBuilder: (_, __, ___) => Container(
-                            width: 20, height: 20, color: Colors.grey),
+                            width: 22, height: 22, color: Colors.grey),
                       ),
                       const SizedBox(width: 8),
-                      Text(alertDetails.symbol,
-                          style: const TextStyle(color: Colors.white70)),
+                      Text(alertDetails.symbol, style: subtitleStyle),
                       buildDot(),
                       if (typesShowInterval.contains(alertDetails.type) &&
                           alertDetails.interval.isNotEmpty) ...[
-                        Text(alertDetails.interval,
-                            style: const TextStyle(color: Colors.white70)),
+                        Text(
+                          alertDetails.interval,
+                          style: subtitleStyle.copyWith(color: Colors.white30),
+                        ),
                         buildDot(),
                       ],
                       Text(
@@ -200,6 +199,7 @@ class AlertListItem extends StatelessWidget {
                               ? Colors.greenAccent
                               : Colors.orangeAccent,
                           fontWeight: FontWeight.w600,
+                          fontSize: subtitleStyle.fontSize,
                         ),
                       ),
                       buildDot(),
