@@ -5,7 +5,7 @@ class Pair {
   final Asset baseAsset; // Cambio a referencia de Asset
   final Asset quoteAsset; // Cambio a referencia de Asset
   final String pair;
-  final bool isActive;
+  final bool? isActive;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
@@ -14,7 +14,7 @@ class Pair {
     required this.baseAsset,
     required this.quoteAsset,
     required this.pair,
-    required this.isActive,
+    this.isActive,
     this.createdAt,
     this.updatedAt,
   });
@@ -25,7 +25,7 @@ class Pair {
       baseAsset: Asset.fromJson(json['baseAsset']),
       quoteAsset: Asset.fromJson(json['quoteAsset']),
       pair: json['pair'] as String,
-      isActive: json['isActive'] as bool,
+      isActive: json['isActive'] as bool?,
       createdAt:
           json['createdAt'] != null ? DateTime.parse(json['createdAt']) : null,
       updatedAt:

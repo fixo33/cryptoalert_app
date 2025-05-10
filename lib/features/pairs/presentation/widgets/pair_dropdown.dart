@@ -70,75 +70,80 @@ class _PairDropdownState extends State<PairDropdown> {
 
           return DropdownSearch<PairWithAssetImageDto>(
             key: _dropdownKey,
-            items: (filter, loadProps) async {
-              PairSelectOptionsLoaded? internalSate;
+            items: (filter, infiniteScrollProps) => allPairs,
+            // items: (filter, loadProps) async {
+            //   PairSelectOptionsLoaded? internalSate;
 
-              final skip = loadProps?.skip ?? 0;
-              final take = loadProps?.take ?? 20;
-              final page = take > 0 ? (skip ~/ take) + 1 : 1;
-              final cubit = context.read<PairSelectOptionsCubit>();
+            //   final skip = loadProps?.skip ?? 0;
+            //   final take = loadProps?.take ?? 20;
+            //   final page = take > 0 ? (skip ~/ take) + 1 : 1;
+            //   final cubit = context.read<PairSelectOptionsCubit>();
 
-              if (filter.isNotEmpty) {
-                allPairs.clear();
-              }
+            //   if (filter.isNotEmpty) {
+            //     allPairs.clear();
+            //   }
 
-              // Si es la primera página, carga normalmente
-              if (page == 1 && allPairs.length <= take) {
-                internalSate = await cubit.loadPairs(widget.selectedBroker,
-                    filter: filter, refresh: true);
-                currentPage = internalSate.currentPage;
-              } else if (page == 1 && allPairs.length > take) {
-                return allPairs;
-              } else if (!hasReachedMax) {
-                // Espera a que el estado cambie a la nueva página
-                final prevPage =
-                    (state is PairSelectOptionsLoaded) ? state.currentPage : 1;
-                internalSate = await cubit.loadMorePairs();
-                currentPage = internalSate.currentPage;
+            //   // Si es la primera página, carga normalmente
+            //   if (page == 1 && allPairs.length <= take) {
+            //     internalSate = await cubit.loadPairs(widget.selectedBroker,
+            //         filter: filter, refresh: true);
+            //     currentPage = internalSate.currentPage;
+            //   } else if (page == 1 && allPairs.length > take) {
+            //     return allPairs;
+            //   } else if (!hasReachedMax) {
+            //     // Espera a que el estado cambie a la nueva página
+            //     final prevPage =
+            //         (state is PairSelectOptionsLoaded) ? state.currentPage : 1;
+            //     internalSate = await cubit.loadMorePairs();
+            //     currentPage = internalSate.currentPage;
 
-                // Espera hasta que el estado tenga la nueva página cargada
-                await Future.doWhile(() async {
-                  final currentState = cubit.state;
-                  if (currentState is PairSelectOptionsLoaded &&
-                      currentState.currentPage > prevPage) {
-                    return false; // Ya cargó la nueva página
-                  }
-                  await Future.delayed(const Duration(milliseconds: 30));
-                  return true;
-                });
-              }
-              // Devuelve solo los elementos de la página solicitada
-              if (internalSate != null) {
-                final loaded = internalSate.pairs;
-                final lastPage = page < currentPage ? currentPage : page;
-                final lastPageStart = (lastPage - 1) * take;
-                final lastPageEnd = lastPageStart + take;
-                if (lastPageStart < loaded.length) {
-                  return loaded.sublist(
-                    lastPageStart,
-                    lastPageEnd > loaded.length ? loaded.length : lastPageEnd,
-                  );
-                }
-              }
-              return [];
-              // return allPairs;
-            },
+            //     // Espera hasta que el estado tenga la nueva página cargada
+            //     await Future.doWhile(() async {
+            //       final currentState = cubit.state;
+            //       if (currentState is PairSelectOptionsLoaded &&
+            //           currentState.currentPage > prevPage) {
+            //         return false; // Ya cargó la nueva página
+            //       }
+            //       await Future.delayed(const Duration(milliseconds: 30));
+            //       return true;
+            //     });
+            //   }
+            //   // Devuelve solo los elementos de la página solicitada
+            //   if (internalSate != null) {
+            //     final loaded = internalSate.pairs;
+            //     final lastPage = page < currentPage ? currentPage : page;
+            //     final lastPageStart = (lastPage - 1) * take;
+            //     final lastPageEnd = lastPageStart + take;
+            //     if (lastPageStart < loaded.length) {
+            //       return loaded.sublist(
+            //         lastPageStart,
+            //         lastPageEnd > loaded.length ? loaded.length : lastPageEnd,
+            //       );
+            //     }
+            //   }
+            //   return [];
+            //   // return allPairs;
+            // },
             selectedItem: selectedItem,
             onChanged: widget.onChanged,
             dropdownBuilder: _customDropDown,
             itemAsString: (item) => item.pair.pair,
             compareFn: (item, selectedItem) =>
                 item.pair.pair == selectedItem.pair.pair,
+            filterFn: (item, filter) => item.pair.pair
+                .toString()
+                .toLowerCase()
+                .contains(filter.toLowerCase()),
             decoratorProps: DropDownDecoratorProps(
               decoration: dropdownDecoration,
             ),
             popupProps: PopupProps.menu(
               showSearchBox: true,
               itemBuilder: _customPopupItemBuilder,
-              infiniteScrollProps: InfiniteScrollProps(
-                loadProps: LoadProps(take: 20),
-              ),
-              disableFilter: true, // Obligatorio con infiniteScrollProps
+              // infiniteScrollProps: InfiniteScrollProps(
+              //   loadProps: LoadProps(take: 20),
+              // ),
+              // disableFilter: true, // Obligatorio con infiniteScrollProps
               searchFieldProps: TextFieldProps(
                 style: const TextStyle(color: Colors.white),
                 decoration: const InputDecoration(

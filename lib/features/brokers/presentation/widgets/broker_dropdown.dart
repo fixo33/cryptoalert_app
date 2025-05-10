@@ -95,7 +95,7 @@ class _BrokerDropdownState extends State<BrokerDropdown> {
                 searchFieldProps: TextFieldProps(
                   style: const TextStyle(color: Colors.white),
                   decoration: const InputDecoration(
-                    hintText: "Buscar par",
+                    hintText: "Buscar exchange",
                     hintStyle: TextStyle(color: Colors.white54),
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.only(left: 8, top: 8),

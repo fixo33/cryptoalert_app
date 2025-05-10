@@ -34,17 +34,17 @@ class Asset {
   final String symbol; // Ejemplo: BTC, ETH, USD, EUR
   final String name; // Ejemplo: Bitcoin, Ethereum, Dólar Estadounidense
   // final AssetIcon? icon;
-  final bool isActive;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+  final bool? isActive;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
 
   Asset({
     required this.symbol,
     required this.name,
     // this.icon,
     this.isActive = true,
-    required this.createdAt,
-    required this.updatedAt,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory Asset.fromJson(Map<String, dynamic> json) {
@@ -53,8 +53,12 @@ class Asset {
       name: json['name'],
       // icon: json['icon'] != null ? AssetIcon.fromJson(json['icon']) : null,
       isActive: json['isActive'] ?? true,
-      createdAt: DateTime.parse(json['createdAt']),
-      updatedAt: DateTime.parse(json['updatedAt']),
+      createdAt: json['createdAt'] != null
+          ? DateTime.parse(json['createdAt'])
+          : DateTime.now(),
+      updatedAt: json['updatedAt'] != null
+          ? DateTime.parse(json['updatedAt'])
+          : DateTime.now(),
     );
   }
 
@@ -64,8 +68,8 @@ class Asset {
       'name': name,
       // 'icon': icon?.toJson(),
       'isActive': isActive,
-      'createdAt': createdAt.toIso8601String(),
-      'updatedAt': updatedAt.toIso8601String(),
+      'createdAt': createdAt?.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
     };
   }
 }

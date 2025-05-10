@@ -41,16 +41,16 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildSymbolsSection(selectedType),
-                    const SizedBox(height: 10),
-                    BlocSelector<AlertFormBloc, AlertFormState, String?>(
-                      selector: (state) => state.selectedSymbol,
-                      builder: (context, selectedSymbol) {
-                        return Text(
-                          'Precio actual: \$${getCurrentPrice(selectedSymbol ?? 'BTCUSD')}',
-                          style: const TextStyle(color: Colors.white),
-                        );
-                      },
-                    ),
+                    // const SizedBox(height: 10),
+                    // BlocSelector<AlertFormBloc, AlertFormState, String?>(
+                    //   selector: (state) => state.selectedSymbol,
+                    //   builder: (context, selectedSymbol) {
+                    //     return Text(
+                    //       'Precio actual: \$${getCurrentPrice(selectedSymbol ?? 'BTCUSD')}',
+                    //       style: const TextStyle(color: Colors.white),
+                    //     );
+                    //   },
+                    // ),
                     const SizedBox(height: 20),
                     _buildAlertTypeSection(selectedType),
                     const SizedBox(height: 20),

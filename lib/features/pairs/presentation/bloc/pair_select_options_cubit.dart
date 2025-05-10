@@ -39,7 +39,7 @@ class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
   }) : super(PairSelectOptionsInitial());
 
   int _page = 1;
-  static const int _limit = 20;
+  static const int _limit = 1000;
   String? _lastBroker;
   String? _currentFilter;
   List<PairWithAssetImageDto> _allPairs = [];
