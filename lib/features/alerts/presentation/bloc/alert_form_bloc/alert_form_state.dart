@@ -17,6 +17,7 @@ class AlertFormState extends Equatable {
   final String? selectedActivation;
   final List<NotificationType> selectedNotifications;
   final String? editingAlertId; // NUEVA PROPIEDAD
+  final bool persistent;
 
   const AlertFormState({
     this.isSubmitting = false,
@@ -35,6 +36,7 @@ class AlertFormState extends Equatable {
     this.selectedNotifications = const [],
     this.selectedInterval = '1h',
     this.editingAlertId, // por defecto null
+    this.persistent = false,
   });
 
   @override
@@ -55,6 +57,7 @@ class AlertFormState extends Equatable {
         selectedNotifications,
         selectedInterval,
         editingAlertId,
+        persistent,
       ];
 
   AlertFormState copyWith({
@@ -74,6 +77,7 @@ class AlertFormState extends Equatable {
     List<NotificationType>? selectedNotifications,
     String? selectedInterval,
     String? editingAlertId,
+    bool? persistent,
   }) {
     return AlertFormState(
       errorMessage: errorMessage ?? this.errorMessage,
@@ -96,6 +100,7 @@ class AlertFormState extends Equatable {
           selectedNotifications ?? this.selectedNotifications,
       selectedInterval: selectedInterval ?? this.selectedInterval,
       editingAlertId: editingAlertId ?? this.editingAlertId,
+      persistent: persistent ?? this.persistent,
     );
   }
 }

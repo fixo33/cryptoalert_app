@@ -108,7 +108,7 @@ class Alert {
       'note': note,
       'userCreated': userCreated,
       // 'active': active,
-      // 'persistent': persistent,
+      'persistent': persistent,
       // 'notified': notified,
       // 'lastNotifiedAt': lastNotifiedAt?.toIso8601String(),
     };

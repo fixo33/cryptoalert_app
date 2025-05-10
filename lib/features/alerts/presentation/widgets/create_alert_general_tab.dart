@@ -41,16 +41,6 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildSymbolsSection(selectedType),
-                    // const SizedBox(height: 10),
-                    // BlocSelector<AlertFormBloc, AlertFormState, String?>(
-                    //   selector: (state) => state.selectedSymbol,
-                    //   builder: (context, selectedSymbol) {
-                    //     return Text(
-                    //       'Precio actual: \$${getCurrentPrice(selectedSymbol ?? 'BTCUSD')}',
-                    //       style: const TextStyle(color: Colors.white),
-                    //     );
-                    //   },
-                    // ),
                     const SizedBox(height: 20),
                     _buildAlertTypeSection(selectedType),
                     const SizedBox(height: 20),
@@ -63,13 +53,33 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                         selectedType != AlertType.VOLUME)
                       _buildDefaultInputField(),
                     const SizedBox(height: 20),
-                    _buildActivationSection(selectedType),
+                    _buildPersistentSection(),
+                    // _buildActivationSection(selectedType),
                   ],
                 ),
               ),
             ),
             const SizedBox(height: 20),
           ],
+        );
+      },
+    );
+  }
+
+  Widget _buildPersistentSection() {
+    return BlocSelector<AlertFormBloc, AlertFormState, bool>(
+      selector: (state) => state.persistent,
+      builder: (context, persistent) {
+        return SwitchListTile(
+          title: const Text('Alerta persistente',
+              style: TextStyle(color: Colors.white)),
+          value: persistent,
+          onChanged: (value) {
+            context.read<AlertFormBloc>().add(PersistentChangedEvent(value));
+          },
+          activeColor: Colors.cyanAccent,
+          inactiveThumbColor: Colors.grey,
+          contentPadding: EdgeInsets.zero,
         );
       },
     );
@@ -401,7 +411,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                   ),
                   if (selectedType != AlertType.PRICE)
                     ChoiceChip(
-                      label: const Text('Al cierre de barra',
+                      label: const Text('Todo el tiempo',
                           style: TextStyle(color: Colors.white)),
                       selected: selectedActivation == 'CloseBar',
                       onSelected: (bool selected) {

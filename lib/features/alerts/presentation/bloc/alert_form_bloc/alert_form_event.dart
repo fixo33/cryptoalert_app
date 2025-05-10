@@ -113,3 +113,12 @@ class LoadAlertToEditEvent extends AlertFormEvent {
 
 // NUEVO: Evento para limpiar el mensaje de error
 class ClearErrorMessageEvent extends AlertFormEvent {}
+
+// Evento para cambiar el valor de persistencia
+class PersistentChangedEvent extends AlertFormEvent {
+  final bool persistent;
+  const PersistentChangedEvent(this.persistent);
+
+  @override
+  List<Object> get props => [persistent];
+}

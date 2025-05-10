@@ -23,14 +23,14 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
     on<ActivationChangedEvent>(_onActivationChanged);
     on<IntervalChangedEvent>(_onIntervalChanged);
     on<NotificationsChangedEvent>(_onNotificationsChanged);
-    on<LoadAlertToEditEvent>(_onLoadAlertToEdit); // NUEVO EVENTO
+    on<LoadAlertToEditEvent>(_onLoadAlertToEdit);
+    on<PersistentChangedEvent>(_onPersistentChanged);
     on<SaveAlertFormEvent>(_onSaveAlert);
     on<ClearErrorMessageEvent>(_onClearErrorMessage);
   }
 
   void _onInitialize(AlertInitialEvent event, Emitter<AlertFormState> emit) {
     if (state is AlertFormInitial) {
-      // Solo inicializa si es el estado inicial
       emit(state.copyWith(
         selectedBroker: 'binance_Futures',
         selectedSymbol: 'BTCUSDT',
@@ -86,28 +86,30 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
     emit(state.copyWith(selectedNotifications: event.notifications));
   }
 
+  void _onPersistentChanged(
+      PersistentChangedEvent event, Emitter<AlertFormState> emit) {
+    emit(state.copyWith(persistent: event.persistent));
+  }
+
   void _onLoadAlertToEdit(
       LoadAlertToEditEvent event, Emitter<AlertFormState> emit) {
     final alert = event.alert;
-    // Cargar valores de alert en el estado
     emit(state.copyWith(
       editingAlertId: alert.id,
       selectedBroker: alert.brokerName,
       selectedSymbol: alert.symbol,
       selectedType: alert.alertType,
       selectedNotifications: alert.notifications,
-      // Se deben mapear los demás campos según la estructura de Alert
       selectedInterval: alert.interval,
       selectedVolume: alert.volumeMultiplier,
-      // Inicializar controladores si es necesario
       conditionValueController:
           TextEditingController(text: alert.conditionValue?.toString() ?? ''),
       conditionValue2Controller:
           TextEditingController(text: alert.conditionValue2?.toString() ?? ''),
       indicatorValueController:
           TextEditingController(text: alert.indicatorValue?.toString() ?? ''),
-      // Suponiendo que alert.alertCondition corresponde a selectedCondition
       selectedCondition: alert.alertCondition,
+      persistent: alert.persistent,
     ));
   }
 
@@ -119,15 +121,12 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       return;
     }
 
-    // Obtener el authResponse mediante el AuthBloc
     final authState = sl<AuthBloc>().state;
-    User currentUser = User(); // Inicializar userId
+    User currentUser = User();
     if (authState is Authenticated) {
-      // Asume que authResponse tiene un campo 'userId'
       currentUser = authState.authResponse.user;
     }
 
-    // ...existing código para crear y enviar Alert...
     var alert = Alert(
       id: currentState.editingAlertId,
       userId: currentUser.id!,
@@ -135,7 +134,7 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       notifications: currentState.selectedNotifications,
       brokerName: currentState.selectedBroker,
       symbol: currentState.selectedSymbol,
-      alertCondition: currentState.selectedCondition, // Ajustar según necesidad
+      alertCondition: currentState.selectedCondition,
       indicatorValue:
           double.tryParse(currentState.indicatorValueController?.text ?? '0'),
       conditionValue:
@@ -152,6 +151,7 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
           currentState.editingAlertId == null ? currentUser.email : null,
       userUpdated:
           currentState.editingAlertId != null ? currentUser.email : null,
+      persistent: currentState.persistent,
     );
     if (currentState.editingAlertId != null) {
       sl<AlertsBloc>()
@@ -185,7 +185,6 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       AlertType.PRICE,
       AlertType.PERCENTAGE,
       AlertType.RSI,
-      // AlertType.EMA,
     ];
     if (typesRequireCondition.contains(state.selectedType)) {
       if (state.selectedCondition == null) {
@@ -205,7 +204,6 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
 
   @override
   Future<void> close() async {
-    // Limpiar contenido para dejarlo como al inicio
     return super.close();
   }
 }
