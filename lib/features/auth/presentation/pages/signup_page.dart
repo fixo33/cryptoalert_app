@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/signup_bloc.dart';
 import 'package:tradevigil/core/di/injector.dart'; // para usar sl()
-import 'package:tradevigil/features/terms/presentation/pages/terms_page.dart';
+import 'package:tradevigil/features/menu/presentation/pages/terms_of_service_page.dart';
 import 'package:tradevigil/features/auth/presentation/pages/login_page.dart';
 import 'package:tradevigil/core/utils/snackbar_helper.dart';
 import 'package:tradevigil/shared/presentation/widgets/public_scaffold.dart';
@@ -199,11 +199,11 @@ class _SignUpPageState extends State<SignUpPage> {
                                       ),
                                       GestureDetector(
                                         onTap: () {
-                                          Navigator.push(
-                                            context,
+                                          Navigator.of(context).push(
                                             MaterialPageRoute(
-                                                builder: (context) =>
-                                                    const TermsPage()),
+                                              builder: (context) =>
+                                                  const TermsOfServicePage(),
+                                            ),
                                           );
                                         },
                                         child: const Text(
