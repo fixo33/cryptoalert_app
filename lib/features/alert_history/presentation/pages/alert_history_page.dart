@@ -21,11 +21,11 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
 
   // Campos disponibles para ordenar según tu esquema
   final Map<String, String> _sortFields = {
-    'executedAt': 'Fecha de ejecución',
-    'evaluatedValue': 'Valor evaluado',
-    'status': 'Estado',
-    'notifiedChannels': 'Canales',
-    // agrega más si tu backend lo soporta
+    'executedAt': 'Execution date',
+    'evaluatedValue': 'Evaluated value',
+    'status': 'Status',
+    'notifiedChannels': 'Channels',
+    // add more if your backend supports it
   };
 
   String _sortField = 'executedAt';
@@ -97,7 +97,7 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         title: const SectionTitle(
-          text: 'Alertas Activas',
+          text: 'Alert History',
         ),
       ),
       body: Column(
@@ -122,7 +122,7 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Filtro:',
+                      const Text('Filter:',
                           style: TextStyle(color: Colors.white70)),
                       const SizedBox(width: 8),
                       GestureDetector(

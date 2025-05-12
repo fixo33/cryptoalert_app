@@ -31,14 +31,14 @@ class _AlertsPageState extends State<AlertsPage> {
   final ScrollController _scrollController = ScrollController();
   late ActiveAlertsBloc _activeAlertsBloc;
 
-  // Campos disponibles para ordenar
+  // Available fields for sorting
   final Map<String, String> _sortFields = {
-    'createdAt': 'Fecha de creación',
-    'lastNotifiedAt': 'Última notificación',
-    'symbol': 'Símbolo',
-    'alertType': 'Tipo de alerta',
-    'status': 'Estado',
-    // agrega más según tu backend
+    'createdAt': 'Creation date',
+    'lastNotifiedAt': 'Last notification',
+    'symbol': 'Symbol',
+    'alertType': 'Alert type',
+    'status': 'Status',
+    // add more according to your backend
   };
 
   String _sortField = 'createdAt';
@@ -83,7 +83,7 @@ class _AlertsPageState extends State<AlertsPage> {
     _loadAlerts();
   }
 
-  // abre el modal de filtro
+  // opens the sort modal
   void _openSortDialog() {
     showDialog(
       context: context,
@@ -109,10 +109,10 @@ class _AlertsPageState extends State<AlertsPage> {
     return BlocListener<AlertsBloc, AlertsState>(
       listener: (context, state) {
         if (state is AlertDeleted) {
-          // Mostrar mensaje de éxito
+          // Show success message
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Text('Alerta eliminada exitosamente'),
+              content: const Text('Alert deleted successfully'),
               backgroundColor: Colors.green,
               behavior: SnackBarBehavior.floating,
               margin: const EdgeInsets.all(16),
@@ -121,15 +121,15 @@ class _AlertsPageState extends State<AlertsPage> {
               ),
             ),
           );
-          // Recargar la lista de alertas
+          // Reload alert list
           _loadAlerts();
         } else if (state is AlertActiveStatusChanged) {
-          // Mostrar mensaje de éxito al cambiar el estado
+          // Show success message when changing status
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.alert.active
-                  ? 'Alerta activada exitosamente'
-                  : 'Alerta desactivada exitosamente'),
+                  ? 'Alert activated successfully'
+                  : 'Alert deactivated successfully'),
               backgroundColor: Colors.green,
               behavior: SnackBarBehavior.floating,
               margin: const EdgeInsets.all(16),
@@ -138,7 +138,7 @@ class _AlertsPageState extends State<AlertsPage> {
               ),
             ),
           );
-          // Recargar la lista de alertas
+          // Reload alert list
           _loadAlerts();
         }
 
@@ -151,9 +151,9 @@ class _AlertsPageState extends State<AlertsPage> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: const SectionTitle(text: 'Alertas Activas'),
+          title: const SectionTitle(text: 'Active Alerts'),
           actions: [
-            // Login si no autenticado
+            // Login if not authenticated
             BlocBuilder<AuthBloc, dynamic>(
               builder: (ctx, st) {
                 if (st is Unauthenticated || st is AuthInitial) {
@@ -173,7 +173,7 @@ class _AlertsPageState extends State<AlertsPage> {
         ),
         body: Column(
           children: [
-            // ROW DE FILTRO / SORT
+            // FILTER / SORT ROW
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: ClipRRect(
@@ -194,7 +194,7 @@ class _AlertsPageState extends State<AlertsPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Filtro:',
+                        const Text('Filter:',
                             style: TextStyle(color: Colors.white70)),
                         const SizedBox(width: 8),
                         GestureDetector(
@@ -225,7 +225,7 @@ class _AlertsPageState extends State<AlertsPage> {
               ),
             ),
 
-            // LISTADO
+            // LIST
             Expanded(
               child: BlocBuilder<ActiveAlertsBloc, ActiveAlertsState>(
                 builder: (ctx, st) {

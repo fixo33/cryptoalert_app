@@ -19,11 +19,11 @@ class SettingsPage extends StatelessWidget {
           title: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const SectionTitle(text: 'Configuraciones'),
+              const SectionTitle(text: 'Settings'),
               IconButton(
                 icon: const Icon(Icons.close, color: Colors.white),
                 onPressed: () => Navigator.of(context).pop(),
-                tooltip: 'Cerrar',
+                tooltip: 'Close',
               ),
             ],
           ),
@@ -48,7 +48,7 @@ class SettingsPage extends StatelessWidget {
                       const SizedBox(height: 16),
                       _SettingsMenuItem(
                         icon: Icons.person_outline,
-                        text: 'Configuración de la cuenta',
+                        text: 'Account Settings',
                         onTap: () {
                           Navigator.push(
                             context,
@@ -72,7 +72,7 @@ class SettingsPage extends StatelessWidget {
                       // ),
                       _SettingsMenuItem(
                         icon: Icons.notifications_outlined,
-                        text: 'Configuración de notificaciones',
+                        text: 'Notification Settings',
                         onTap: () {
                           Navigator.push(
                             context,

@@ -62,11 +62,11 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
           setState(() => _isSendingTest = false);
         }
         if (state is TestNotificationSent) {
-          SnackbarHelper.showSuccessSnackbar('Notificación de prueba enviada');
+          SnackbarHelper.showSuccessSnackbar('Sent!');
           setState(() => _isSendingTest = false);
         }
         if (state is TokenRegistered && state.success) {
-          SnackbarHelper.showSuccessSnackbar('Push configurado correctamente');
+          SnackbarHelper.showSuccessSnackbar('Push configured successfully');
         }
       },
       builder: (ctx, state) {
@@ -76,13 +76,13 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
         if (state is TokenStatusChecked) {
           configured = state.isFullyConfigured;
           status = state.isFullyConfigured
-              ? 'Listo para recibir push'
-              : 'Dispositivo no registrado';
+              ? 'Ready to receive push'
+              : 'Device not registered';
         } else if (state is PushPermissionChecked) {
           configured = state.hasPermission;
           status = state.hasPermission
-              ? 'Permisos concedidos'
-              : 'Permisos denegados';
+              ? 'Permissions granted'
+              : 'Permissions denied';
         }
 
         return SingleChildScrollView(
@@ -90,13 +90,13 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Título
+              // Title
               Row(
                 children: const [
                   Icon(Icons.notifications_active,
                       size: 28, color: Color(0xFF18FFFF)),
                   SizedBox(width: 12),
-                  Text('Notificaciones Push',
+                  Text('Push Notifications',
                       style: TextStyle(
                           color: Colors.white,
                           fontSize: 20,
@@ -105,7 +105,7 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
               ),
               const SizedBox(height: 16),
 
-              // Estado + botón
+              // Status + button
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: BackdropFilter(
@@ -125,7 +125,7 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          configured ? 'Push Activado' : 'Push Desactivado',
+                          configured ? 'Push Enabled' : 'Push Disabled',
                           style: TextStyle(
                             color: configured
                                 ? Colors.greenAccent
@@ -155,7 +155,7 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
                                         : Icons.notifications_active,
                                     color: Colors.white),
                             label: Text(
-                              configured ? 'Actualizar' : 'Habilitar Push',
+                              configured ? 'Update' : 'Enable Push',
                               style: labelStyle,
                             ),
                             style: ElevatedButton.styleFrom(
@@ -176,10 +176,10 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
 
               if (configured) ...[
                 const SizedBox(height: 24),
-                // Prueba de notificación
+                // Test notification
                 _buildTestSection(isLoading),
                 const SizedBox(height: 24),
-                // Selección de sonido
+                // Sound selection
                 _buildSoundSection(),
               ],
             ],
@@ -203,7 +203,7 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Enviar prueba',
+        const Text('Send Test',
             style: TextStyle(color: Colors.white, fontSize: 18)),
         const SizedBox(height: 8),
         SizedBox(
@@ -219,7 +219,7 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
                         strokeWidth: 2, color: Colors.white))
                 : const Icon(Icons.send, color: Colors.white),
             label: Text(
-              'Notificación de Prueba',
+              'Test Notification',
               style: labelStyle,
             ),
             style: ElevatedButton.styleFrom(
@@ -258,12 +258,12 @@ class _PushNotificationSettingsState extends State<PushNotificationSettings> {
     setState(() => _isSendingTest = true);
     sl<NotificationHelper>().showNotification(
       id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
-      title: 'Prueba',
-      body: 'Este es un test',
+      title: 'Test',
+      body: 'This is a test',
       sound: _selectedSound,
     );
     await Future.delayed(const Duration(seconds: 1));
     setState(() => _isSendingTest = false);
-    SnackbarHelper.showSuccessSnackbar('¡Enviada!');
+    SnackbarHelper.showSuccessSnackbar('Sent!');
   }
 }

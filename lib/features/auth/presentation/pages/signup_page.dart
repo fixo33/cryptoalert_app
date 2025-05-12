@@ -76,7 +76,7 @@ class _SignUpPageState extends State<SignUpPage> {
                           children: <Widget>[
                             // Título de la pantalla
                             Text(
-                              'Registrarse',
+                              'Sign Up',
                               style: Theme.of(context)
                                   .textTheme
                                   .headlineMedium
@@ -135,7 +135,7 @@ class _SignUpPageState extends State<SignUpPage> {
                               cursorColor: Colors.cyanAccent,
                               obscureText: !_passwordVisible,
                               decoration: InputDecoration(
-                                labelText: 'Contraseña',
+                                labelText: 'Password',
                                 labelStyle:
                                     const TextStyle(color: Colors.white70),
                                 prefixIcon: const Icon(
@@ -194,7 +194,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                   child: Row(
                                     children: [
                                       Text(
-                                        'He leído los ',
+                                        'I have read the ',
                                         style: TextStyle(color: Colors.white70),
                                       ),
                                       GestureDetector(
@@ -207,7 +207,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                           );
                                         },
                                         child: const Text(
-                                          'Términos & Condiciones',
+                                          'Terms & Conditions',
                                           style: TextStyle(
                                             decoration:
                                                 TextDecoration.underline,
@@ -264,7 +264,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                                   Colors.white),
                                         )
                                       : const Text(
-                                          'Registrarse',
+                                          'Sign Up',
                                           style: TextStyle(
                                             fontWeight: FontWeight.bold,
                                             fontSize: 16,
@@ -287,7 +287,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                   );
                                 },
                                 child: const Text(
-                                  '¿Ya eres miembro? Inicia sesión',
+                                  'Already a member? Sign in',
                                   style: TextStyle(color: Colors.white70),
                                 ),
                               ),

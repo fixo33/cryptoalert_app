@@ -31,11 +31,11 @@ extension AlertTypeExtension on AlertType {
   String get label {
     switch (this) {
       case AlertType.PRICE:
-        return 'Precio';
+        return 'Price';
       case AlertType.PERCENTAGE:
-        return 'Porcentaje';
+        return 'Percentage';
       case AlertType.VOLUME:
-        return 'Volumen';
+        return 'Volume';
       case AlertType.RSI:
         return 'RSI';
       case AlertType.EMA:
@@ -98,33 +98,33 @@ extension AlertConditionTypeExtension on AlertConditionType {
   String get label {
     switch (this) {
       case AlertConditionType.CROSS_UP:
-        return 'Cruzando hacia arriba';
+        return 'Crossing up';
       case AlertConditionType.CROSS_DOWN:
-        return 'Cruzando hacia abajo';
+        return 'Crossing down';
       case AlertConditionType.GREATER_THAN:
-        return 'Mayor que';
+        return 'Greater than';
       case AlertConditionType.LESS_THAN:
-        return 'Menor que';
+        return 'Less than';
       case AlertConditionType.ENTERING_CHANNEL:
-        return 'Entrando en el canal';
+        return 'Entering channel';
       case AlertConditionType.EXITING_CHANNEL:
-        return 'Saliendo del canal';
+        return 'Exiting channel';
       case AlertConditionType.UPWARD_MOVEMENT:
-        return 'Movimiento ascendente';
+        return 'Upward movement';
       case AlertConditionType.DOWNWARD_MOVEMENT:
-        return 'Movimiento descendente';
+        return 'Downward movement';
       case AlertConditionType.UPWARD_PERCENTAGE_MOVEMENT:
-        return 'Movimiento porcentual ascendente';
+        return 'Upward percentage movement';
       case AlertConditionType.PERCENTAGE_CHANGE:
-        return 'Cambio porcentual';
+        return 'Percentage change';
       case AlertConditionType.PERCENTAGE_GOES_UP:
-        return 'Porcentaje sube';
+        return 'Percentage goes up';
       case AlertConditionType.PERCENTAGE_GOES_DOWN:
-        return 'Porcentaje baja';
+        return 'Percentage goes down';
       case AlertConditionType.PERCENTAGE_MOVEMENT:
-        return 'Movimiento porcentual';
+        return 'Percentage movement';
       case AlertConditionType.DEFAULT:
-        return 'Predeterminado';
+        return 'Default';
     }
   }
 }

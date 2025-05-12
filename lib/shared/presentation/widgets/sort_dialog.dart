@@ -42,17 +42,17 @@ class _SortDialogState extends State<SortDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('Ordenar por',
+              const Text('Sort by',
                   style: TextStyle(color: Colors.white, fontSize: 18)),
               const Divider(color: Colors.white24),
               _buildRadio<SortDirection>(
-                title: 'Descendente',
+                title: 'Descending',
                 groupValue: _dir,
                 value: SortDirection.desc,
                 onChanged: (v) => setState(() => _dir = v!),
               ),
               _buildRadio<SortDirection>(
-                title: 'Ascendente',
+                title: 'Ascending',
                 groupValue: _dir,
                 value: SortDirection.asc,
                 onChanged: (v) => setState(() => _dir = v!),
@@ -75,8 +75,8 @@ class _SortDialogState extends State<SortDialog> {
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8)),
                 ),
-                child: const Text('Aplicar',
-                    style: TextStyle(color: Colors.black)),
+                child:
+                    const Text('Apply', style: TextStyle(color: Colors.black)),
               )
             ],
           ),

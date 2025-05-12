@@ -51,18 +51,18 @@ class AlertListItem extends StatelessWidget {
                 ),
               ),
               title: const Text(
-                '¿Eliminar alerta?',
+                'Delete alert?',
                 style: TextStyle(color: Colors.white),
               ),
               content: const Text(
-                '¿Estás seguro de que deseas eliminar esta alerta? Esta acción no se puede deshacer.',
+                'Are you sure you want to delete this alert? This action cannot be undone.',
                 style: TextStyle(color: Colors.white70),
               ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
                   child: const Text(
-                    'Cancelar',
+                    'Cancel',
                     style: TextStyle(color: Colors.white70),
                   ),
                 ),
@@ -75,7 +75,7 @@ class AlertListItem extends StatelessWidget {
                     backgroundColor: Colors.red.shade900.withOpacity(0.3),
                   ),
                   child: const Text(
-                    'Eliminar',
+                    'Delete',
                     style: TextStyle(color: Colors.red),
                   ),
                 ),
@@ -103,20 +103,20 @@ class AlertListItem extends StatelessWidget {
                 ),
               ),
               title: Text(
-                isActive ? '¿Desactivar alerta?' : '¿Activar alerta?',
+                isActive ? 'Deactivate alert?' : 'Activate alert?',
                 style: const TextStyle(color: Colors.white),
               ),
               content: Text(
                 isActive
-                    ? '¿Estás seguro de que deseas desactivar esta alerta? No recibirás más notificaciones hasta que la vuelvas a activar.'
-                    : '¿Estás seguro de que deseas activar esta alerta? Comenzarás a recibir notificaciones cuando se cumplan las condiciones.',
+                    ? 'Are you sure you want to deactivate this alert? You will not receive more notifications until you activate it again.'
+                    : 'Are you sure you want to activate this alert? You will start receiving notifications when the conditions are met.',
                 style: const TextStyle(color: Colors.white70),
               ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
                   child: const Text(
-                    'Cancelar',
+                    'Cancel',
                     style: TextStyle(color: Colors.white70),
                   ),
                 ),
@@ -132,7 +132,7 @@ class AlertListItem extends StatelessWidget {
                         .withOpacity(0.3),
                   ),
                   child: Text(
-                    isActive ? 'Desactivar' : 'Activar',
+                    isActive ? 'Deactivate' : 'Activate',
                     style: TextStyle(
                         color: isActive ? Colors.orange : Colors.green),
                   ),
@@ -228,7 +228,7 @@ class AlertListItem extends StatelessWidget {
                 itemBuilder: (_) => [
                   PopupMenuItem(
                     value: _Action.edit,
-                    child: _buildMenuItem(Icons.edit, 'Editar'),
+                    child: _buildMenuItem(Icons.edit, 'Edit'),
                   ),
                   PopupMenuItem(
                     value: isActive ? _Action.deactivate : _Action.activate,
@@ -236,18 +236,18 @@ class AlertListItem extends StatelessWidget {
                       width: double.infinity,
                       child: _buildMenuItem(
                         isActive ? Icons.pause_circle : Icons.play_circle_fill,
-                        isActive ? 'Desactivar' : 'Activar',
+                        isActive ? 'Deactivate' : 'Activate',
                       ),
                     ),
                   ),
                   PopupMenuItem(
                     value: _Action.duplicate,
-                    child: _buildMenuItem(Icons.content_copy, 'Duplicar'),
+                    child: _buildMenuItem(Icons.content_copy, 'Duplicate'),
                   ),
                   const PopupMenuDivider(),
                   PopupMenuItem(
                     value: _Action.delete,
-                    child: _buildMenuItem(Icons.delete, 'Eliminar',
+                    child: _buildMenuItem(Icons.delete, 'Delete',
                         color: Colors.redAccent),
                   ),
                 ],

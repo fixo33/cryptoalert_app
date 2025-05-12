@@ -1,3 +1,5 @@
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
+
 const Map<String, Map<String, String>> activeTemplatesEn = {
   'price': {
     'cross up': "Triggers when {symbol}'s price rises above {conditionValue}",
@@ -50,6 +52,7 @@ String formatActiveCondition({
   required String condition,
   required Map<String, String> params,
 }) {
+  if (alertType == AlertType.VOLUME.key) condition = 'default';
   final typeTemplates = activeTemplatesEn[alertType.toLowerCase()];
   if (typeTemplates == null) return '';
   final template = typeTemplates[condition.toLowerCase()] ?? '';

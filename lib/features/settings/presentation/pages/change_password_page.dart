@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/core/utils/snackbar_helper.dart';
+import 'package:tradevigil/features/user/domain/usecases/change_password_usecase.dart';
 import 'package:tradevigil/features/user/presentation/bloc/change_password_bloc.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
 
@@ -25,7 +26,8 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   Widget build(BuildContext context) {
     return FuturisticBackground(
       child: BlocProvider(
-        create: (_) => sl<ChangePasswordBloc>(),
+        create: (_) => ChangePasswordBloc(
+            changePasswordUseCase: sl<ChangePasswordUseCase>()),
         child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(
@@ -36,7 +38,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Cambiar Contraseña',
+                  'Change Password',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -53,7 +55,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 IconButton(
                   icon: const Icon(Icons.close, color: Colors.white),
                   onPressed: () => Navigator.of(context).pop(),
-                  tooltip: 'Cerrar',
+                  tooltip: 'Close',
                 ),
               ],
             ),
@@ -64,7 +66,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 SnackbarHelper.showErrorSnackbar(state.message);
               } else if (state is ChangePasswordSuccess) {
                 SnackbarHelper.showSuccessSnackbar(
-                    'Contraseña cambiada correctamente');
+                    'Password changed successfully');
                 Navigator.of(context).pop();
               }
             },
@@ -99,7 +101,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                                 obscureText: !_passwordVisible,
                                 cursorColor: Colors.cyanAccent,
                                 decoration: InputDecoration(
-                                  labelText: 'Nueva Contraseña',
+                                  labelText: 'New Password',
                                   labelStyle:
                                       const TextStyle(color: Colors.white70),
                                   prefixIcon: const Icon(Icons.lock,
@@ -138,10 +140,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                                 style: const TextStyle(color: Colors.white),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Ingresa la nueva contraseña';
+                                    return 'Enter the new password';
                                   }
                                   if (value.length < 6) {
-                                    return 'Debe tener al menos 6 caracteres';
+                                    return 'Must be at least 6 characters';
                                   }
                                   return null;
                                 },
@@ -152,7 +154,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                                 obscureText: !_confirmPasswordVisible,
                                 cursorColor: Colors.cyanAccent,
                                 decoration: InputDecoration(
-                                  labelText: 'Confirmar Nueva Contraseña',
+                                  labelText: 'Confirm New Password',
                                   labelStyle:
                                       const TextStyle(color: Colors.white70),
                                   prefixIcon: const Icon(Icons.lock_outline,
@@ -192,10 +194,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                                 style: const TextStyle(color: Colors.white),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Confirma la nueva contraseña';
+                                    return 'Confirm the new password';
                                   }
                                   if (value != newPasswordController.text) {
-                                    return 'Las contraseñas no coinciden';
+                                    return 'Passwords do not match';
                                   }
                                   return null;
                                 },
@@ -245,7 +247,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                                                     Colors.white),
                                           )
                                         : const Text(
-                                            'Guardar',
+                                            'Save',
                                             style: TextStyle(
                                               fontWeight: FontWeight.bold,
                                               fontSize: 16,

@@ -17,13 +17,13 @@ class _GeneralSettingsPageState extends State<GeneralSettingsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Configuraciones generales'),
+        title: const Text('General Settings'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: ListView(
           children: [
-            const Text('Moneda por defecto',
+            const Text('Default Currency',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             DropdownButton<String>(
               value: _selectedCurrency,
@@ -41,7 +41,7 @@ class _GeneralSettingsPageState extends State<GeneralSettingsPage> {
               }).toList(),
             ),
             const SizedBox(height: 20),
-            const Text('Zona horaria',
+            const Text('Timezone',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             DropdownButton<String>(
               value: _selectedTimezone,
@@ -59,7 +59,7 @@ class _GeneralSettingsPageState extends State<GeneralSettingsPage> {
               }).toList(),
             ),
             const SizedBox(height: 20),
-            const Text('Método de alerta por defecto',
+            const Text('Default Alert Method',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             DropdownButton<String>(
               value: _selectedAlertMethod,
@@ -77,7 +77,7 @@ class _GeneralSettingsPageState extends State<GeneralSettingsPage> {
               }).toList(),
             ),
             const SizedBox(height: 20),
-            const Text('Exchange o broker por defecto',
+            const Text('Default Exchange or Broker',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             DropdownButton<String>(
               value: _selectedExchange,
@@ -97,9 +97,9 @@ class _GeneralSettingsPageState extends State<GeneralSettingsPage> {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
-                // Guardar configuraciones
+                // Save settings
               },
-              child: const Text('Guardar Cambios'),
+              child: const Text('Save Changes'),
             ),
           ],
         ),

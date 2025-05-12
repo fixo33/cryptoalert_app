@@ -28,7 +28,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
       Future.microtask(
           () => NavigatorService.pushReplacementNamed(Routes.login));
     } else {
-      // Disparar el evento para obtener el límite de alertas
+      // Trigger the event to get the alert limit
       context.read<AlertLimitBloc>().add(CheckAlertLimitEvent());
     }
   }
@@ -41,7 +41,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: const Text('Configuración de Cuenta',
+          title: const Text('Account Settings',
               style: TextStyle(color: Colors.white)),
           centerTitle: true,
           leading: IconButton(
@@ -49,7 +49,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
             onPressed: () => NavigatorService.goBack(),
           ),
         ),
-        // Fondo degradado oscuro
+        // Dark gradient background
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(16.0),
@@ -89,7 +89,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                                         color: Colors.white, fontSize: 18),
                                   ),
                                   const SizedBox(height: 20),
-                                  // Plan actual + botón actualizar
+                                  // Current plan + update button
                                   Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
@@ -114,14 +114,14 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                                               borderRadius:
                                                   BorderRadius.circular(8)),
                                         ),
-                                        child: const Text('Actualizar Plan',
+                                        child: const Text('Update Plan',
                                             style:
                                                 TextStyle(color: Colors.white)),
                                       ),
                                     ],
                                   ),
                                   const SizedBox(height: 12),
-                                  // Uso + progress bar
+                                  // Usage + progress bar
                                   BlocBuilder<AlertLimitBloc, AlertLimitState>(
                                     builder: (context, alertState) {
                                       double usagePercent = 0.0;
@@ -145,7 +145,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Text('Uso: $usageText',
+                                          Text('Usage: $usageText',
                                               style: const TextStyle(
                                                   color: Colors.white60)),
                                           const SizedBox(height: 6),
@@ -171,24 +171,24 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                           ),
                         ),
                         const SizedBox(height: 24),
-                        // Opciones secundarias
+                        // Secondary options
                         _buildOption(
                           icon: Icons.lock,
-                          label: 'Cambiar Contraseña',
+                          label: 'Change Password',
                           onTap: () =>
                               NavigatorService.pushNamed(Routes.changePassword),
                         ),
-                        const SizedBox(height: 16),
-                        _buildOption(
-                          icon: Icons.delete_forever,
-                          label: 'Eliminar Cuenta',
-                          iconColor: Colors.redAccent,
-                          onTap: () {
-                            // TODO: evento eliminar cuenta
-                          },
-                        ),
+                        // const SizedBox(height: 16),
+                        // _buildOption(
+                        //   icon: Icons.delete_forever,
+                        //   label: 'Delete Account',
+                        //   iconColor: Colors.redAccent,
+                        //   onTap: () {
+                        //     // TODO: delete account event
+                        //   },
+                        // ),
                         const Spacer(),
-                        // Cerrar sesión al final
+                        // Log out at the end
                         ElevatedButton.icon(
                           onPressed: () async {
                             await sl<TokenRepository>().clearToken();
@@ -197,7 +197,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                                 Routes.login);
                           },
                           icon: const Icon(Icons.logout, color: Colors.white),
-                          label: const Text('Cerrar Sesión',
+                          label: const Text('Log Out',
                               style: TextStyle(color: Colors.white)),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.black.withOpacity(0.4),

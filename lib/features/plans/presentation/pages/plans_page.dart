@@ -78,7 +78,7 @@ class _PlansPageState extends State<PlansPage> {
                 IconButton(
                   icon: const Icon(Icons.close, color: Colors.white),
                   onPressed: () => NavigatorService.goBack(),
-                  tooltip: 'Cerrar',
+                  tooltip: 'Close',
                 ),
               ],
             ),
@@ -105,7 +105,7 @@ class _PlansPageState extends State<PlansPage> {
                           children: [
                             CircularProgressIndicator(),
                             SizedBox(height: 16),
-                            Text('Procesando su solicitud...'),
+                            Text('Processing your request...'),
                           ],
                         ),
                       );
@@ -136,8 +136,8 @@ class _PlansPageState extends State<PlansPage> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              _buildToggleButton(context, false, "Mensual"),
-                              _buildToggleButton(context, true, "Anual"),
+                              _buildToggleButton(context, false, "Monthly"),
+                              _buildToggleButton(context, true, "Annual"),
                             ],
                           ),
                         ),
@@ -234,7 +234,7 @@ class _PlansPageState extends State<PlansPage> {
 
                             if (isCurrent) {
                               SnackbarHelper.showErrorSnackbar(
-                                  "Ya tienes este plan activo.");
+                                  "You already have this plan active.");
                               return;
                             }
 
@@ -246,10 +246,8 @@ class _PlansPageState extends State<PlansPage> {
                                 : selectedPlan.pricingOptions.where((option) {
                                     final type = option.type.toLowerCase();
                                     return _showAnnual
-                                        ? type.contains('anual') ||
-                                            type.contains('annual')
-                                        : type.contains('mensual') ||
-                                            type.contains('month');
+                                        ? type.contains('annual')
+                                        : type.contains('month');
                                   }).toList();
 
                             if (isFree) {
@@ -286,7 +284,7 @@ class _PlansPageState extends State<PlansPage> {
                             }
                           },
                     child: Text(
-                      "Actualizar ahora",
+                      "Update now",
                       style: TextStyle(
                         color: _isCurrentPlanSelected
                             ? Colors.white.withOpacity(0.5)
@@ -426,15 +424,20 @@ class PlanCard extends StatelessWidget {
           "Create up to ${plan.alertLimit} active alerts",
           style: TextStyle(color: Colors.white.withOpacity(0.9)),
         ),
-        const Text(
-          "Unlimited notifications",
-          style: TextStyle(color: Colors.white70),
-        ),
-        if (plan.name.toLowerCase() != "gratis")
+        if (plan.name.toLowerCase() != "hobby") ...[
+          const Text(
+            "Unlimited notifications",
+            style: TextStyle(color: Colors.white70),
+          ),
           const Text(
             "Unlock all premium features",
             style: TextStyle(color: Colors.white70),
           ),
+          const Text(
+            "No ads",
+            style: TextStyle(color: Colors.white70),
+          ),
+        ],
         const SizedBox(height: 16),
       ],
     );
@@ -474,7 +477,7 @@ class PlanCard extends StatelessWidget {
 
     if (isFree) {
       return const Text(
-        "Gratis",
+        "Free",
         style: TextStyle(
             fontSize: 16,
             color: Colors.cyanAccent,

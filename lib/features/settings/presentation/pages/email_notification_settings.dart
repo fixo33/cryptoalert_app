@@ -39,7 +39,7 @@ class _EmailNotificationSettingsState extends State<EmailNotificationSettings> {
           SnackbarHelper.showErrorSnackbar(state.message);
         }
         if (state is EmailNotificationSendSuccess) {
-          SnackbarHelper.showSuccessSnackbar('Email enviado');
+          SnackbarHelper.showSuccessSnackbar('Email sent');
         }
       },
       builder: (ctx, state) {
@@ -50,12 +50,12 @@ class _EmailNotificationSettingsState extends State<EmailNotificationSettings> {
             mainAxisSize:
                 MainAxisSize.min, // <-- añadido para evitar problemas con flex
             children: [
-              // Cabecera
+              // Header
               Row(
                 children: const [
                   Icon(Icons.email, size: 28, color: Color(0xFF18FFFF)),
                   SizedBox(width: 12),
-                  Text('Notificaciones Email',
+                  Text('Email Notifications',
                       style: TextStyle(
                           color: Colors.white,
                           fontSize: 20,
@@ -63,13 +63,13 @@ class _EmailNotificationSettingsState extends State<EmailNotificationSettings> {
                 ],
               ),
               const SizedBox(height: 16),
-              // Email actual
+              // Current Email
               Text(
-                'Email: ${currentUser.email ?? "No configurado"}',
+                'Email: ${currentUser.email ?? "Not configured"}',
                 style: const TextStyle(color: Colors.white70),
               ),
               const SizedBox(height: 24),
-              // Botón prueba
+              // Test Button
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
@@ -86,7 +86,7 @@ class _EmailNotificationSettingsState extends State<EmailNotificationSettings> {
                               strokeWidth: 2, color: Colors.white))
                       : const Icon(Icons.send, color: Colors.white),
                   label: Text(
-                    'Enviar Email de Prueba',
+                    'Send Test Email',
                     style: labelStyle,
                   ),
                   style: ElevatedButton.styleFrom(
@@ -100,7 +100,7 @@ class _EmailNotificationSettingsState extends State<EmailNotificationSettings> {
               ),
               const SizedBox(height: 12),
               Text(
-                hasEmail ? 'Configurado' : 'No configurado',
+                hasEmail ? 'Configured' : 'Not configured',
                 style: TextStyle(
                   color: hasEmail ? Colors.greenAccent : Colors.redAccent,
                   fontWeight: FontWeight.bold,

@@ -55,7 +55,7 @@ class _BrokerDropdownState extends State<BrokerDropdown> {
                 searchFieldProps: TextFieldProps(
                   style: const TextStyle(color: Colors.white),
                   decoration: const InputDecoration(
-                    hintText: "Buscar par",
+                    hintText: "Search exchange",
                     hintStyle: TextStyle(color: Colors.white54),
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.only(left: 8, top: 8),
@@ -95,7 +95,7 @@ class _BrokerDropdownState extends State<BrokerDropdown> {
                 searchFieldProps: TextFieldProps(
                   style: const TextStyle(color: Colors.white),
                   decoration: const InputDecoration(
-                    hintText: "Buscar exchange",
+                    hintText: "Search exchange",
                     hintStyle: TextStyle(color: Colors.white54),
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.only(left: 8, top: 8),
@@ -113,7 +113,7 @@ class _BrokerDropdownState extends State<BrokerDropdown> {
   Widget _customDropDown(
       BuildContext context, BrokerSelectOptionWithImageDto? item) {
     if (item == null) {
-      return const Text("Selecciona un broker",
+      return const Text("Select a broker",
           style: TextStyle(color: Colors.white));
     }
     return Row(

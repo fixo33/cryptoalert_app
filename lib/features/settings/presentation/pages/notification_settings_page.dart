@@ -55,7 +55,7 @@ class NotificationSettingsPage extends StatelessWidget {
                           backgroundColor: Colors.transparent,
                           elevation: 0,
                           title: const Text(
-                            'Configuración de Notificaciones',
+                            'Notification Settings',
                             style: TextStyle(color: Colors.white),
                           ),
                           centerTitle: false,

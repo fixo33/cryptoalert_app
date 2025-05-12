@@ -1,3 +1,5 @@
+import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
+
 const Map<String, Map<String, String>> notificationTemplatesEn = {
   'price': {
     'cross up':
@@ -49,6 +51,7 @@ String formatNotification({
   required String condition,
   required Map<String, String> params,
 }) {
+  if (alertType == AlertType.VOLUME.key) condition = 'default';
   final typeTemplates = notificationTemplatesEn[alertType.toLowerCase()];
   if (typeTemplates == null) return '';
   final template = typeTemplates[condition.toLowerCase()] ?? '';

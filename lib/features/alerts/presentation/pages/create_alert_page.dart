@@ -96,8 +96,8 @@ class CreateAlertPageState extends State<CreateAlertPage>
                 SnackbarHelper.showErrorSnackbar(state.message);
               } else if (state is AlertCreated || state is AlertUpdated) {
                 SnackbarHelper.showSuccessSnackbar(state is AlertCreated
-                    ? 'Alerta creada exitosamente'
-                    : 'Alerta actualizada exitosamente');
+                    ? 'Alert created successfully'
+                    : 'Alert updated successfully');
                 NavigatorService.pushReplacementNamed(Routes.main);
               }
             },
@@ -109,7 +109,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
             appBar: AppBar(
               backgroundColor: Colors.transparent,
               title: const Text(
-                'Crear Alerta',
+                'Create Alert',
                 style: TextStyle(color: Colors.white),
               ),
               automaticallyImplyLeading: false,
@@ -133,7 +133,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
                       selector: (state) => state.selectedNotifications,
                       builder: (context, notifications) {
                         return Tab(
-                            text: 'Notificaciones (${notifications.length})');
+                            text: 'Notifications (${notifications.length})');
                       }),
                 ],
               ),
@@ -181,7 +181,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFF616161),
                                 ),
-                                child: const Text('Cancelar',
+                                child: const Text('Cancel',
                                     style: TextStyle(color: Colors.white)),
                               ),
                               const SizedBox(width: 8),
@@ -196,7 +196,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
                                   ),
                                   child: state is AlertSavingLoading
                                       ? const CircularProgressIndicator()
-                                      : const Text('Guardar',
+                                      : const Text('Save',
                                           style:
                                               TextStyle(color: Colors.white)),
                                 );
@@ -232,18 +232,18 @@ class CreateAlertPageState extends State<CreateAlertPage>
               ),
             ),
             title: const Text(
-              '¿Eliminar alerta?',
+              'Delete alert?',
               style: TextStyle(color: Colors.white),
             ),
             content: const Text(
-              '¿Estás seguro de que deseas eliminar esta alerta? Esta acción no se puede deshacer.',
+              'Are you sure you want to delete this alert? This action cannot be undone.',
               style: TextStyle(color: Colors.white70),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(),
                 child: const Text(
-                  'Cancelar',
+                  'Cancel',
                   style: TextStyle(color: Colors.white70),
                 ),
               ),
@@ -256,7 +256,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
                   backgroundColor: Colors.red.shade900.withOpacity(0.3),
                 ),
                 child: const Text(
-                  'Eliminar',
+                  'Delete',
                   style: TextStyle(color: Colors.red),
                 ),
               ),

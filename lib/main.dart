@@ -221,7 +221,7 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
                 );
               });
             },
-            tooltip: 'Crear Alerta',
+            tooltip: 'Create Alert',
             child: Iconify(
               MaterialSymbols.alarm_add_outline_rounded,
               color: Colors.white,

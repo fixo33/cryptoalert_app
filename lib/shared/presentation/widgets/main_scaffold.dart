@@ -98,7 +98,7 @@ class MainScaffold extends StatelessWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'Has alcanzado el límite de alertas (${state.status.alertsUsed}/${state.status.alertLimit})',
+                              'You have reached the alert limit (${state.status.alertsUsed}/${state.status.alertLimit})',
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 13,
@@ -122,7 +122,7 @@ class MainScaffold extends StatelessWidget {
                               ),
                             ),
                             child: const Text(
-                              'Actualizar',
+                              'Upgrade',
                               style: TextStyle(
                                 color: Colors.cyanAccent,
                                 fontWeight: FontWeight.w600,

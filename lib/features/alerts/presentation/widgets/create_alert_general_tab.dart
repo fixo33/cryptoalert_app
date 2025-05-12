@@ -71,7 +71,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
       selector: (state) => state.persistent,
       builder: (context, persistent) {
         return SwitchListTile(
-          title: const Text('Alerta persistente',
+          title: const Text('Persistent alert',
               style: TextStyle(color: Colors.white)),
           value: persistent,
           onChanged: (value) {
@@ -133,7 +133,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Símbolos', style: TextStyle(color: Colors.white)),
+        const Text('Symbols', style: TextStyle(color: Colors.white)),
         const SizedBox(height: 5),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -204,7 +204,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Tipo', style: TextStyle(color: Colors.white)),
+        const Text('Condition', style: TextStyle(color: Colors.white)),
         const SizedBox(height: 5),
         CustomDropdownButtonFormField<AlertType>(
           decoration: dropdownDecoration,
@@ -238,12 +238,12 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Periodos',
+                      const Text('Periods',
                           style: TextStyle(color: Colors.white)),
                       const SizedBox(height: 5),
                       CustomTextField(
                         controller: controller ?? TextEditingController(),
-                        hintText: 'Ingrese los periodos',
+                        hintText: 'Enter periods',
                       ),
                     ],
                   ),
@@ -350,7 +350,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           ),
         ),
         const SizedBox(width: 10),
-        const Text('% en', style: TextStyle(color: Colors.white)),
+        const Text('% in', style: TextStyle(color: Colors.white)),
         const SizedBox(width: 10),
         Expanded(
           child: BlocSelector<AlertFormBloc, AlertFormState,
@@ -365,7 +365,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           ),
         ),
         const SizedBox(width: 10),
-        const Text('barra', style: TextStyle(color: Colors.white)),
+        const Text('bar', style: TextStyle(color: Colors.white)),
       ],
     );
   }
@@ -376,7 +376,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
         builder: (context, controller) {
           return CustomTextField(
             controller: controller ?? TextEditingController(),
-            hintText: 'Ingrese el valor',
+            hintText: 'Enter value',
           );
         });
   }
@@ -388,13 +388,13 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Activación', style: TextStyle(color: Colors.white)),
+              const Text('Activation', style: TextStyle(color: Colors.white)),
               const SizedBox(height: 5),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   ChoiceChip(
-                    label: const Text('Sólo una vez',
+                    label: const Text('Only once',
                         style: TextStyle(color: Colors.white)),
                     selected: selectedActivation == 'Once',
                     onSelected: selectedType == AlertType.PRICE
@@ -411,7 +411,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                   ),
                   if (selectedType != AlertType.PRICE)
                     ChoiceChip(
-                      label: const Text('Todo el tiempo',
+                      label: const Text('All the time',
                           style: TextStyle(color: Colors.white)),
                       selected: selectedActivation == 'CloseBar',
                       onSelected: (bool selected) {

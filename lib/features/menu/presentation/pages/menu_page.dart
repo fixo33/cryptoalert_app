@@ -55,11 +55,11 @@ class MenuPage extends StatelessWidget {
                         text: 'Pricing',
                         onTap: () => NavigatorService.pushNamed(Routes.plans),
                       ),
-                      _MenuItem(
-                        icon: Icons.help_outline,
-                        text: 'FAQ',
-                        onTap: null, // Añadir funcionalidad si es necesario
-                      ),
+                      // _MenuItem(
+                      //   icon: Icons.help_outline,
+                      //   text: 'FAQ',
+                      //   onTap: null, // Añadir funcionalidad si es necesario
+                      // ),
                       _MenuItem(
                         icon: Icons.mail_outline,
                         text: 'Contact Us',
