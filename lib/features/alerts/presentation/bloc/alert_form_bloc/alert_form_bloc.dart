@@ -32,8 +32,8 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
   void _onInitialize(AlertInitialEvent event, Emitter<AlertFormState> emit) {
     if (state is AlertFormInitial) {
       emit(state.copyWith(
-        selectedBroker: 'binance_Futures',
-        selectedSymbol: 'BTCUSDT',
+        selectedBroker: 'binance_Spot',
+        selectedSymbol: 'BTC-USDT',
         selectedType: AlertType.PRICE,
         selectedVolume: '5x',
         selectedActivation: 'Once',

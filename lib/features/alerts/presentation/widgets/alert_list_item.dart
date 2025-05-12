@@ -182,7 +182,8 @@ class AlertListItem extends StatelessWidget {
                             width: 22, height: 22, color: Colors.grey),
                       ),
                       const SizedBox(width: 8),
-                      Text(alertDetails.symbol, style: subtitleStyle),
+                      Text(alertDetails.symbol.replaceAll('-', ''),
+                          style: subtitleStyle),
                       buildDot(),
                       if (typesShowInterval.contains(alertDetails.type) &&
                           alertDetails.interval.isNotEmpty) ...[

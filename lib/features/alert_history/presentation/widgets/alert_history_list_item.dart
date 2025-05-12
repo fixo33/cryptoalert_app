@@ -90,7 +90,9 @@ class AlertHistoryListItem extends StatelessWidget {
                         },
                       ),
                       const SizedBox(width: 8),
-                      Text(combinedData['symbol'] as String,
+                      Text(
+                          (combinedData['symbol'] as String)
+                              .replaceAll('-', ''),
                           style: subtitleStyle),
                       buildDot(),
                       if (combinedData['interval'] != null &&

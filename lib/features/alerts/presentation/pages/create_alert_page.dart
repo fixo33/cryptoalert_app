@@ -16,6 +16,7 @@ import '../widgets/create_alert_general_tab.dart';
 import '../widgets/create_alert_notifications_tab.dart';
 import 'package:tradevigil/features/alerts/domain/models/alert.dart';
 import 'package:tradevigil/core/utils/snackbar_helper.dart';
+import 'dart:ui';
 
 class CreateAlertPage extends StatefulWidget {
   final Alert? alert;
@@ -32,7 +33,7 @@ class CreateAlertPage extends StatefulWidget {
         ),
         BlocProvider<PairSelectOptionsCubit>(
           create: (context) => sl<PairSelectOptionsCubit>()
-            ..loadPairs('binance_Futures'), // o el broker por defecto
+            ..loadPairs('binance_Spot'), // o el broker por defecto
         ),
         BlocProvider<AlertFormBloc>(
           create: (context) {
@@ -57,10 +58,6 @@ class CreateAlertPageState extends State<CreateAlertPage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   int notificationCount = 0;
-  // Obtener la lista filtrada de AlertConditionType
-
-  // final GlobalKey<_CreateAlertGeneralTabState> generalTabKey = GlobalKey();
-  // final GlobalKey<_CreateAlertNotificationsTabState> notificationsTabKey = GlobalKey();
 
   void updateNotificationCount(int count) {
     setState(() {
@@ -72,8 +69,6 @@ class CreateAlertPageState extends State<CreateAlertPage>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
-    // context.read<BrokerSelectOptionsCubit>().loadBrokers();
-    // context.read<PairSelectOptionsCubit>().loadPairs('');
   }
 
   @override
@@ -167,18 +162,22 @@ class CreateAlertPageState extends State<CreateAlertPage>
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          ElevatedButton(
-                            onPressed: () {},
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFF44336),
+                          if (widget.alert != null)
+                            ElevatedButton(
+                              onPressed: _showDeleteConfirmationDialog,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFFF44336),
+                              ),
+                              child:
+                                  const Icon(Icons.delete, color: Colors.white),
                             ),
-                            child:
-                                const Icon(Icons.delete, color: Colors.white),
-                          ),
+                          if (widget.alert == null) const SizedBox.shrink(),
                           Row(
                             children: [
                               ElevatedButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: const Color(0xFF616161),
                                 ),
@@ -217,6 +216,57 @@ class CreateAlertPageState extends State<CreateAlertPage>
     );
   }
 
+  Future<void> _showDeleteConfirmationDialog() async {
+    return showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+          child: AlertDialog(
+            backgroundColor: Colors.black87,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(
+                color: Colors.red.shade900,
+                width: 1,
+              ),
+            ),
+            title: const Text(
+              '¿Eliminar alerta?',
+              style: TextStyle(color: Colors.white),
+            ),
+            content: const Text(
+              '¿Estás seguro de que deseas eliminar esta alerta? Esta acción no se puede deshacer.',
+              style: TextStyle(color: Colors.white70),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text(
+                  'Cancelar',
+                  style: TextStyle(color: Colors.white70),
+                ),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  _onDelete();
+                },
+                style: TextButton.styleFrom(
+                  backgroundColor: Colors.red.shade900.withOpacity(0.3),
+                ),
+                child: const Text(
+                  'Eliminar',
+                  style: TextStyle(color: Colors.red),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   _onSave() {
     final authState = context.read<AuthBloc>().state;
     if (authState is Unauthenticated) {
@@ -224,14 +274,11 @@ class CreateAlertPageState extends State<CreateAlertPage>
       return;
     }
     sl<AdInterstitialManager>().showIfAllowed(context, onAdClosed: () {
-      // Acción a ejecutar después del anuncio, por ejemplo guardar la alerta.
-      // Emitir el evento para guardar y crear alerta
       context.read<AlertFormBloc>().add(SaveAlertFormEvent());
     });
   }
 
   _onDelete() {
-    // Emitir el evento para eliminar la alerta
     context.read<AlertFormBloc>().add(DeleteAlertEvent());
   }
 }
