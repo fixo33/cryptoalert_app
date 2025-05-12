@@ -263,7 +263,7 @@ class _AlertsPageState extends State<AlertsPage> {
                             alertType: a.alertType.key,
                             condition: a.alertCondition?.key ?? 'default',
                             params: {
-                              'symbol': a.symbol,
+                              'symbol': a.symbol.replaceAll('-', ''),
                               'conditionValue': a.conditionValue.toString(),
                               'changePercent': a.conditionValue.toString(),
                               'period': a.indicatorValue.toString(),

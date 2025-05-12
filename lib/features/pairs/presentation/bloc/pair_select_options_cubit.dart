@@ -54,7 +54,7 @@ class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
       _allPairs = [];
       _lastBroker = broker;
       _currentFilter = filter;
-      emit(PairSelectOptionsLoading());
+      if (!isClosed) emit(PairSelectOptionsLoading());
     }
 
     if (filter != null && filter.isNotEmpty) {
@@ -67,8 +67,10 @@ class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
       );
       final result = await searchPairsWithAssetImageUseCase(params);
       result.fold(
-        (failure) =>
-            emit(PairSelectOptionsError(_mapFailureToMessage(failure))),
+        (failure) => {
+          if (!isClosed)
+            emit(PairSelectOptionsError(_mapFailureToMessage(failure)))
+        },
         (pageData) {
           if (_page == 1) {
             _allPairs = pageData.data;
@@ -77,12 +79,14 @@ class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
           }
           _totalPages = pageData.totalPages;
           final hasReachedMax = _page >= _totalPages;
-          emit(PairSelectOptionsLoaded(
-            pairs: _allPairs,
-            currentPage: _page,
-            totalPages: _totalPages,
-            hasReachedMax: hasReachedMax,
-          ));
+          if (!isClosed) {
+            emit(PairSelectOptionsLoaded(
+              pairs: _allPairs,
+              currentPage: _page,
+              totalPages: _totalPages,
+              hasReachedMax: hasReachedMax,
+            ));
+          }
         },
       );
     } else {
@@ -96,8 +100,10 @@ class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
       );
       final result = await getPairsWithAssetImageUseCase(params);
       result.fold(
-        (failure) =>
-            emit(PairSelectOptionsError(_mapFailureToMessage(failure))),
+        (failure) => {
+          if (!isClosed)
+            emit(PairSelectOptionsError(_mapFailureToMessage(failure)))
+        },
         (pageData) {
           if (_page == 1) {
             _allPairs = pageData.data;
@@ -106,12 +112,14 @@ class PairSelectOptionsCubit extends Cubit<PairSelectOptionsState> {
           }
           _totalPages = pageData.totalPages;
           final hasReachedMax = _page >= _totalPages;
-          emit(PairSelectOptionsLoaded(
-            pairs: _allPairs,
-            currentPage: _page,
-            totalPages: _totalPages,
-            hasReachedMax: hasReachedMax,
-          ));
+          if (!isClosed) {
+            emit(PairSelectOptionsLoaded(
+              pairs: _allPairs,
+              currentPage: _page,
+              totalPages: _totalPages,
+              hasReachedMax: hasReachedMax,
+            ));
+          }
         },
       );
     }

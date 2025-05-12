@@ -36,7 +36,7 @@ class AlertHistoryListItem extends StatelessWidget {
       condition: (combinedData['alertCondition'] as AlertConditionType?)?.key ??
           'default',
       params: {
-        'symbol': combinedData['symbol'] as String,
+        'symbol': combinedData['symbol'].replaceAll('-', '') as String,
         'conditionValue': (combinedData['conditionValue'] as double).toString(),
         'changePercent': (combinedData['conditionValue'] as double).toString(),
         'period':
