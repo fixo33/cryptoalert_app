@@ -61,8 +61,8 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
   }
 
   void _onScroll() {
-    if (_scrollController.position.atEdge &&
-        _scrollController.position.pixels != 0) {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 100) {
       final state = _alerthistoryBloc.state;
       if (state is AlertHistoryLoaded && !state.hasReachedMax) {
         _alerthistoryBloc.add(
@@ -167,7 +167,7 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
                     return ListView.builder(
                       controller: _scrollController,
                       physics: const AlwaysScrollableScrollPhysics(),
-                      itemCount: alerts.length,
+                      itemCount: alerts.length + 1,
                       itemBuilder: (context, index) {
                         if (index >= alerts.length) {
                           return state.hasReachedMax
