@@ -86,9 +86,9 @@ class _LoginPageState extends State<LoginPage> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: <Widget>[
-                              // Texto de Bienvenida con estilo futurista
+                              // Welcome Text with futuristic style
                               Text(
-                                'Bienvenido',
+                                'Welcome',
                                 style: Theme.of(context)
                                     .textTheme
                                     .headlineMedium
@@ -107,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
                               ),
                               const SizedBox(height: 24.0),
 
-                              // Campo de Email
+                              // Email Field
                               TextFormField(
                                 controller: _emailController,
                                 cursorColor: Colors.cyanAccent,
@@ -140,20 +140,20 @@ class _LoginPageState extends State<LoginPage> {
                                 style: const TextStyle(color: Colors.white),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Por favor ingresa tu email';
+                                    return 'Please enter your email';
                                   }
                                   return null;
                                 },
                               ),
                               const SizedBox(height: 16),
 
-                              // Campo de Contraseña
+                              // Password Field
                               TextFormField(
                                 controller: _passwordController,
                                 cursorColor: Colors.cyanAccent,
                                 obscureText: !_passwordVisible,
                                 decoration: InputDecoration(
-                                  labelText: 'Contraseña',
+                                  labelText: 'Password',
                                   labelStyle:
                                       const TextStyle(color: Colors.white70),
                                   prefixIcon: const Icon(
@@ -194,14 +194,14 @@ class _LoginPageState extends State<LoginPage> {
                                 style: const TextStyle(color: Colors.white),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Por favor ingresa tu contraseña';
+                                    return 'Please enter your password';
                                   }
                                   return null;
                                 },
                               ),
                               const SizedBox(height: 24),
 
-                              // Botón de Iniciar Sesión
+                              // Login Button
                               BlocListener<LoginBloc, LoginState>(
                                 listener: (context, state) {
                                   if (state is LoginFailure) {
@@ -209,7 +209,7 @@ class _LoginPageState extends State<LoginPage> {
                                         state.message);
                                   } else if (state is LoginSuccess) {
                                     SnackbarHelper.showSuccessSnackbar(
-                                        'Inicio de sesión exitoso');
+                                        'Login successful');
                                   }
                                 },
                                 child: BlocBuilder<LoginBloc, LoginState>(
@@ -245,7 +245,7 @@ class _LoginPageState extends State<LoginPage> {
                                                         Color>(Colors.white),
                                               )
                                             : const Text(
-                                                'Iniciar Sesión',
+                                                'Login',
                                                 style: TextStyle(
                                                   fontWeight: FontWeight.bold,
                                                   fontSize: 16,
@@ -259,7 +259,7 @@ class _LoginPageState extends State<LoginPage> {
 
                               const SizedBox(height: 16),
 
-                              // Links de "¿Olvidaste tu contraseña?" y "Registrarse"
+                              // Links for "Forgot your password?" and "Sign Up"
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -275,7 +275,7 @@ class _LoginPageState extends State<LoginPage> {
                                       );
                                     },
                                     child: const Text(
-                                      '¿Olvidaste tu contraseña?',
+                                      'Forgot your password?',
                                       style: TextStyle(color: Colors.white70),
                                     ),
                                   ),
@@ -290,7 +290,7 @@ class _LoginPageState extends State<LoginPage> {
                                       );
                                     },
                                     child: const Text(
-                                      'Registrarse',
+                                      'Sign Up',
                                       style: TextStyle(color: Colors.white70),
                                     ),
                                   ),
