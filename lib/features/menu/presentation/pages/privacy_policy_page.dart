@@ -19,9 +19,141 @@ class PrivacyPolicyPage extends StatelessWidget {
         ),
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
-          child: const Text(
-            '''1. Information We Collect\nWe collect your email address upon registration and app usage data to improve the service.\n\n2. Use of Information\nWe use your information to:\n- Manage your account and subscriptions.\n- Send alerts and notifications.\n- Improve and personalize the user experience.\n\n3. Data Sharing\nWe do not share your personal information with third parties, except as required by law or for essential service operation (e.g., notification providers).\n\n4. Security\nWe take reasonable measures to protect your information. However, no system is 100% secure.\n\n5. Your Rights\nYou may request access, correction, or deletion of your personal data by contacting us through the app.\n\n6. Cookies and Similar Technologies\nWe may use technologies to analyze app usage and improve the service.\n\n7. Changes to the Policy\nWe may update this policy. Relevant changes will be notified through the app.\n\n8. Contact\nFor privacy questions, contact us via the "Contact Us" section of the app.''',
-            style: TextStyle(fontSize: 16, color: Colors.white),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: const [
+              Text(
+                'Privacy Policy',
+                style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'Effective date: May 13, 2025',
+                style: TextStyle(fontSize: 16, color: Colors.white70),
+              ),
+              SizedBox(height: 24),
+              Text(
+                '1. Information We Collect',
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'We collect your email address when you register or use our service, as well as app and website usage data to improve the service.',
+                style: TextStyle(fontSize: 16, color: Colors.white),
+              ),
+              SizedBox(height: 24),
+              Text(
+                '2. Use of Information',
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'We use your information to:',
+                style: TextStyle(fontSize: 16, color: Colors.white),
+              ),
+              SizedBox(height: 8),
+              Padding(
+                padding: EdgeInsets.only(left: 16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('• Manage your account and subscriptions.',
+                        style: TextStyle(fontSize: 16, color: Colors.white)),
+                    Text('• Send alerts and notifications.',
+                        style: TextStyle(fontSize: 16, color: Colors.white)),
+                    Text('• Improve and personalize your experience.',
+                        style: TextStyle(fontSize: 16, color: Colors.white)),
+                  ],
+                ),
+              ),
+              SizedBox(height: 24),
+              Text(
+                '3. Data Sharing',
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'We do not share your personal information with third parties, except as required by law or for essential service operation (e.g., notification providers).',
+                style: TextStyle(fontSize: 16, color: Colors.white),
+              ),
+              SizedBox(height: 24),
+              Text(
+                '4. Security',
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'We take reasonable measures to protect your information. However, no system is 100% secure.',
+                style: TextStyle(fontSize: 16, color: Colors.white),
+              ),
+              SizedBox(height: 24),
+              Text(
+                '5. Your Rights',
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'You may request access, correction, or deletion of your personal data by contacting us at /support/delete-account or through our contact form.',
+                style: TextStyle(fontSize: 16, color: Colors.white),
+              ),
+              SizedBox(height: 24),
+              Text(
+                '6. Cookies and Similar Technologies',
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'We may use cookies or similar technologies to analyze usage and improve the service. You can control cookies through your browser settings.',
+                style: TextStyle(fontSize: 16, color: Colors.white),
+              ),
+              SizedBox(height: 24),
+              Text(
+                '7. Changes to the Policy',
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'We may update this policy. Relevant changes will be notified on this page or through the app/website.',
+                style: TextStyle(fontSize: 16, color: Colors.white),
+              ),
+              SizedBox(height: 24),
+              Text(
+                '8. Contact',
+                style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'For privacy questions, contact us our contact section.',
+                style: TextStyle(fontSize: 16, color: Colors.white),
+              ),
+            ],
           ),
         ),
       ),

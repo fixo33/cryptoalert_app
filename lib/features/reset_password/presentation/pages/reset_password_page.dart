@@ -1,4 +1,4 @@
-import 'dart:ui'; // Para el efecto de desenfoque
+import 'dart:ui'; // For the blur effect
 import 'package:flutter/material.dart';
 import 'package:tradevigil/features/auth/presentation/pages/login_page.dart';
 
@@ -15,10 +15,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Se omite AppBar para mantener la consistencia
+      // AppBar omitted to maintain consistency
       body: Container(
         decoration: const BoxDecoration(
-          // Gradiente futurista de fondo
+          // Futuristic background gradient
           gradient: LinearGradient(
             colors: [
               Color(0xFF0F0C29),
@@ -33,7 +33,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           child: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              // Uso de ClipRRect y BackdropFilter para el efecto de glassmorphism
+              // Using ClipRRect and BackdropFilter for glassmorphism effect
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: BackdropFilter(
@@ -51,7 +51,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        // Título de la pantalla
+                        // Screen title
                         Text(
                           'Reset Password',
                           style: Theme.of(context)
@@ -71,7 +71,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 24.0),
-                        // Campo de Email con estilo futurista
+                        // Futuristic styled Email field
                         TextFormField(
                           controller: _emailController,
                           cursorColor: Colors.cyanAccent,
@@ -103,10 +103,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                           style: const TextStyle(color: Colors.white),
                         ),
                         const SizedBox(height: 16.0),
-                        // Botón de resetear contraseña
+                        // Reset password button
                         ElevatedButton(
                           onPressed: () {
-                            // Implementa aquí la funcionalidad para restablecer la contraseña.
+                            // Implement the functionality to reset the password here.
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.cyanAccent.withOpacity(0.2),
@@ -132,7 +132,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                           ),
                         ),
                         const SizedBox(height: 16.0),
-                        // Acción para regresar al login
+                        // Action to return to login
                         Center(
                           child: TextButton(
                             onPressed: () {
@@ -144,7 +144,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                               );
                             },
                             child: const Text(
-                              'Volver al Login',
+                              'Back to Login',
                               style: TextStyle(
                                 color: Colors.white70,
                                 decoration: TextDecoration.underline,
