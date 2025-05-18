@@ -269,6 +269,7 @@ class _AlertsPageState extends State<AlertsPage> {
                               'period': a.indicatorValue.toString(),
                               'volumeMultiplier': a.volumeMultiplier.toString(),
                               'bars': a.conditionValue2.toString(),
+                              'interval': a.interval ?? '',
                             },
                           );
                           final details = AlertDetails(

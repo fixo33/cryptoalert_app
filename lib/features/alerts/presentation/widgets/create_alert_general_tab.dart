@@ -42,7 +42,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _buildAlertFormBody(selectedType),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
                     _buildAlertExplanation(state),
                   ],
                 ),
@@ -69,7 +69,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
             selector: (state) => state.indicatorValueController,
             builder: (context, idController) {
               print(
-                  'DEBUG: idController hash: \\${idController?.hashCode}, value: \\${idController?.text}');
+                  'DEBUG: idController hash: \\\\${idController?.hashCode}, value: \\\\${idController?.text}');
               return (selectedType == AlertType.EMA ||
                       selectedType == AlertType.RSI)
                   ? Padding(
@@ -77,8 +77,20 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Periods',
-                              style: TextStyle(color: Colors.white)),
+                          Row(
+                            children: [
+                              const Text('Periods',
+                                  style: TextStyle(color: Colors.white)),
+                              const SizedBox(width: 5),
+                              Tooltip(
+                                message: selectedType == AlertType.EMA
+                                    ? "EMA calculations are based on the closing price of each candle in the selected interval."
+                                    : "RSI calculations are based on the closing price of each candle in the selected interval.",
+                                child: Icon(Icons.info_outline,
+                                    color: Colors.white70, size: 18),
+                              ),
+                            ],
+                          ),
                           const SizedBox(height: 5),
                           CustomTextField(
                             controller: idController ?? TextEditingController(),
@@ -264,12 +276,16 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           onChanged: (value) {
             if (value != null) {
               // Resetear la condición al primer valor disponible para el tipo seleccionado
-              final availableConditions =
-                  alertTypeConditionMap[value] ?? AlertConditionType.values;
+              final availableConditions = (alertTypeConditionMap[value] ??
+                      AlertConditionType.values)
+                  .where((condition) => condition != AlertConditionType.DEFAULT)
+                  .toList();
               context.read<AlertFormBloc>().add(AlertTypeChangedEvent(value));
-              context
-                  .read<AlertFormBloc>()
-                  .add(ConditionChangedEvent(availableConditions.first));
+              if (availableConditions.isNotEmpty) {
+                context
+                    .read<AlertFormBloc>()
+                    .add(ConditionChangedEvent(availableConditions.first));
+              }
             }
           },
         ),
@@ -284,7 +300,9 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
     ];
 
     final List<AlertConditionType> availableConditions =
-        alertTypeConditionMap[selectedType] ?? AlertConditionType.values;
+        (alertTypeConditionMap[selectedType] ?? AlertConditionType.values)
+            .where((condition) => condition != AlertConditionType.DEFAULT)
+            .toList();
 
     if (selectedType == AlertType.VOLUME) {
       return BlocSelector<AlertFormBloc, AlertFormState, String?>(
@@ -403,7 +421,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           ),
         ),
         const SizedBox(width: 10),
-        const Text('bar', style: TextStyle(color: Colors.white)),
+        const Text('bars', style: TextStyle(color: Colors.white)),
       ],
     );
   }
@@ -514,6 +532,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
       'changePercent': value,
       'bars': value2,
       'volumeMultiplier': volume,
+      'interval': interval,
     };
     String template = formatActiveCondition(
       alertType: type.key,
@@ -525,7 +544,8 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           'Configure the alert parameters to see a detailed explanation.';
     }
     if (persistent) {
-      template += ' This alert is persistent.';
+      template +=
+          '. Persistent alert: fires once per minute when condition is met.';
     }
     return template;
   }

@@ -49,12 +49,12 @@ enum AlertConditionType {
   CROSS_DOWN,
   GREATER_THAN,
   LESS_THAN,
-  ENTERING_CHANNEL,
-  EXITING_CHANNEL,
-  UPWARD_MOVEMENT,
-  DOWNWARD_MOVEMENT,
-  UPWARD_PERCENTAGE_MOVEMENT,
-  PERCENTAGE_MOVEMENT,
+  // ENTERING_CHANNEL,
+  // EXITING_CHANNEL,
+  // UPWARD_MOVEMENT,
+  // DOWNWARD_MOVEMENT,
+  // UPWARD_PERCENTAGE_MOVEMENT,
+  // PERCENTAGE_MOVEMENT,
   PERCENTAGE_CHANGE,
   PERCENTAGE_GOES_UP,
   PERCENTAGE_GOES_DOWN,
@@ -72,18 +72,18 @@ extension AlertConditionTypeExtension on AlertConditionType {
         return 'greater than';
       case AlertConditionType.LESS_THAN:
         return 'less than';
-      case AlertConditionType.ENTERING_CHANNEL:
-        return 'entering channel';
-      case AlertConditionType.EXITING_CHANNEL:
-        return 'exiting channel';
-      case AlertConditionType.UPWARD_MOVEMENT:
-        return 'upward movement';
-      case AlertConditionType.DOWNWARD_MOVEMENT:
-        return 'downward movement';
-      case AlertConditionType.UPWARD_PERCENTAGE_MOVEMENT:
-        return 'upward percentage movement';
-      case AlertConditionType.PERCENTAGE_MOVEMENT:
-        return 'percentage movement';
+      // case AlertConditionType.ENTERING_CHANNEL:
+      //   return 'entering channel';
+      // case AlertConditionType.EXITING_CHANNEL:
+      //   return 'exiting channel';
+      // case AlertConditionType.UPWARD_MOVEMENT:
+      //   return 'upward movement';
+      // case AlertConditionType.DOWNWARD_MOVEMENT:
+      //   return 'downward movement';
+      // case AlertConditionType.UPWARD_PERCENTAGE_MOVEMENT:
+      //   return 'upward percentage movement';
+      // case AlertConditionType.PERCENTAGE_MOVEMENT:
+      //   return 'percentage movement';
       case AlertConditionType.PERCENTAGE_CHANGE:
         return 'percentage change';
       case AlertConditionType.PERCENTAGE_GOES_UP:
@@ -105,24 +105,24 @@ extension AlertConditionTypeExtension on AlertConditionType {
         return 'Greater than';
       case AlertConditionType.LESS_THAN:
         return 'Less than';
-      case AlertConditionType.ENTERING_CHANNEL:
-        return 'Entering channel';
-      case AlertConditionType.EXITING_CHANNEL:
-        return 'Exiting channel';
-      case AlertConditionType.UPWARD_MOVEMENT:
-        return 'Upward movement';
-      case AlertConditionType.DOWNWARD_MOVEMENT:
-        return 'Downward movement';
-      case AlertConditionType.UPWARD_PERCENTAGE_MOVEMENT:
-        return 'Upward percentage movement';
+      // case AlertConditionType.ENTERING_CHANNEL:
+      //   return 'Entering channel';
+      // case AlertConditionType.EXITING_CHANNEL:
+      //   return 'Exiting channel';
+      // case AlertConditionType.UPWARD_MOVEMENT:
+      //   return 'Upward movement';
+      // case AlertConditionType.DOWNWARD_MOVEMENT:
+      //   return 'Downward movement';
+      // case AlertConditionType.UPWARD_PERCENTAGE_MOVEMENT:
+      //   return 'Upward percentage movement';
       case AlertConditionType.PERCENTAGE_CHANGE:
         return 'Percentage change';
       case AlertConditionType.PERCENTAGE_GOES_UP:
         return 'Percentage goes up';
       case AlertConditionType.PERCENTAGE_GOES_DOWN:
         return 'Percentage goes down';
-      case AlertConditionType.PERCENTAGE_MOVEMENT:
-        return 'Percentage movement';
+      // case AlertConditionType.PERCENTAGE_MOVEMENT:
+      //   return 'Percentage movement';
       case AlertConditionType.DEFAULT:
         return 'Default';
     }

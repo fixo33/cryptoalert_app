@@ -13,37 +13,43 @@ const Map<String, Map<String, String>> activeTemplatesEn = {
   },
   'percentage': {
     'percentage change':
-        "Triggers if in {bars} bars {symbol} changes by {changePercent}%",
-    'percentage goes up': "Triggers if {symbol} increases by {changePercent}%",
-    'percentage goes down': "Triggers if {symbol} decreases by {changePercent}%"
+        "Triggers on the {interval} chart when {symbol} moves by at least {changePercent}% within {bars} bars",
+    'percentage goes up':
+        "Triggers on the {interval} chart when {symbol} rises by at least {changePercent}% within {bars} bars",
+    'percentage goes down':
+        "Triggers on the {interval} chart when {symbol} falls by at least {changePercent}% within {bars} bars"
   },
   'rsi': {
     'cross up':
-        "Triggers when {symbol}'s RSI rises above {conditionValue} over {period} periods",
+        "Triggers on the {interval} chart when the {period}-period RSI of {symbol} crosses above {conditionValue}",
     'cross down':
-        "Triggers when {symbol}'s RSI falls below {conditionValue} over {period} periods",
-    'greater than': "Triggers when {symbol}'s RSI exceeds {conditionValue}",
-    'less than': "Triggers when {symbol}'s RSI drops below {conditionValue}",
+        "Triggers on the {interval} chart when the {period}-period RSI of {symbol} crosses below {conditionValue}",
+    'greater than':
+        "Triggers on the {interval} chart when the {period}-period RSI of {symbol} is above {conditionValue}",
+    'less than':
+        "Triggers on the {interval} chart when the {period}-period RSI of {symbol} is below {conditionValue}",
     'upward movement':
-        "Triggers when {symbol}'s RSI increases by {delta} points",
+        "Triggers on the {interval} chart when the {period}-period RSI of {symbol} increases by {delta} points",
     'downward movement':
-        "Triggers when {symbol}'s RSI decreases by {delta} points"
+        "Triggers on the {interval} chart when the {period}-period RSI of {symbol} decreases by {delta} points"
   },
   'ema': {
     'cross up':
-        "Triggers when {symbol}'s price crosses above the EMA ({period} periods)",
+        "Triggers on the {interval} chart when the price of {symbol} crosses above its {period}-period EMA",
     'cross down':
-        "Triggers when {symbol}'s price crosses below the EMA ({period} periods)",
+        "Triggers on the {interval} chart when the price of {symbol} crosses below its {period}-period EMA",
     'greater than':
-        "Triggers when {symbol}'s price is above the EMA ({period} periods)",
+        "Triggers on the {interval} chart when the price of {symbol} is above its {period}-period EMA",
     'less than':
-        "Triggers when {symbol}'s price is below the EMA ({period} periods)",
-    'upward movement': "Triggers when {symbol}'s EMA rises by {delta}",
-    'downward movement': "Triggers when {symbol}'s EMA falls by {delta}"
+        "Triggers on the {interval} chart when the price of {symbol} is below its {period}-period EMA",
+    'upward movement':
+        "Triggers on the {interval} chart when {symbol}'s EMA rises by {delta}",
+    'downward movement':
+        "Triggers on the {interval} chart when {symbol}'s EMA falls by {delta}"
   },
   'volume': {
     'default':
-        "Triggers when {symbol}'s volume is {volumeMultiplier} times higher than the previous bar"
+        "Triggers on the {interval} chart when the volume of {symbol} is at least {volumeMultiplier} that of the previous period"
   }
 };
 
@@ -59,6 +65,7 @@ String formatActiveCondition({
   if (template.isEmpty) return '';
   var formatted = template;
   params.forEach((key, value) {
+    if (key == 'symbol') value = value.replaceAll('-', '/');
     formatted = formatted.replaceAll('{$key}', value);
   });
   return formatted;
