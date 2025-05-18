@@ -27,6 +27,9 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
     on<PersistentChangedEvent>(_onPersistentChanged);
     on<SaveAlertFormEvent>(_onSaveAlert);
     on<ClearErrorMessageEvent>(_onClearErrorMessage);
+    on<ConditionValueChangedEvent>(_onConditionValueChanged);
+    on<ConditionValue2ChangedEvent>(_onConditionValue2Changed);
+    on<IndicatorValueChangedEvent>(_onIndicatorValueChanged);
   }
 
   void _onInitialize(AlertInitialEvent event, Emitter<AlertFormState> emit) {
@@ -58,7 +61,13 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
 
   void _onAlertTypeChanged(
       AlertTypeChangedEvent event, Emitter<AlertFormState> emit) {
-    emit(state.copyWith(selectedType: event.alertType));
+    state.indicatorValueController?.text = '';
+    state.conditionValueController?.text = '';
+    state.conditionValue2Controller?.text = '';
+    emit(state.copyWith(
+      selectedType: event.alertType,
+      inputVersion: state.inputVersion + 1, // Importante para la reconstrucción
+    ));
   }
 
   void _onVolumeChanged(
@@ -94,6 +103,18 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
   void _onLoadAlertToEdit(
       LoadAlertToEditEvent event, Emitter<AlertFormState> emit) {
     final alert = event.alert;
+    final conditionValueController =
+        TextEditingController(text: alert.conditionValue?.toString() ?? '');
+    final conditionValue2Controller =
+        TextEditingController(text: alert.conditionValue2?.toString() ?? '');
+    final indicatorValueController =
+        TextEditingController(text: alert.indicatorValue?.toString() ?? '');
+    print(
+        'DEBUG: conditionValueController hash: \\${conditionValueController.hashCode}, value: \\${conditionValueController.text}');
+    print(
+        'DEBUG: indicatorValueController hash: \\${indicatorValueController.hashCode}, value: \\${indicatorValueController.text}');
+    print(
+        'DEBUG: conditionValue2Controller hash: \\${conditionValue2Controller.hashCode}, value: \\${conditionValue2Controller.text}');
     emit(state.copyWith(
       editingAlertId: alert.id,
       selectedBroker: alert.brokerName,
@@ -102,12 +123,9 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       selectedNotifications: alert.notifications,
       selectedInterval: alert.interval,
       selectedVolume: alert.volumeMultiplier,
-      conditionValueController:
-          TextEditingController(text: alert.conditionValue?.toString() ?? ''),
-      conditionValue2Controller:
-          TextEditingController(text: alert.conditionValue2?.toString() ?? ''),
-      indicatorValueController:
-          TextEditingController(text: alert.indicatorValue?.toString() ?? ''),
+      conditionValueController: conditionValueController,
+      conditionValue2Controller: conditionValue2Controller,
+      indicatorValueController: indicatorValueController,
       selectedCondition: alert.alertCondition,
       persistent: alert.persistent,
     ));
@@ -202,8 +220,30 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
     emit(state.copyWith(errorMessage: ''));
   }
 
+  void _onConditionValueChanged(
+      ConditionValueChangedEvent event, Emitter<AlertFormState> emit) {
+    state.conditionValueController?.text = event.conditionValue;
+    emit(state.copyWith(inputVersion: state.inputVersion + 1));
+  }
+
+  void _onConditionValue2Changed(
+      ConditionValue2ChangedEvent event, Emitter<AlertFormState> emit) {
+    state.conditionValue2Controller?.text = event.conditionvalue2;
+    emit(state.copyWith(inputVersion: state.inputVersion + 1));
+  }
+
+  void _onIndicatorValueChanged(
+      IndicatorValueChangedEvent event, Emitter<AlertFormState> emit) {
+    state.indicatorValueController?.text = event.indicatorValue;
+    emit(state.copyWith(inputVersion: state.inputVersion + 1));
+  }
+
   @override
   Future<void> close() async {
+    // Realiza dispose de los controladores de texto para evitar fugas de memoria.
+    state.indicatorValueController?.dispose();
+    state.conditionValueController?.dispose();
+    state.conditionValue2Controller?.dispose();
     return super.close();
   }
 }

@@ -108,9 +108,9 @@ class CreateAlertPageState extends State<CreateAlertPage>
             backgroundColor: Colors.transparent,
             appBar: AppBar(
               backgroundColor: Colors.transparent,
-              title: const Text(
-                'Create Alert',
-                style: TextStyle(color: Colors.white),
+              title: Text(
+                widget.alert != null ? 'Edit alert' : 'Create alert',
+                style: const TextStyle(color: Colors.white),
               ),
               automaticallyImplyLeading: false,
               actions: [
@@ -133,7 +133,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
                       selector: (state) => state.selectedNotifications,
                       builder: (context, notifications) {
                         return Tab(
-                            text: 'Notifications (${notifications.length})');
+                            text: 'Notificaciones (${notifications.length})');
                       }),
                 ],
               ),

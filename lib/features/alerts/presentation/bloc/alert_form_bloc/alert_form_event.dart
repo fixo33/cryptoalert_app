@@ -63,6 +63,30 @@ class ActivationChangedEvent extends AlertFormEvent {
   List<Object> get props => [activation];
 }
 
+class ConditionValueChangedEvent extends AlertFormEvent {
+  final String conditionValue;
+  const ConditionValueChangedEvent(this.conditionValue);
+
+  @override
+  List<Object> get props => [conditionValue];
+}
+
+class ConditionValue2ChangedEvent extends AlertFormEvent {
+  final String conditionvalue2;
+  const ConditionValue2ChangedEvent(this.conditionvalue2);
+
+  @override
+  List<Object> get props => [conditionvalue2];
+}
+
+class IndicatorValueChangedEvent extends AlertFormEvent {
+  final String indicatorValue;
+  const IndicatorValueChangedEvent(this.indicatorValue);
+
+  @override
+  List<Object> get props => [indicatorValue];
+}
+
 // Evento para cambiar el intervalo seleccionado
 class IntervalChangedEvent extends AlertFormEvent {
   final String interval;

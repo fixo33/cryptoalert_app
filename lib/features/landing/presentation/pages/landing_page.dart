@@ -80,7 +80,7 @@ class _LandingPageState extends State<LandingPage>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Crypto Alert',
+                              'TradeVigil',
                               style: Theme.of(context)
                                   .textTheme
                                   .headlineLarge
@@ -98,7 +98,7 @@ class _LandingPageState extends State<LandingPage>
                             ),
                             const SizedBox(height: 12),
                             const Text(
-                              'Recibe alertas personalizadas de criptomonedas al instante.',
+                              'Receive instant personalized cryptocurrency alerts.',
                               style: TextStyle(
                                 color: Colors.white70,
                                 fontSize: 16,
@@ -120,7 +120,7 @@ class _LandingPageState extends State<LandingPage>
                                       ),
                                     ),
                                     child: const Text(
-                                      'Iniciar sesión',
+                                      'Log In',
                                       style: TextStyle(
                                           color: Colors.black, fontSize: 16),
                                     ),
@@ -141,7 +141,7 @@ class _LandingPageState extends State<LandingPage>
                                       ),
                                     ),
                                     child: const Text(
-                                      'Regístrate',
+                                      'Sign Up',
                                       style: TextStyle(
                                           color: Color(0xFF18FFFF),
                                           fontSize: 16),
@@ -165,24 +165,24 @@ class _LandingPageState extends State<LandingPage>
                     children: [
                       _featureItem(
                         icon: Icons.attach_money,
-                        title: 'Alertas por Precio',
+                        title: 'Price Alerts',
                         desc:
-                            'Recibe notificaciones cuando alcance el precio que deseas.',
+                            'Receive notifications when you reach the price you want.',
                       ),
                       _featureItem(
                         icon: Icons.percent,
-                        title: 'Alertas por %',
-                        desc: 'Sé el primero en cambios significativos.',
+                        title: 'Percentage Alerts',
+                        desc: 'Be the first to know about significant changes.',
                       ),
                       _featureItem(
                         icon: Icons.show_chart,
-                        title: 'Alertas EMA',
-                        desc: 'Basadas en medias móviles exponenciales.',
+                        title: 'EMA Alerts',
+                        desc: 'Based on exponential moving averages.',
                       ),
                       _featureItem(
                         icon: Icons.bar_chart,
-                        title: 'Alertas por Volumen',
-                        desc: 'Detecta movimientos en el mercado.',
+                        title: 'Volume Alerts',
+                        desc: 'Detect market movements.',
                       ),
                     ],
                   ),

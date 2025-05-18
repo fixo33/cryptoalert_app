@@ -6,6 +6,7 @@ class CustomTextField extends StatelessWidget {
   final String? hintText;
   final String? labelText;
   final String? Function(String?)? validator;
+  final Function(String)? onChanged;
 
   const CustomTextField({
     required this.controller,
@@ -13,6 +14,7 @@ class CustomTextField extends StatelessWidget {
     this.validator,
     this.labelText,
     super.key,
+    this.onChanged,
   });
 
   @override
@@ -28,6 +30,7 @@ class CustomTextField extends StatelessWidget {
         ),
         validator: validator,
         style: dropdownTextStyle,
+        onChanged: onChanged,
       ),
     );
   }

@@ -9,6 +9,7 @@ import 'package:tradevigil/features/pairs/presentation/widgets/pair_dropdown.dar
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
+import 'package:tradevigil/features/alerts/domain/constants/active_alert_templates.dart';
 
 class CreateAlertGeneralTab extends StatefulWidget {
   const CreateAlertGeneralTab({super.key});
@@ -40,21 +41,9 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildSymbolsSection(selectedType),
-                    const SizedBox(height: 20),
-                    _buildAlertTypeSection(selectedType),
-                    const SizedBox(height: 20),
-                    _buildConditionSection(selectedType),
-                    const SizedBox(height: 20),
-                    if (selectedType == AlertType.PERCENTAGE)
-                      _buildPercentageInputSection(),
-                    if (selectedType != AlertType.PERCENTAGE &&
-                        selectedType != AlertType.EMA &&
-                        selectedType != AlertType.VOLUME)
-                      _buildDefaultInputField(),
-                    const SizedBox(height: 20),
-                    _buildPersistentSection(),
-                    // _buildActivationSection(selectedType),
+                    _buildAlertFormBody(selectedType),
+                    const SizedBox(height: 24),
+                    _buildAlertExplanation(state),
                   ],
                 ),
               ),
@@ -63,6 +52,61 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           ],
         );
       },
+    );
+  }
+
+  Widget _buildAlertFormBody(AlertType? selectedType) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildSymbolsSection(selectedType),
+        const SizedBox(height: 20),
+        _buildAlertTypeSection(selectedType),
+        const SizedBox(height: 20),
+        _buildConditionSection(selectedType),
+        const SizedBox(height: 20),
+        BlocSelector<AlertFormBloc, AlertFormState, TextEditingController?>(
+            selector: (state) => state.indicatorValueController,
+            builder: (context, idController) {
+              print(
+                  'DEBUG: idController hash: \\${idController?.hashCode}, value: \\${idController?.text}');
+              return (selectedType == AlertType.EMA ||
+                      selectedType == AlertType.RSI)
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Periods',
+                              style: TextStyle(color: Colors.white)),
+                          const SizedBox(height: 5),
+                          CustomTextField(
+                            controller: idController ?? TextEditingController(),
+                            hintText: 'Enter periods',
+                            onChanged: (value) {
+                              context.read<AlertFormBloc>().add(
+                                    IndicatorValueChangedEvent(
+                                      value,
+                                    ),
+                                  );
+                            },
+                          ),
+                          const SizedBox(height: 20),
+                        ],
+                      ),
+                    )
+                  : const SizedBox.shrink();
+            }),
+        if (selectedType == AlertType.PERCENTAGE)
+          _buildPercentageInputSection(),
+        if (selectedType != AlertType.PERCENTAGE &&
+            selectedType != AlertType.EMA &&
+            selectedType != AlertType.VOLUME)
+          _buildDefaultInputField(),
+        const SizedBox(height: 20),
+        _buildPersistentSection(),
+        // _buildActivationSection(selectedType),
+      ],
     );
   }
 
@@ -229,26 +273,6 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
             }
           },
         ),
-        if (selectedType == AlertType.EMA || selectedType == AlertType.RSI)
-          BlocSelector<AlertFormBloc, AlertFormState, TextEditingController?>(
-              selector: (state) => state.indicatorValueController,
-              builder: (context, controller) {
-                return Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('Periods',
-                          style: TextStyle(color: Colors.white)),
-                      const SizedBox(height: 5),
-                      CustomTextField(
-                        controller: controller ?? TextEditingController(),
-                        hintText: 'Enter periods',
-                      ),
-                    ],
-                  ),
-                );
-              }),
       ],
     );
   }
@@ -345,6 +369,13 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
               return CustomTextField(
                 controller: controller ?? TextEditingController(),
                 hintText: '1.00',
+                onChanged: (value) {
+                  context.read<AlertFormBloc>().add(
+                        ConditionValueChangedEvent(
+                          value,
+                        ),
+                      );
+                },
               );
             },
           ),
@@ -360,6 +391,13 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
               return CustomTextField(
                 controller: controller ?? TextEditingController(),
                 hintText: '1',
+                onChanged: (value) {
+                  context.read<AlertFormBloc>().add(
+                        ConditionValue2ChangedEvent(
+                          value,
+                        ),
+                      );
+                },
               );
             },
           ),
@@ -377,6 +415,13 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           return CustomTextField(
             controller: controller ?? TextEditingController(),
             hintText: 'Enter value',
+            onChanged: (value) {
+              context.read<AlertFormBloc>().add(
+                    ConditionValueChangedEvent(
+                      value,
+                    ),
+                  );
+            },
           );
         });
   }
@@ -429,6 +474,60 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
             ],
           );
         });
+  }
+
+  Widget _buildAlertExplanation(AlertFormState state) {
+    final message = _generateAlertExplanation(state);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(top: 8, bottom: 8),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.5),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
+      ),
+      child: Text(
+        message,
+        style: const TextStyle(color: Colors.white70, fontSize: 15),
+      ),
+    );
+  }
+
+  String _generateAlertExplanation(AlertFormState state) {
+    final type = state.selectedType;
+    final condition = state.selectedCondition;
+    final periods = state.indicatorValueController?.text ?? '';
+    final value = state.conditionValueController?.text ?? '';
+    final value2 = state.conditionValue2Controller?.text ?? '';
+    final persistent = state.persistent;
+    final interval = state.selectedInterval ?? '';
+    final symbol = state.selectedSymbol;
+    final volume = state.selectedVolume ?? '';
+    if (type == null || condition == null) {
+      return 'Configure the alert parameters to see a detailed explanation.';
+    }
+    final params = <String, String>{
+      'symbol': symbol,
+      'period': periods,
+      'conditionValue': value,
+      'changePercent': value,
+      'bars': value2,
+      'volumeMultiplier': volume,
+    };
+    String template = formatActiveCondition(
+      alertType: type.key,
+      condition: condition.key,
+      params: params,
+    );
+    if (template.isEmpty) {
+      template =
+          'Configure the alert parameters to see a detailed explanation.';
+    }
+    if (persistent) {
+      template += ' This alert is persistent.';
+    }
+    return template;
   }
 
   String getCurrentPrice(String symbol) {
