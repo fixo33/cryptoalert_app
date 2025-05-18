@@ -27,7 +27,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       } else {
         final authResponse = result.fold((l) => null, (r) => r)!;
         // Guarda el token de forma persistente
-        await sl<TokenRepository>().saveToken(authResponse.token);
+        await sl<TokenRepository>().saveToken(authResponse.token!);
         emit(LoginSuccess(authResponse: authResponse));
         sl<AuthBloc>().add(AuthLoggedIn(authResponse: authResponse));
         await SubscriptionStatusManager().refresh();

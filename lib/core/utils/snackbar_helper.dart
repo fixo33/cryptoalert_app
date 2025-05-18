@@ -17,7 +17,7 @@ class SnackbarHelper {
         margin: const EdgeInsets.all(16),
         duration: const Duration(seconds: 10),
         action: SnackBarAction(
-          label: 'Cerrar',
+          label: 'Close',
           textColor: Colors.white,
           onPressed: () {
             ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -42,7 +42,7 @@ class SnackbarHelper {
         margin: const EdgeInsets.all(16),
         duration: const Duration(seconds: 4),
         action: SnackBarAction(
-          label: 'Cerrar',
+          label: 'Close',
           textColor: Colors.white,
           onPressed: () {
             ScaffoldMessenger.of(context).hideCurrentSnackBar();

@@ -45,6 +45,8 @@ class _SignUpPageState extends State<SignUpPage> {
               if (state is SignupFailure) {
                 SnackbarHelper.showErrorSnackbar(state.message);
               } else if (state is SignupSuccess) {
+                SnackbarHelper.showSuccessSnackbar(
+                    "Registration successful! Please log in.");
                 // Acción al registrarse exitosamente
                 Navigator.pushReplacement(
                   context,
