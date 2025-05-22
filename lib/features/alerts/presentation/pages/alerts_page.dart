@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tradevigil/core/utils/number_format_utils.dart';
 import 'package:tradevigil/features/alerts/domain/constants/active_alert_templates.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/features/alerts/domain/models/alert.dart';
@@ -264,9 +265,11 @@ class _AlertsPageState extends State<AlertsPage> {
                             condition: a.alertCondition?.key ?? 'default',
                             params: {
                               'symbol': a.symbol.replaceAll('-', ''),
-                              'conditionValue': a.conditionValue.toString(),
-                              'changePercent': a.conditionValue.toString(),
-                              'period': a.indicatorValue.toString(),
+                              'conditionValue':
+                                  formatNumberHuman(a.conditionValue),
+                              'changePercent':
+                                  formatNumberHuman(a.conditionValue),
+                              'period': formatNumberHuman(a.indicatorValue),
                               'volumeMultiplier': a.volumeMultiplier.toString(),
                               'bars': a.conditionValue2.toString(),
                               'interval': a.interval ?? '',

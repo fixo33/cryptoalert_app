@@ -53,6 +53,10 @@ const Map<String, Map<String, String>> activeTemplatesEn = {
   }
 };
 
+// NOTA: Para mostrar los valores numéricos con separador de miles y decimales,
+// asegúrate de pasar los valores ya formateados en el parámetro 'params' usando formatNumberHuman.
+// Ejemplo: params['conditionValue'] = formatNumberHuman(valor);
+
 String formatActiveCondition({
   required String alertType,
   required String condition,

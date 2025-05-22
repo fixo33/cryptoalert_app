@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:tradevigil/core/styles/styles.dart';
 import 'package:tradevigil/features/alert_history/domain/extensions/alert_history_data_extension.dart';
+import 'package:tradevigil/core/utils/number_format_utils.dart';
 
 class AlertHistoryListItem extends StatelessWidget {
   final String title;
@@ -36,14 +37,16 @@ class AlertHistoryListItem extends StatelessWidget {
       condition: (combinedData['alertCondition'] as AlertConditionType?)?.key ??
           'default',
       params: {
-        'symbol': combinedData['symbol'].replaceAll('-', '') as String,
-        'conditionValue': (combinedData['conditionValue'] as double).toString(),
-        'changePercent': (combinedData['conditionValue'] as double).toString(),
+        'symbol': (combinedData['symbol'] as String).replaceAll('-', ''),
+        'conditionValue':
+            formatNumberHuman(combinedData['conditionValue'] as double),
+        'changePercent':
+            formatNumberHuman(combinedData['conditionValue'] as double),
         'period':
-            (combinedData['indicatorValue'] as double?)?.toString() ?? '0',
-        'volumeMultiplier':
-            (combinedData['volumeMultiplier'] as String?)?.toString() ?? '',
-        'bars': (combinedData['conditionValue2'] as double?)?.toString() ?? '0',
+            formatNumberHuman((combinedData['indicatorValue'] as double?) ?? 0),
+        'volumeMultiplier': (combinedData['volumeMultiplier'] as String?) ?? '',
+        'bars': formatNumberHuman(
+            (combinedData['conditionValue2'] as double?) ?? 0),
       },
     );
 

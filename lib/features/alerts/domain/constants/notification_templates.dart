@@ -51,6 +51,10 @@ String formatNotification({
   required String condition,
   required Map<String, String> params,
 }) {
+  // NOTA: Para mostrar los valores numéricos con separador de miles y decimales,
+  // asegúrate de pasar los valores ya formateados en el parámetro 'params' usando formatNumberHuman.
+  // Ejemplo: params['conditionValue'] = formatNumberHuman(valor);
+
   if (alertType == AlertType.VOLUME.key) condition = 'default';
   final typeTemplates = notificationTemplatesEn[alertType.toLowerCase()];
   if (typeTemplates == null) return '';

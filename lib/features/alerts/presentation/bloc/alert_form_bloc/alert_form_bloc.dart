@@ -145,6 +145,10 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       currentUser = authState.authResponse.user;
     }
 
+    // Limpiar separadores de miles antes de parsear
+    String clean(String? value) =>
+        value?.replaceAll(RegExp(r'[^0-9\.]'), '') ?? '0';
+
     var alert = Alert(
       id: currentState.editingAlertId,
       userId: currentUser.id!,
@@ -154,11 +158,11 @@ class AlertFormBloc extends Bloc<AlertFormEvent, AlertFormState> {
       symbol: currentState.selectedSymbol,
       alertCondition: currentState.selectedCondition,
       indicatorValue:
-          double.tryParse(currentState.indicatorValueController?.text ?? '0'),
+          double.tryParse(clean(currentState.indicatorValueController?.text)),
       conditionValue:
-          double.tryParse(currentState.conditionValueController?.text ?? '0'),
+          double.tryParse(clean(currentState.conditionValueController?.text)),
       conditionValue2:
-          double.tryParse(currentState.conditionValue2Controller?.text ?? '0'),
+          double.tryParse(clean(currentState.conditionValue2Controller?.text)),
       interval: currentState.selectedInterval,
       volumeMultiplier: currentState.selectedVolume,
       cooldown: null,

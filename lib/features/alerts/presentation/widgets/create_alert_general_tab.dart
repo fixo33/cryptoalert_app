@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
 import 'package:tradevigil/features/alerts/domain/constants/active_alert_templates.dart';
+import 'package:tradevigil/core/utils/number_format_utils.dart';
 
 class CreateAlertGeneralTab extends StatefulWidget {
   const CreateAlertGeneralTab({super.key});
@@ -95,6 +96,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
                           CustomTextField(
                             controller: idController ?? TextEditingController(),
                             hintText: 'Enter periods',
+                            onlyDecimal: true,
                             onChanged: (value) {
                               context.read<AlertFormBloc>().add(
                                     IndicatorValueChangedEvent(
@@ -387,6 +389,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
               return CustomTextField(
                 controller: controller ?? TextEditingController(),
                 hintText: '1.00',
+                onlyDecimal: true,
                 onChanged: (value) {
                   context.read<AlertFormBloc>().add(
                         ConditionValueChangedEvent(
@@ -409,6 +412,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
               return CustomTextField(
                 controller: controller ?? TextEditingController(),
                 hintText: '1',
+                onlyDecimal: true,
                 onChanged: (value) {
                   context.read<AlertFormBloc>().add(
                         ConditionValue2ChangedEvent(
@@ -433,6 +437,7 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
           return CustomTextField(
             controller: controller ?? TextEditingController(),
             hintText: 'Enter value',
+            onlyDecimal: true,
             onChanged: (value) {
               context.read<AlertFormBloc>().add(
                     ConditionValueChangedEvent(
@@ -525,12 +530,18 @@ class _CreateAlertGeneralTabState extends State<CreateAlertGeneralTab> {
     if (type == null || condition == null) {
       return 'Configure the alert parameters to see a detailed explanation.';
     }
+    // Formatear los valores numéricos
+    String formatInput(String v) {
+      final n = num.tryParse(v.replaceAll(RegExp(r'[^0-9\.]'), ''));
+      return n != null ? formatNumberHuman(n) : v;
+    }
+
     final params = <String, String>{
       'symbol': symbol,
-      'period': periods,
-      'conditionValue': value,
-      'changePercent': value,
-      'bars': value2,
+      'period': formatInput(periods),
+      'conditionValue': formatInput(value),
+      'changePercent': formatInput(value),
+      'bars': formatInput(value2),
       'volumeMultiplier': volume,
       'interval': interval,
     };
