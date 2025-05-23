@@ -8,6 +8,7 @@ import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/features/settings/presentation/bloc/email_notification/email_notification_bloc.dart';
 import 'package:tradevigil/features/settings/presentation/bloc/push_notification/push_notification_bloc.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
+import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
 import 'push_notification_settings.dart';
 import 'email_notification_settings.dart';
 
@@ -54,9 +55,8 @@ class NotificationSettingsPage extends StatelessWidget {
                         child: AppBar(
                           backgroundColor: Colors.transparent,
                           elevation: 0,
-                          title: const Text(
-                            'Notification Settings',
-                            style: TextStyle(color: Colors.white),
+                          title: const SectionTitle(
+                            text: 'Notification Settings',
                           ),
                           centerTitle: false,
                           leading: IconButton(

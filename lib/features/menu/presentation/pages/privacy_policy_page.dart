@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
+import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
 
 class PrivacyPolicyPage extends StatelessWidget {
   const PrivacyPolicyPage({Key? key}) : super(key: key);
@@ -10,9 +11,8 @@ class PrivacyPolicyPage extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: const Text(
-            'Privacy Policy',
-            style: TextStyle(color: Colors.white),
+          title: const SectionTitle(
+            text: 'Privacy Policy',
           ),
           backgroundColor: Colors.transparent,
           iconTheme: const IconThemeData(color: Colors.white),
@@ -22,18 +22,18 @@ class PrivacyPolicyPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: const [
-              Text(
-                'Privacy Policy',
-                style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white),
-              ),
-              SizedBox(height: 8),
-              Text(
-                'Effective date: May 13, 2025',
-                style: TextStyle(fontSize: 16, color: Colors.white70),
-              ),
+              // Text(
+              //   'Privacy Policy',
+              //   style: TextStyle(
+              //       fontSize: 24,
+              //       fontWeight: FontWeight.bold,
+              //       color: Colors.white),
+              // ),
+              // SizedBox(height: 8),
+              // Text(
+              //   'Effective date: May 13, 2025',
+              //   style: TextStyle(fontSize: 16, color: Colors.white70),
+              // ),
               SizedBox(height: 24),
               Text(
                 '1. Information We Collect',

@@ -83,16 +83,9 @@ class _SignUpPageState extends State<SignUpPage> {
                                   .textTheme
                                   .headlineMedium
                                   ?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                shadows: const [
-                                  Shadow(
-                                    blurRadius: 4.0,
-                                    color: Colors.blueAccent,
-                                    offset: Offset(1.0, 1.0),
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
                                   ),
-                                ],
-                              ),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 24.0),
@@ -149,7 +142,7 @@ class _SignUpPageState extends State<SignUpPage> {
                                     _passwordVisible
                                         ? Icons.visibility
                                         : Icons.visibility_off,
-                                    color: Colors.white70,
+                                    color: Colors.white30,
                                   ),
                                   onPressed: () {
                                     setState(() {

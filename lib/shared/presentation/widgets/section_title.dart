@@ -19,14 +19,14 @@ class SectionTitle extends StatelessWidget {
       style: Theme.of(context).textTheme.headlineSmall?.copyWith(
             color: color,
             fontWeight: FontWeight.bold,
-            shadows: shadows ??
-                const [
-                  Shadow(
-                    blurRadius: 4.0,
-                    color: Colors.blueAccent,
-                    offset: Offset(1.0, 1.0),
-                  ),
-                ],
+            // shadows: shadows ??
+            //     const [
+            //       Shadow(
+            //         blurRadius: 4.0,
+            //         color: Colors.blueAccent,
+            //         offset: Offset(1.0, 1.0),
+            //       ),
+            //     ],
           ),
     );
   }

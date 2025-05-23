@@ -50,3 +50,5 @@ app.*.map.json
 
 # Excepto el archivo environment.template.dart
 !lib/environments/environment.template.dart
+
+debug_symbols/

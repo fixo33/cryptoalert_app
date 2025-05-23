@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/plans/domain/model/plan.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
+import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
 
 class PlansPage extends StatefulWidget {
   const PlansPage({super.key});
@@ -74,7 +75,7 @@ class _PlansPageState extends State<PlansPage> {
             title: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Plans', style: TextStyle(color: Colors.white)),
+                const SectionTitle(text: 'Plans'),
                 IconButton(
                   icon: const Icon(Icons.close, color: Colors.white),
                   onPressed: () => NavigatorService.goBack(),

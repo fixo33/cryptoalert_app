@@ -79,22 +79,25 @@ class _LandingPageState extends State<LandingPage>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              'TradeVigil',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineLarge
-                                  ?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                shadows: const [
-                                  Shadow(
-                                    blurRadius: 4,
-                                    color: Color(0xFF18FFFF),
-                                    offset: Offset(1, 1),
-                                  ),
-                                ],
-                              ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Image.asset(
+                                  'assets/icon/icon.png', // Cambia la ruta si tu logo está en otro lugar
+                                  height: 60,
+                                  width: 60,
+                                ),
+                                Text(
+                                  'TradeVigil',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineLarge
+                                      ?.copyWith(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                ),
+                              ],
                             ),
                             const SizedBox(height: 12),
                             const Text(

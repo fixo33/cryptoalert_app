@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
+import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
 
 class TermsOfServicePage extends StatelessWidget {
   const TermsOfServicePage({Key? key}) : super(key: key);
@@ -10,9 +11,8 @@ class TermsOfServicePage extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
-          title: const Text(
-            'Terms of Service',
-            style: TextStyle(color: Colors.white),
+          title: const SectionTitle(
+            text: 'Terms of Service',
           ),
           backgroundColor: Colors.transparent,
           iconTheme: const IconThemeData(color: Colors.white),

@@ -58,16 +58,9 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                               .textTheme
                               .headlineMedium
                               ?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            shadows: const [
-                              Shadow(
-                                blurRadius: 4.0,
-                                color: Colors.blueAccent,
-                                offset: Offset(1.0, 1.0),
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
                               ),
-                            ],
-                          ),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 24.0),

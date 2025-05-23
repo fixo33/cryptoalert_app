@@ -11,6 +11,7 @@ import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_
 import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_state.dart';
 import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
+import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
 
 class AccountSettingsPage extends StatefulWidget {
   const AccountSettingsPage({super.key});
@@ -41,9 +42,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: const Text('Account Settings',
-              style: TextStyle(color: Colors.white)),
-          centerTitle: true,
+          title: const SectionTitle(text: 'Account Settings'),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back, color: Colors.white),
             onPressed: () => NavigatorService.goBack(),
