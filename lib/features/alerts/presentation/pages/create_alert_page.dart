@@ -12,6 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/brokers/presentation/bloc/broker_select_options_cubit.dart';
 import 'package:tradevigil/features/pairs/presentation/bloc/pair_select_options_cubit.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
+import 'package:tradevigil/shared/theme/app_colors.dart';
 import '../widgets/create_alert_general_tab.dart';
 import '../widgets/create_alert_notifications_tab.dart';
 import 'package:tradevigil/features/alerts/domain/models/alert.dart';
@@ -109,7 +110,7 @@ class CreateAlertPageState extends State<CreateAlertPage>
             appBar: AppBar(
               backgroundColor: Colors.transparent,
               title: Text(
-                widget.alert != null ? 'Edit alert' : 'Create alert',
+                widget.alert != null ? 'Edit Alert' : 'Create Alert',
                 style: const TextStyle(color: Colors.white),
               ),
               automaticallyImplyLeading: false,
@@ -122,6 +123,11 @@ class CreateAlertPageState extends State<CreateAlertPage>
                 ),
               ],
               bottom: TabBar(
+                labelColor:
+                    AppColors.cyanFocus, // Color del texto de la pestaña activa
+                unselectedLabelColor:
+                    Colors.grey, // Color del texto de la pestaña inactiva
+                indicatorColor: AppColors.cyanFocus, // Color del indicador
                 padding: const EdgeInsets.symmetric(horizontal: 30.0),
                 dividerHeight: 3.0,
                 indicatorSize: TabBarIndicatorSize.values[1],
@@ -133,7 +139,31 @@ class CreateAlertPageState extends State<CreateAlertPage>
                       selector: (state) => state.selectedNotifications,
                       builder: (context, notifications) {
                         return Tab(
-                            text: 'Notificaciones (${notifications.length})');
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Text(
+                                  'Notifications'), // Eliminado el estilo fijo
+                              const SizedBox(width: 6),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: AppColors.cyanOverlay,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Text(
+                                  '${notifications.length}',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
                       }),
                 ],
               ),

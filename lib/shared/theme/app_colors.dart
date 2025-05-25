@@ -9,4 +9,9 @@ class AppColors {
     Colors.white.withOpacity(0.10),
     primary,
   );
+  static final Color cyanOverlay = Color.alphaBlend(
+    Colors.purpleAccent.withOpacity(0.50),
+    primary,
+  );
+  static const Color cyanFocus = Colors.cyanAccent; // Añadido para el foco
 }
