@@ -5,6 +5,7 @@ import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alert_form_bloc/alert_form_bloc.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
+import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_event.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_state.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:flutter/material.dart';
@@ -279,8 +280,8 @@ class CreateAlertPageState extends State<CreateAlertPage>
               ),
               TextButton(
                 onPressed: () {
-                  Navigator.of(context).pop();
                   _onDelete();
+                  NavigatorService.popAndPushNamed(Routes.alerts);
                 },
                 style: TextButton.styleFrom(
                   backgroundColor: Colors.red.shade900.withOpacity(0.3),
@@ -309,6 +310,8 @@ class CreateAlertPageState extends State<CreateAlertPage>
   }
 
   _onDelete() {
-    context.read<AlertFormBloc>().add(DeleteAlertEvent());
+    // context.read<AlertFormBloc>().add(DeleteAlertEvent());
+    if (widget.alert == null || widget.alert!.id == null) return;
+    context.read<AlertsBloc>().add(DeleteAlert(widget.alert!.id!));
   }
 }
