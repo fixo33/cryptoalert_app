@@ -85,6 +85,9 @@ class CreateAlertPageState extends State<CreateAlertPage>
       child: MultiBlocListener(
         listeners: [
           BlocListener<AlertFormBloc, AlertFormState>(
+            listenWhen: (previous, current) =>
+                previous.errorMessage != current.errorMessage &&
+                current.errorMessage.isNotEmpty,
             listener: (context, state) {
               if (state.errorMessage.isNotEmpty) {
                 SnackbarHelper.showErrorSnackbar(state.errorMessage);
@@ -93,6 +96,10 @@ class CreateAlertPageState extends State<CreateAlertPage>
             },
           ),
           BlocListener<AlertsBloc, AlertsState>(
+            listenWhen: (previous, current) =>
+                current is AlertSavingFailure ||
+                current is AlertCreated ||
+                current is AlertUpdated,
             listener: (context, state) {
               if (state is AlertSavingFailure) {
                 SnackbarHelper.showErrorSnackbar(state.message);

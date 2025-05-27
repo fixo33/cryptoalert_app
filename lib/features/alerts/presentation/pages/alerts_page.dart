@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/core/utils/number_format_utils.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 import 'package:tradevigil/features/alerts/domain/constants/active_alert_templates.dart';
 import 'package:tradevigil/features/alerts/domain/enums/alert_enums.dart';
 import 'package:tradevigil/features/alerts/domain/models/alert.dart';
@@ -111,33 +112,15 @@ class _AlertsPageState extends State<AlertsPage> {
       listener: (context, state) {
         if (state is AlertDeleted) {
           // Show success message
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Text('Alert deleted successfully'),
-              backgroundColor: Colors.green,
-              behavior: SnackBarBehavior.floating,
-              margin: const EdgeInsets.all(16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-          );
+          SnackbarHelper.showSuccessSnackbar('Alert deleted successfully');
           // Reload alert list
           _loadAlerts();
         } else if (state is AlertActiveStatusChanged) {
           // Show success message when changing status
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.alert.active
-                  ? 'Alert activated successfully'
-                  : 'Alert deactivated successfully'),
-              backgroundColor: Colors.green,
-              behavior: SnackBarBehavior.floating,
-              margin: const EdgeInsets.all(16),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
+          SnackbarHelper.showSuccessSnackbar(
+            state.alert.active
+                ? 'Alert activated successfully'
+                : 'Alert deactivated successfully',
           );
           // Reload alert list
           _loadAlerts();

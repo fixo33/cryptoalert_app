@@ -38,7 +38,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await setupDependencies();
   await SubscriptionStatusManager().refresh(); // Refresca al iniciar
-  // MobileAds.instance.initialize();
+  MobileAds.instance.initialize();
 
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);

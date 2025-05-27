@@ -14,13 +14,37 @@ class InAppPurchaseService {
   static const String _kTraderAnnualId = 'annual-trader-plan';
   static const String _kProMonthlyId = 'monthly-pro-plan';
   static const String _kProAnnualId = 'annual-pro-plan';
+  static const String _kProSubscriptionId = 'pro_plan';
+  static const String _kTraderSubscriptionId = 'trader_plan';
 
   static const List<String> _kProductIds = <String>[
-    _kTraderMonthlyId,
-    _kTraderAnnualId,
-    _kProMonthlyId,
-    _kProAnnualId,
+    // _kTraderMonthlyId,
+    // _kTraderAnnualId,
+    // _kProMonthlyId,
+    // _kProAnnualId,
+    _kTraderSubscriptionId,
+    _kProSubscriptionId,
   ];
+
+  // Mapa para obtener planId y subscriptionIndex por pricingId
+  static const Map<String, Map<String, dynamic>> pricingIdMap = {
+    'monthly-trader-plan': {
+      'planId': 'trader_plan',
+      'subscriptionIndex': 0,
+    },
+    'annual-trader-plan': {
+      'planId': 'trader_plan',
+      'subscriptionIndex': 1,
+    },
+    'monthly-pro-plan': {
+      'planId': 'pro_plan',
+      'subscriptionIndex': 0,
+    },
+    'annual-pro-plan': {
+      'planId': 'pro_plan',
+      'subscriptionIndex': 1,
+    },
+  };
 
   List<ProductDetails> _products = [];
   List<PurchaseDetails> _purchases = [];
@@ -219,8 +243,23 @@ class InAppPurchaseService {
 
     ProductDetails? productDetails;
     try {
-      productDetails =
-          _products.firstWhere((product) => product.id == productId);
+      List<ProductDetails> products = _products
+          .where((product) => product.id == pricingIdMap[productId]?['planId'])
+          .toList();
+
+      if (products.isEmpty) {
+        throw Exception("Producto no encontrado: $productId");
+      }
+
+      if (pricingIdMap[productId]?['subscriptionIndex'] == 0) {
+        // obtener el menor por rawPrice
+        products.sort((a, b) => a.rawPrice.compareTo(b.rawPrice));
+        productDetails = products.first;
+      } else {
+        // obtener el mayor por rawPrice
+        products.sort((a, b) => b.rawPrice.compareTo(a.rawPrice));
+        productDetails = products.first;
+      }
     } catch (e) {
       throw Exception("Producto no encontrado: $productId");
     }
