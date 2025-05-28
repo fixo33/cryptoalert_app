@@ -11,6 +11,7 @@ import 'package:tradevigil/features/pairs/pair_injections.dart';
 import 'package:tradevigil/features/plans/plans_injections.dart';
 import 'package:tradevigil/features/settings/settings_injections.dart';
 import 'package:tradevigil/features/subscriptions/subscriptions_injections.dart';
+import 'package:tradevigil/features/transaction/transaction_injections.dart';
 import 'package:tradevigil/features/user/user_injections.dart';
 import 'package:tradevigil/shared/app_injections.dart';
 import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
@@ -37,6 +38,7 @@ setupDependencies() async {
   initPairInjections();
   initSettingsInjections();
   initSubscriptionInjections();
+  initTransactionInjections();
   initContactInjections();
   initAlertHistoryInjections();
 

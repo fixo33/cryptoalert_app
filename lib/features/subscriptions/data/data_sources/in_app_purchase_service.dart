@@ -74,6 +74,8 @@ class InAppPurchaseService {
   String? get lastPurchaseToken =>
       _lastPurchaseToken; // Getter para purchaseToken
 
+  String? _selectedPricingId;
+
   Future<void> initialize() async {
     _isLoading = true;
     try {
@@ -233,6 +235,8 @@ class InAppPurchaseService {
   }
 
   Future<void> buySubscription(String productId) async {
+    _selectedPricingId = productId;
+
     if (!_isAvailable) {
       throw Exception("Las compras in-app no están disponibles");
     }
