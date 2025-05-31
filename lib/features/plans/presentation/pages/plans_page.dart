@@ -275,12 +275,6 @@ class _PlansPageState extends State<PlansPage> {
                                       productId: planInfo['productId']!,
                                       planId: planInfo['planId']!,
                                     ));
-                              } else {
-                                buttonContext.read<PlansBloc>().add(ChangePlan(
-                                      newPlanId: selectedPlan.id!,
-                                      pricingId: option.id,
-                                      paymentMethod: 'card',
-                                    ));
                               }
                             }
                           },

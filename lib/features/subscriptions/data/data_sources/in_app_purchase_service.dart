@@ -4,6 +4,13 @@ import 'dart:io';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/features/auth/domain/usecases/get_session_usecase.dart';
+import 'package:tradevigil/features/plans/presentation/bloc/plans_bloc.dart';
+import 'package:tradevigil/features/plans/presentation/bloc/plans_event.dart';
+import 'package:tradevigil/features/transaction/domain/model/purchase_dto.dart';
+import 'package:tradevigil/features/transaction/domain/usecases/handle_purchase_from_app_usecase.dart';
 
 class InAppPurchaseService {
   final InAppPurchase _inAppPurchase = InAppPurchase.instance;
@@ -194,48 +201,110 @@ class InAppPurchaseService {
       } else if (productId == _kProAnnualId) {
         planId = 'pro_plan';
         pricingId = 'annual-pro-plan';
+      } else if (productId == _kTraderSubscriptionId) {
+        planId = 'trader_plan';
+        pricingId = _selectedPricingId ?? 'monthly-trader-plan';
+      } else if (productId == _kProSubscriptionId) {
+        planId = 'pro_plan';
+        pricingId = _selectedPricingId ?? 'monthly-pro-plan';
       }
 
-      // Llamar a tu API para verificar y activar la suscripción
-      await _validatePurchaseWithBackend(
-          purchaseToken: purchaseToken,
-          productId: productId,
-          planId: planId,
-          pricingId: pricingId);
+      // Enviar información al backend usando el servicio de transacciones
+      await _sendPurchaseToBackend(
+        purchaseDetails: purchaseDetails,
+        purchaseToken: purchaseToken,
+        productId: productId,
+        planId: planId,
+        pricingId: pricingId,
+      );
     } catch (e) {
       print('Error al entregar el producto: $e');
     }
   }
 
-  Future<void> _validatePurchaseWithBackend({
+  Future<void> _sendPurchaseToBackend({
+    required PurchaseDetails purchaseDetails,
     required String purchaseToken,
     required String productId,
     required String planId,
     required String pricingId,
   }) async {
-    // Implementar llamada a tu API para validar la compra
-    // Ejemplo (ajustar según tu implementación):
     try {
-      // final response = await _dioClient.dio.post(
-      //   '/subscriptions/validate-purchase',
-      //   data: {
-      //     'purchaseToken': purchaseToken,
-      //     'productId': productId,
-      //     'planId': planId,
-      //     'pricingId': pricingId,
-      //     'platform': Platform.isAndroid ? 'android' : 'ios',
-      //   },
-      // );
-      print(
-          'Validando compra con backend: $purchaseToken, $productId, $planId, $pricingId');
+      // Obtener el usuario actual desde la sesión
+      final getSessionUseCase = sl<GetSessionUseCase>();
+      final sessionResult = await getSessionUseCase(NoParams());
+
+      String? userId;
+      sessionResult.fold(
+        (failure) {
+          print('Error al obtener sesión: ${failure.firstMessage}');
+          userId = null;
+        },
+        (user) {
+          userId = user.id;
+        },
+      );
+
+      if (userId == null) {
+        throw Exception('No se pudo obtener el ID del usuario');
+      }
+
+      // Obtener detalles adicionales de la compra
+      String? orderId;
+      String? priceCurrencyCode;
+      bool? autoRenewing;
+      String? expiryTimeMillis;
+      double amount = 0.0;
+
+      if (Platform.isAndroid && purchaseDetails is GooglePlayPurchaseDetails) {
+        final billingPurchase = purchaseDetails.billingClientPurchase;
+        orderId = billingPurchase.orderId;
+        autoRenewing = billingPurchase.isAutoRenewing;
+
+        // Obtener el precio del producto
+        final product = _products.firstWhere(
+          (p) => p.id == productId,
+          orElse: () => throw Exception('Producto no encontrado'),
+        );
+        amount = product.rawPrice;
+        priceCurrencyCode = product.currencyCode;
+      } // Crear el DTO de compra
+      final purchaseDto = PurchaseDto(
+        purchaseToken: purchaseToken,
+        userId: userId!,
+        planId: planId,
+        amount: amount,
+        paymentMethod: Platform.isAndroid ? 'google_play' : 'app_store',
+        orderId: orderId,
+        priceCurrencyCode: priceCurrencyCode,
+        autoRenewing: autoRenewing,
+        expiryTimeMillis: expiryTimeMillis,
+        subscriptionId: planId,
+        periodId: pricingId,
+      );
+
+      // Enviar al backend usando el use case de transacciones
+      final handlePurchaseUseCase = sl<HandlePurchaseFromAppUseCase>();
+      final result = await handlePurchaseUseCase(purchaseDto);
+
+      result.fold(
+        (failure) {
+          print('Error al procesar compra en backend: ${failure.firstMessage}');
+          throw Exception('Error al validar compra: ${failure.firstMessage}');
+        },
+        (response) {
+          sl<PlansBloc>().add(LoadPlans()); // Recargar planes después de la compra
+          print('Compra procesada exitosamente: $response');
+        },
+      );
     } catch (e) {
-      print('Error al validar con backend: $e');
+      print('Error al enviar compra al backend: $e');
       rethrow;
     }
   }
 
   Future<void> buySubscription(String productId) async {
-    _selectedPricingId = productId;
+    _selectedPricingId = productId; // Guardar el pricingId seleccionado
 
     if (!_isAvailable) {
       throw Exception("Las compras in-app no están disponibles");
