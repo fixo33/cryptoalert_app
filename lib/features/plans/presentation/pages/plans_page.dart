@@ -10,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/plans/domain/model/plan.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
 import 'package:tradevigil/shared/presentation/widgets/section_title.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class PlansPage extends StatefulWidget {
   const PlansPage({super.key});
@@ -142,6 +143,10 @@ class _PlansPageState extends State<PlansPage> {
                             ],
                           ),
                         ),
+                        if (isLoggedIn &&
+                            currentSub != null &&
+                            !currentSub.subscription.plan.isPublic)
+                          _buildCancelSubscriptionLink(),
                         Expanded(
                           child: ListView.builder(
                             itemCount: state.plans.length,
@@ -294,6 +299,59 @@ class _PlansPageState extends State<PlansPage> {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildCancelSubscriptionLink() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8.0),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          GestureDetector(
+            onTap: () async {
+              final url = Uri.parse(
+                  'https://play.google.com/store/account/subscriptions');
+              if (await canLaunchUrl(url)) {
+                await launchUrl(url, mode: LaunchMode.externalApplication);
+              } else {
+                SnackbarHelper.showErrorSnackbar('Could not open link');
+              }
+            },
+            child: Text(
+              'Cancel subscription from Google Play',
+              style: TextStyle(
+                color: Colors.cyanAccent,
+                decoration: TextDecoration.underline,
+                fontWeight: FontWeight.bold,
+                fontSize: 15,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          GestureDetector(
+            onTap: () {
+              showDialog(
+                context: context,
+                builder: (BuildContext context) => AlertDialog(
+                  title: const Text('How to cancel subscription?'),
+                  content: const Text(
+                    'To cancel your subscription you must do it from Google Play Store.\n\n1. Open Google Play Store.\n2. Go to your profile > Payments and subscriptions > Subscriptions.\n3. Select this app and tap Cancel.\n\nIf you have questions, contact us from Support.',
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: const Text('Close'),
+                    ),
+                  ],
+                ),
+              );
+            },
+            child: const Icon(Icons.help_outline,
+                color: Colors.cyanAccent, size: 20),
+          ),
+        ],
       ),
     );
   }
