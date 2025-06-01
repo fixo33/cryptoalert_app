@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/core/utils/usecases/usecase.dart';
 import 'package:tradevigil/core/utils/notification_helper.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -8,6 +10,10 @@ import 'package:tradevigil/features/auth/domain/models/create_device_token_dto.d
 import 'package:tradevigil/core/utils/device_utils.dart';
 import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/features/auth/domain/usecases/get_session_usecase.dart';
+import 'package:tradevigil/features/plans/presentation/bloc/plans_bloc.dart';
+import 'package:tradevigil/features/plans/presentation/bloc/plans_event.dart';
+import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_bloc.dart';
+import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_event.dart';
 
 class FirebaseService {
   final FirebaseMessaging _firebaseMessaging;
@@ -23,6 +29,13 @@ class FirebaseService {
 
   /// Handler para mensajes recibidos en background
   static Future<void> backgroundMessageHandler(RemoteMessage message) async {
+    final data = message.data;
+    if (data['type'] == 'subscription_update') {
+      // Ejecuta tu lógica interna aquí (en background)
+      print(
+          "Actualización de suscripción recibida en background: ${data['status'] ?? ''}");
+      return;
+    }
     print('Background Message - Title: ${message.notification?.title}');
     print('Background Message - Body: ${message.notification?.body}');
     print('Payload: ${message.data}');
@@ -57,17 +70,23 @@ class FirebaseService {
 
     // Escuchar mensajes en primer plano
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      final notification = message.notification;
       final data = message.data;
+      final notification = message.notification;
 
-      // Extraer los datos de payload
+      // Si el mensaje es de tipo 'subscription_update', solo ejecuta lógica interna
+      if (data['type'] == 'subscription_update') {
+        _handleSubscriptionUpdate(data);
+        logger.info("Mensaje interno de actualización de suscripción recibido");
+        return; // No mostrar notificación local
+      }
+
+      // Si tiene notificación, mostrarla como antes
       String title = notification?.title ?? 'Notificación';
       String body = notification?.body ?? '';
       String? imageUrl = data['imageUrl'];
       String? symbol = data['symbol'];
       String? alertType = data['alertType'];
 
-      // Mostrar notificación local personalizada
       NotificationHelper().showNotification(
         id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
         title: title,
@@ -128,5 +147,16 @@ class FirebaseService {
           .warning('Fallo en el registro del token: ${failure.firstMessage}'),
       (_) => logger.info('Token registrado exitosamente en el servidor.'),
     );
+  }
+
+  void _handleSubscriptionUpdate(Map<String, dynamic> data) {
+    // Aquí ejecuta la acción que necesites, por ejemplo:
+    // actualizar el estado, llamar a un provider, etc.
+    String status = data['status'] ?? '';
+    logger.info("Actualización de suscripción: $status");
+    // sl<PlansBloc>().add(LoadPlans());
+    BlocProvider.of<PlansBloc>(NavigatorService.navigatorKey.currentContext!)
+        .add(LoadPlans());
+    sl<AlertLimitBloc>().add(CheckAlertLimitEvent());
   }
 }

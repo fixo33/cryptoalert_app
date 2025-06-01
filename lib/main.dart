@@ -19,6 +19,7 @@ import 'package:tradevigil/features/auth/domain/usecases/register_usecase.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/login_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/signup_bloc.dart';
+import 'package:tradevigil/features/plans/presentation/bloc/plans_bloc.dart';
 import 'package:tradevigil/features/settings/presentation/bloc/email_notification/email_notification_bloc.dart';
 import 'package:tradevigil/features/landing/presentation/pages/landing_page.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -90,9 +91,12 @@ class MyApp extends StatelessWidget {
         BlocProvider<AlertLimitBloc>(
           create: (context) => sl<AlertLimitBloc>(),
         ),
+        BlocProvider<PlansBloc>(
+          create: (context) => sl<PlansBloc>(),
+        ),
       ],
       child: MaterialApp(
-        title: 'Crypto Alert',
+        title: 'TradeVigil',
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.system,
