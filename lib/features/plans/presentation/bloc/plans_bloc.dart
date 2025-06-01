@@ -113,7 +113,7 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
           emit(PlansLoaded(
             currentState.plans,
             currentSubscription: currentState.currentSubscription,
-            message: 'Procesando compra...',
+            message: null,
             isProcessingPurchase: false,
           ));
         });
