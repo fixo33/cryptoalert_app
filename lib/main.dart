@@ -50,7 +50,6 @@ void main() async {
   await sl<FirebaseService>().init();
 
   runApp(const MyApp());
-  FlutterNativeSplash.remove();
 }
 
 class MyApp extends StatelessWidget {
@@ -187,6 +186,12 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final authState = context.watch<AuthBloc>().state;
+
+    if (authState is AuthLoading) {
+      return const SizedBox.shrink();
+    }
+    FlutterNativeSplash.remove();
+
     final bool isAuthenticated = authState is Authenticated;
     if (!isAuthenticated) {
       return const LandingPage();

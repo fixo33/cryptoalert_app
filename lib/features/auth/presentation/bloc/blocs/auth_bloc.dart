@@ -29,6 +29,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   Future<void> _onAuthCheckRequested(
       AuthCheckRequested event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
     final token = await tokenRepository.fetchToken();
     if (token != null) {
       final result = await getSessionUseCase(NoParams());
