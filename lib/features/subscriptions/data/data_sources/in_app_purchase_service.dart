@@ -5,6 +5,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 import 'package:tradevigil/core/utils/usecases/usecase.dart';
 import 'package:tradevigil/features/auth/domain/usecases/get_session_usecase.dart';
 import 'package:tradevigil/features/plans/presentation/bloc/plans_bloc.dart';
@@ -139,6 +140,8 @@ class InAppPurchaseService {
 
       if (purchaseDetails.status == PurchaseStatus.pending) {
         // Actualizar UI para mostrar estado pendiente
+        SnackbarHelper.showErrorSnackbar(
+            "Your purchase is pending. Please wait for confirmation.");
       } else if (purchaseDetails.status == PurchaseStatus.purchased ||
           purchaseDetails.status == PurchaseStatus.restored) {
         // Verificar la compra con tu servidor
@@ -147,20 +150,28 @@ class InAppPurchaseService {
         if (valid) {
           // Entregar el producto
           await _deliverProduct(purchaseDetails);
+          SnackbarHelper.showSuccessSnackbar(
+              "Purchase successful! Your subscription is now active.");
         } else {
           // Manejar compra inválida
+          SnackbarHelper.showErrorSnackbar(
+              "Purchase could not be validated. Please contact support.");
+        }
+        if (purchaseDetails.status == PurchaseStatus.restored) {
+          SnackbarHelper.showSuccessSnackbar(
+              "Your purchases have been restored.");
         }
       } else if (purchaseDetails.status == PurchaseStatus.error) {
         // Manejar error
-        print("Error en la compra: ${purchaseDetails.error}");
+        SnackbarHelper.showErrorSnackbar(
+            "There was an error processing your purchase. Please try again.");
+        print("Error en la compra: [31m");
       }
-
       // Completar la transacción
       if (purchaseDetails.pendingCompletePurchase) {
         await _inAppPurchase.completePurchase(purchaseDetails);
       }
     }
-
     // Actualizar la lista de compras
     _purchases = [..._purchases, ...purchaseDetailsList];
     _purchaseController.add(_purchases);
@@ -293,7 +304,8 @@ class InAppPurchaseService {
           throw Exception('Error al validar compra: ${failure.firstMessage}');
         },
         (response) {
-          sl<PlansBloc>().add(LoadPlans()); // Recargar planes después de la compra
+          sl<PlansBloc>()
+              .add(LoadPlans()); // Recargar planes después de la compra
           print('Compra procesada exitosamente: $response');
         },
       );
@@ -307,10 +319,13 @@ class InAppPurchaseService {
     _selectedPricingId = productId; // Guardar el pricingId seleccionado
 
     if (!_isAvailable) {
+      SnackbarHelper.showErrorSnackbar("In-app purchases are not available.");
       throw Exception("Las compras in-app no están disponibles");
     }
 
     if (_isLoading) {
+      SnackbarHelper.showErrorSnackbar(
+          "The purchase service is initializing. Please wait.");
       throw Exception("El servicio de compras se está inicializando");
     }
 
@@ -321,6 +336,7 @@ class InAppPurchaseService {
           .toList();
 
       if (products.isEmpty) {
+        SnackbarHelper.showErrorSnackbar("Product not found: $productId");
         throw Exception("Producto no encontrado: $productId");
       }
 
@@ -334,6 +350,7 @@ class InAppPurchaseService {
         productDetails = products.first;
       }
     } catch (e) {
+      SnackbarHelper.showErrorSnackbar("Product not found: $productId");
       throw Exception("Producto no encontrado: $productId");
     }
 
@@ -358,9 +375,11 @@ class InAppPurchaseService {
 
     try {
       _purchaseStatusController.add(PurchaseStatus.pending);
+      SnackbarHelper.showErrorSnackbar("Processing your purchase...");
       await _inAppPurchase.buyNonConsumable(purchaseParam: purchaseParam);
     } catch (e) {
       _purchaseStatusController.add(PurchaseStatus.error);
+      SnackbarHelper.showErrorSnackbar("Error starting the purchase: $e");
       throw Exception("Error iniciando la compra: $e");
     }
   }
@@ -399,6 +418,7 @@ class InAppPurchaseService {
 
   Future<void> restorePurchases() async {
     await _inAppPurchase.restorePurchases();
+    SnackbarHelper.showSuccessSnackbar("Your purchases have been restored.");
   }
 
   void dispose() {

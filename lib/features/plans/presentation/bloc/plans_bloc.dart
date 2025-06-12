@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/subscriptions/domain/usecases/change_plan_usecase.dart';
 import 'package:tradevigil/features/subscriptions/domain/usecases/buy_subscription_usecase.dart';
 import 'package:tradevigil/features/subscriptions/data/data_sources/in_app_purchase_service.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 
 class PlansBloc extends Bloc<PlansEvent, PlansState> {
   final GetPlansUseCase getPlansUseCase;
@@ -51,6 +52,8 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
           isProcessing: true,
         ));
 
+        SnackbarHelper.showErrorSnackbar("Processing your plan change...");
+
         final purchaseToken = inAppPurchaseService.lastPurchaseToken ?? "";
         final failureOrSubscription = await changePlanUseCase(ChangePlanParams(
           userId: currentState.currentSubscription?.subscription.userId,
@@ -67,6 +70,8 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
               message: 'Error al cambiar de plan: ${failure.errorMessage}',
               isProcessing: false,
             ));
+            SnackbarHelper.showErrorSnackbar(
+                "There was an error changing your plan. Please try again.");
           },
           (updatedSubscription) async {
             // Actualizamos el DTO llamando al usecase getCurrentSubscriptionUseCase
@@ -83,6 +88,7 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
               message: 'Plan cambiado exitosamente',
               isProcessing: false,
             ));
+            SnackbarHelper.showSuccessSnackbar("Plan updated successfully!");
           },
         );
       }
@@ -109,6 +115,8 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
             message: 'Error en la compra: ${failure.errorMessage}',
             isProcessingPurchase: false,
           ));
+          SnackbarHelper.showErrorSnackbar(
+              "There was an error processing your purchase. Please try again.");
         }, (_) {
           emit(PlansLoaded(
             currentState.plans,
@@ -116,6 +124,8 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
             message: null,
             isProcessingPurchase: false,
           ));
+          SnackbarHelper.showSuccessSnackbar(
+              "Purchase successful! Your subscription is now active.");
         });
       }
     });
