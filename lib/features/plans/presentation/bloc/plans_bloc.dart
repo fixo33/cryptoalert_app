@@ -124,8 +124,6 @@ class PlansBloc extends Bloc<PlansEvent, PlansState> {
             message: null,
             isProcessingPurchase: false,
           ));
-          SnackbarHelper.showSuccessSnackbar(
-              "Purchase successful! Your subscription is now active.");
         });
       }
     });

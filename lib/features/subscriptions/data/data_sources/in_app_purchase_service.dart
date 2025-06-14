@@ -150,12 +150,12 @@ class InAppPurchaseService {
         if (valid) {
           // Entregar el producto
           await _deliverProduct(purchaseDetails);
-          SnackbarHelper.showSuccessSnackbar(
-              "Purchase successful! Your subscription is now active.");
+          // SnackbarHelper.showSuccessSnackbar(
+          // "Purchase successful! Your subscription is now active.");
         } else {
           // Manejar compra inválida
-          SnackbarHelper.showErrorSnackbar(
-              "Purchase could not be validated. Please contact support.");
+          // SnackbarHelper.showErrorSnackbar(
+          // "Purchase could not be validated. Please contact support.");
         }
         if (purchaseDetails.status == PurchaseStatus.restored) {
           SnackbarHelper.showSuccessSnackbar(
@@ -307,6 +307,8 @@ class InAppPurchaseService {
           sl<PlansBloc>()
               .add(LoadPlans()); // Recargar planes después de la compra
           print('Compra procesada exitosamente: $response');
+          SnackbarHelper.showSuccessSnackbar(
+              "Purchase successful! Your subscription is now active.");
         },
       );
     } catch (e) {
