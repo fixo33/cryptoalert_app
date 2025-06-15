@@ -3,6 +3,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:typed_data';
+import 'package:flutter/material.dart' show Color;
 
 class NotificationHelper {
   static NotificationHelper? _instance;
@@ -77,6 +79,13 @@ class NotificationHelper {
           icon: icon,
           sound:
               sound != null ? RawResourceAndroidNotificationSound(sound) : null,
+          enableVibration: true,
+          vibrationPattern: Int64List.fromList([0, 500, 200, 500]),
+          playSound: true,
+          enableLights: true,
+          color: const Color.fromARGB(255, 255, 0, 0),
+          fullScreenIntent: true,
+          category: AndroidNotificationCategory.alarm,
         );
       } else {
         androidDetails = AndroidNotificationDetails(
@@ -88,6 +97,13 @@ class NotificationHelper {
           icon: icon,
           sound:
               sound != null ? RawResourceAndroidNotificationSound(sound) : null,
+          enableVibration: true,
+          vibrationPattern: Int64List.fromList([0, 500, 200, 500]),
+          playSound: true,
+          enableLights: true,
+          color: const Color.fromARGB(255, 255, 0, 0),
+          fullScreenIntent: true,
+          category: AndroidNotificationCategory.alarm,
         );
       }
     } else {
@@ -100,6 +116,13 @@ class NotificationHelper {
         icon: icon,
         sound:
             sound != null ? RawResourceAndroidNotificationSound(sound) : null,
+        enableVibration: true,
+        vibrationPattern: Int64List.fromList([0, 500, 200, 500]),
+        playSound: true,
+        enableLights: true,
+        color: const Color.fromARGB(255, 255, 0, 0),
+        fullScreenIntent: true,
+        category: AndroidNotificationCategory.alarm,
       );
     }
 
