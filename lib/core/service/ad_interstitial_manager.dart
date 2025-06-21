@@ -3,6 +3,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/core/service/subscription_status_manager.dart';
+import 'package:tradevigil/environments/environment.dart';
 
 class AdInterstitialManager {
   static const String _adsShownKey = 'ads_shown_today';
@@ -27,7 +28,7 @@ class AdInterstitialManager {
     if (_isLoading) return;
     _isLoading = true;
     InterstitialAd.load(
-      adUnitId: 'ca-app-pub-3940256099942544/1033173712',
+      adUnitId: Environment.interstitialAdUnitId,
       request: const AdRequest(),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (InterstitialAd ad) {

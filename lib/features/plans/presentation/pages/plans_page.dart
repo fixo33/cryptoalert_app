@@ -375,9 +375,11 @@ class _PlansPageState extends State<PlansPage> {
               showDialog(
                 context: context,
                 builder: (BuildContext context) => AlertDialog(
-                  title: const Text('How to cancel subscription?'),
+                  title: const Text('How to cancel subscription?',
+                      style: TextStyle(color: Colors.white)),
                   content: const Text(
-                    'To cancel your subscription you must do it from Google Play Store.\n\n1. Open Google Play Store.\n2. Go to your profile > Payments and subscriptions > Subscriptions.\n3. Select this app and tap Cancel.\n\nIf you have questions, contact us from Support.',
+                    'To cancel your subscriptionn you must do it from Google Play Store.\n\n1. Open Google Play Store.\n2. Go to your profile > Payments and subscriptions > Subscriptions.\n3. Select this app and tap Cancel.\n\nIf you have questions, contact us from Support.',
+                    style: TextStyle(color: Colors.white),
                   ),
                   actions: [
                     TextButton(

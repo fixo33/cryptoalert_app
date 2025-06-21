@@ -26,7 +26,7 @@ class AppTheme {
       ),
     ),
     // Aquí defines el aspecto por defecto de todos los Dialogs:
-    dialogTheme: DialogTheme(
+    dialogTheme: DialogThemeData(
       backgroundColor: AppColors.primary,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
