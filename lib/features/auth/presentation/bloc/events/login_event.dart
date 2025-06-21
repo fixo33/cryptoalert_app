@@ -16,3 +16,12 @@ class LoginSubmitted extends LoginEvent {
   @override
   List<Object> get props => [email, password];
 }
+
+class GoogleLoginSubmitted extends LoginEvent {
+  final String idToken;
+
+  const GoogleLoginSubmitted({required this.idToken});
+
+  @override
+  List<Object> get props => [idToken];
+}

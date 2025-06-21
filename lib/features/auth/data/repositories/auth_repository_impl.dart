@@ -28,6 +28,18 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, AuthResponse>> loginWithGoogle(String idToken) async {
+    try {
+      final result = await _authApi.loginWithGoogle(idToken);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    } on CancelTokenException catch (e) {
+      return Left(CancelTokenFailure(e.message, e.statusCode));
+    }
+  }
+
+  @override
   Future<Either<Failure, AuthResponse>> register(
       String email, String password, bool acceptedTerms) async {
     try {

@@ -1,6 +1,8 @@
 import 'dart:ui'; // Para el efecto de desenfoque
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/login_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/signup_bloc.dart';
 import 'package:tradevigil/core/di/injector.dart'; // para usar sl()
 import 'package:tradevigil/features/menu/presentation/pages/terms_of_service_page.dart';
@@ -283,6 +285,37 @@ class _SignUpPageState extends State<SignUpPage> {
                               ),
                               const SizedBox(height: 16.0),
 
+                              // Google Sign-In Button
+                              SizedBox(
+                                width: double.infinity,
+                                child: ElevatedButton.icon(
+                                  icon: Image.asset(
+                                      'assets/images/google_logo.png',
+                                      height: 24.0),
+                                  label: const Text(
+                                    'Sign up with Google',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                  onPressed: () =>
+                                      _onGoogleSignInPressed(context),
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.white,
+                                    foregroundColor: Colors.black,
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 12.0,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                    elevation: 5,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 16.0),
+
                               // Botón para redirigir a la pantalla de login
                               Center(
                                 child: TextButton(
@@ -313,5 +346,23 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
       ),
     );
+  }
+
+  void _onGoogleSignInPressed(BuildContext context) async {
+    try {
+      final googleSignIn = GoogleSignIn();
+      final googleUser = await googleSignIn.signIn();
+      if (googleUser != null) {
+        final googleAuth = await googleUser.authentication;
+        if (googleAuth.idToken != null) {
+          context
+              .read<LoginBloc>()
+              .add(GoogleLoginSubmitted(idToken: googleAuth.idToken!));
+        }
+      }
+    } catch (error) {
+      SnackbarHelper.showErrorSnackbar(
+          'An error occurred during Google sign-up.');
+    }
   }
 }

@@ -10,6 +10,7 @@ abstract class AuthRepository {
   Future<Either<Failure, AuthResponse>> login(String email, String password);
   Future<Either<Failure, AuthResponse>> register(
       String email, String password, bool acceptedTerms);
+  Future<Either<Failure, AuthResponse>> loginWithGoogle(String idToken);
   Future<Either<Failure, User>> getSession();
   Future<Either<Failure, void>> registerDeviceToken(
       CreateDeviceTokenDto deviceTokenDto);

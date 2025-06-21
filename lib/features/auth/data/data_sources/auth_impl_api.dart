@@ -52,6 +52,23 @@ class AuthImplApi extends AbstractAuthApi {
   }
 
   @override
+  Future<AuthResponse> loginWithGoogle(String idToken) async {
+    try {
+      final response = await _dioClient.dio.post(
+        '/auth/google',
+        data: {'idToken': idToken},
+      );
+      return AuthResponse.fromJson(response.data);
+    } on DioException catch (e) {
+      throw ServerException(
+        e.response?.data['message'] ?? 'Error de servidor',
+        e.response?.statusCode,
+        error: e.response?.data['error'],
+      );
+    }
+  }
+
+  @override
   Future<User> getSession() async {
     try {
       final response = await _dioClient.dio.get('/auth/session');

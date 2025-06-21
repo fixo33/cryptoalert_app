@@ -8,6 +8,7 @@ abstract class AbstractAuthApi {
   Future<AuthResponse> login(String email, String password);
   Future<AuthResponse> register(
       String email, String password, bool acceptedTerms);
+  Future<AuthResponse> loginWithGoogle(String idToken);
   Future<User> getSession();
   Future<void> registerDeviceToken(CreateDeviceTokenDto deviceTokenDto);
   Future<DeviceTokenRes> getDeviceTokenStatus(TokenStatusDto tokenStatusDto);

@@ -63,7 +63,10 @@ class MyApp extends StatelessWidget {
           create: (context) => sl<AuthBloc>()..add(AuthCheckRequested()),
         ),
         BlocProvider<LoginBloc>(
-          create: (context) => LoginBloc(loginUseCase: sl<LoginUseCase>()),
+          create: (context) => LoginBloc(
+            loginUseCase: sl(),
+            loginWithGoogleUseCase: sl(),
+          ),
         ),
         BlocProvider<SignupBloc>(
           create: (context) =>

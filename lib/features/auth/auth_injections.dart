@@ -9,6 +9,7 @@ import 'package:tradevigil/features/auth/domain/usecases/login_usecase.dart';
 import 'package:tradevigil/features/auth/domain/usecases/get_session_usecase.dart'; // Agregada
 import 'package:tradevigil/features/auth/domain/usecases/register_firebase_token_usecase.dart';
 import 'package:tradevigil/features/auth/domain/usecases/register_usecase.dart';
+import 'package:tradevigil/features/auth/domain/usecases/login_with_google_usecase.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/signup_bloc.dart';
 import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
@@ -22,6 +23,9 @@ initAuthInjections() {
   );
   sl.registerSingleton<LoginUseCase>(
     LoginUseCase(sl<AuthRepository>()),
+  );
+  sl.registerSingleton<LoginWithGoogleUseCase>(
+    LoginWithGoogleUseCase(sl<AuthRepository>()),
   );
   // Registro de GetSessionUseCase
   sl.registerLazySingleton<GetSessionUseCase>(
