@@ -52,3 +52,4 @@ app.*.map.json
 !lib/environments/environment.template.dart
 
 debug_symbols/
+google-services.json

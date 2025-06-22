@@ -14,7 +14,6 @@ import 'package:tradevigil/features/alert_history/presentation/bloc/alert_histor
 import 'package:tradevigil/features/alert_history/presentation/pages/alert_history_page.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
 import 'package:tradevigil/features/alerts/presentation/pages/create_alert_page.dart';
-import 'package:tradevigil/features/auth/domain/usecases/login_usecase.dart';
 import 'package:tradevigil/features/auth/domain/usecases/register_usecase.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 import 'package:tradevigil/features/auth/presentation/bloc/blocs/login_bloc.dart';

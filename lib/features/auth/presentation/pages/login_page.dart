@@ -11,8 +11,7 @@ import 'package:tradevigil/features/auth/presentation/bloc/blocs/login_bloc.dart
 import 'package:tradevigil/features/auth/presentation/pages/signup_page.dart';
 import 'package:tradevigil/features/reset_password/presentation/pages/reset_password_page.dart';
 import 'package:tradevigil/shared/presentation/widgets/public_scaffold.dart';
-import 'package:iconify_flutter/iconify_flutter.dart';
-import 'package:colorful_iconify_flutter/icons/flat_color_icons.dart';
+import 'package:tradevigil/shared/presentation/widgets/social_login_section.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
@@ -263,83 +262,10 @@ class _LoginPageState extends State<LoginPage> {
 
                                 const SizedBox(height: 30),
 
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: Container(
-                                        height: 1,
-                                        decoration: BoxDecoration(
-                                          gradient: LinearGradient(
-                                            colors: [
-                                              Colors.transparent,
-                                              Colors.white.withOpacity(0.3),
-                                              Colors.transparent,
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 16.0),
-                                      child: Text(
-                                        'Or login with',
-                                        style: TextStyle(
-                                          color: Colors.white.withOpacity(0.7),
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: Container(
-                                        height: 1,
-                                        decoration: BoxDecoration(
-                                          gradient: LinearGradient(
-                                            colors: [
-                                              Colors.transparent,
-                                              Colors.white.withOpacity(0.3),
-                                              Colors.transparent,
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 30),
-                                // Google Sign-In Button
-                                SizedBox(
-                                  width: double.infinity,
-                                  child: ElevatedButton.icon(
-                                    icon: Iconify(
-                                      FlatColorIcons.google,
-                                      size: 24,
-                                    ), // Asegúrate de tener un logo de Google en tus assets
-                                    label: const Text(
-                                      'Sign in with Google',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16,
-                                      ),
-                                    ),
-                                    onPressed: context.watch<LoginBloc>().state
-                                            is! LoginLoading
-                                        ? _onGoogleSignInPressed
-                                        : null,
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.white,
-                                      foregroundColor: Colors.black,
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 12.0,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(12.0),
-                                      ),
-                                      elevation: 5,
-                                    ),
-                                  ),
+                                SocialLoginSection(
+                                  dividerText: 'Or login with',
+                                  buttonText: 'Sign in with Google',
+                                  onGoogleSignInPressed: _onGoogleSignInPressed,
                                 ),
 
                                 const SizedBox(height: 16),
@@ -412,15 +338,19 @@ class _LoginPageState extends State<LoginPage> {
     try {
       final googleSignIn = GoogleSignIn();
       final googleUser = await googleSignIn.signIn();
+      debugPrint('Google User: $googleUser');
       if (googleUser != null) {
         final googleAuth = await googleUser.authentication;
+        debugPrint('Google Auth ID Token: ${googleAuth.idToken}');
         if (googleAuth.idToken != null) {
           context
               .read<LoginBloc>()
               .add(GoogleLoginSubmitted(idToken: googleAuth.idToken!));
         }
       }
-    } catch (error) {
+    } catch (error, stacktrace) {
+      debugPrint('Google Sign-In Error: $error');
+      debugPrint('Google Sign-In Stacktrace: $stacktrace');
       SnackbarHelper.showErrorSnackbar(
           'An error occurred during Google sign-in.');
     }

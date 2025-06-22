@@ -11,6 +11,7 @@ import 'package:tradevigil/core/routes/app_routes.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/core/utils/snackbar_helper.dart';
 import 'package:tradevigil/shared/presentation/widgets/public_scaffold.dart';
+import 'package:tradevigil/shared/presentation/widgets/social_login_section.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -283,36 +284,12 @@ class _SignUpPageState extends State<SignUpPage> {
                                   );
                                 },
                               ),
-                              const SizedBox(height: 16.0),
-
-                              // Google Sign-In Button
-                              SizedBox(
-                                width: double.infinity,
-                                child: ElevatedButton.icon(
-                                  icon: Image.asset(
-                                      'assets/images/google_logo.png',
-                                      height: 24.0),
-                                  label: const Text(
-                                    'Sign up with Google',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                  onPressed: () =>
-                                      _onGoogleSignInPressed(context),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.white,
-                                    foregroundColor: Colors.black,
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 12.0,
-                                    ),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12.0),
-                                    ),
-                                    elevation: 5,
-                                  ),
-                                ),
+                              const SizedBox(height: 30),
+                              SocialLoginSection(
+                                dividerText: 'Or sign up with',
+                                buttonText: 'Sign up with Google',
+                                onGoogleSignInPressed: () =>
+                                    _onGoogleSignInPressed(context),
                               ),
                               const SizedBox(height: 16.0),
 
@@ -352,15 +329,19 @@ class _SignUpPageState extends State<SignUpPage> {
     try {
       final googleSignIn = GoogleSignIn();
       final googleUser = await googleSignIn.signIn();
+      debugPrint('Google User: $googleUser');
       if (googleUser != null) {
         final googleAuth = await googleUser.authentication;
+        debugPrint('Google Auth ID Token: ${googleAuth.idToken}');
         if (googleAuth.idToken != null) {
           context
               .read<LoginBloc>()
               .add(GoogleLoginSubmitted(idToken: googleAuth.idToken!));
         }
       }
-    } catch (error) {
+    } catch (error, stacktrace) {
+      debugPrint('Google Sign-Up Error: $error');
+      debugPrint('Google Sign-Up Stacktrace: $stacktrace');
       SnackbarHelper.showErrorSnackbar(
           'An error occurred during Google sign-up.');
     }
