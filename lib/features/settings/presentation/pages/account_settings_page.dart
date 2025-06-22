@@ -192,8 +192,6 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                           onPressed: () async {
                             await sl<TokenRepository>().clearToken();
                             sl<AuthBloc>().add(AuthLoggedOut());
-                            NavigatorService.pushNamedAndRemoveUntil(
-                                Routes.login);
                           },
                           icon: const Icon(Icons.logout, color: Colors.white),
                           label: const Text('Log Out',

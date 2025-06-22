@@ -45,7 +45,7 @@ class AuthImplApi extends AbstractAuthApi {
       );
       return AuthResponse.fromJson(response.data);
     } on DioException catch (e) {
-      throw ServerException(e.response?.data['message'] ?? 'Error de servidor',
+      throw ServerException(e.response?.data['message'] ?? 'Server error',
           e.response?.statusCode,
           error: e.response?.data['error']);
     }
@@ -61,7 +61,7 @@ class AuthImplApi extends AbstractAuthApi {
       return AuthResponse.fromJson(response.data);
     } on DioException catch (e) {
       throw ServerException(
-        e.response?.data['message'] ?? 'Error de servidor',
+        e.response?.data['message'] ?? 'Server error',
         e.response?.statusCode,
         error: e.response?.data['error'],
       );
@@ -92,7 +92,7 @@ class AuthImplApi extends AbstractAuthApi {
       );
     } on DioException catch (e) {
       throw ServerException(
-          e.response?.data['message'] ?? 'Error al registrar token',
+          e.response?.data['message'] ?? 'Server error',
           e.response?.statusCode);
     } on ServerException {
       rethrow;
@@ -112,7 +112,7 @@ class AuthImplApi extends AbstractAuthApi {
       return DeviceTokenRes.fromJson(response.data);
     } on DioException catch (e) {
       throw ServerException(
-          e.response?.data['message'] ?? 'Error al obtener estado del token',
+          e.response?.data['message'] ?? 'Server error',
           e.response?.statusCode);
     } catch (e) {
       throw ServerException(e.toString(), null);

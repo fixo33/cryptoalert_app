@@ -187,106 +187,125 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final authState = context.watch<AuthBloc>().state;
+    return BlocListener<AuthBloc, AuthState>(
+      listener: (context, state) {
+        if (state is! Authenticated) {
+          // Si el usuario ya no está autenticado (ej. cerró sesión),
+          // cerramos todas las rutas que estén por encima de la página principal,
+          // como los modales de configuración o cualquier otra página.
+          if (Navigator.of(context).canPop()) {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+          }
+        }
+      },
+      child: Builder(builder: (context) {
+        final authState = context.watch<AuthBloc>().state;
 
-    if (authState is AuthLoading) {
-      return const SizedBox.shrink();
-    }
-    FlutterNativeSplash.remove();
+        if (authState is AuthLoading) {
+          return const SizedBox.shrink();
+        }
+        FlutterNativeSplash.remove();
 
-    final bool isAuthenticated = authState is Authenticated;
-    if (!isAuthenticated) {
-      return const LandingPage();
-    }
-    return MainScaffold(
-      body: _pages[_selectedIndex],
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: Container(
-        width: 55,
-        height: 55,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.cyanAccent.withOpacity(0.6),
-              blurRadius: 30,
-              spreadRadius: -5,
+        final bool isAuthenticated = authState is Authenticated;
+        if (!isAuthenticated) {
+          return const LandingPage();
+        }
+        return MainScaffold(
+          body: _pages[_selectedIndex],
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerDocked,
+          floatingActionButton: Container(
+            width: 55,
+            height: 55,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.cyanAccent.withOpacity(0.6),
+                  blurRadius: 30,
+                  spreadRadius: -5,
+                ),
+              ],
             ),
-          ],
-        ),
-        child: SizedBox(
-          width: 55,
-          height: 55,
-          child: FloatingActionButton(
-            shape: const CircleBorder(),
-            backgroundColor: Colors.cyanAccent.withOpacity(0.75),
-            onPressed: () {
-              sl<AdInterstitialManager>().showIfAllowed(context,
-                  onAdClosed: () {
-                // Acción a ejecutar después del anuncio, por ejemplo abrir un modal.
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => CreateAlertPage.builder(context),
+            child: SizedBox(
+              width: 55,
+              height: 55,
+              child: FloatingActionButton(
+                shape: const CircleBorder(),
+                backgroundColor: Colors.cyanAccent.withOpacity(0.75),
+                onPressed: () {
+                  sl<AdInterstitialManager>().showIfAllowed(context,
+                      onAdClosed: () {
+                    // Acción a ejecutar después del anuncio, por ejemplo abrir un modal.
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => CreateAlertPage.builder(context),
+                      ),
+                    );
+                  });
+                },
+                tooltip: 'Create Alert',
+                child: Iconify(
+                  MaterialSymbols.alarm_add_outline_rounded,
+                  color: Colors.white,
+                  size: 35,
+                ),
+              ),
+            ),
+          ),
+          bottomNavigationBar: BottomAppBar(
+            color: Colors.white.withOpacity(0.03),
+            shape: const CircularNotchedRectangle(),
+            notchMargin: 10.0,
+            child: SizedBox(
+              height: 40.0,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: <Widget>[
+                  IconButton(
+                    onPressed: () => _onItemTapped(0),
+                    icon: Iconify(
+                      MaterialSymbols.candlestick_chart_outline_rounded,
+                      color:
+                          _selectedIndex == 0 ? Colors.cyanAccent : Colors.grey,
+                      size: 25,
+                    ),
                   ),
-                );
-              });
-            },
-            tooltip: 'Create Alert',
-            child: Iconify(
-              MaterialSymbols.alarm_add_outline_rounded,
-              color: Colors.white,
-              size: 35,
+                  IconButton(
+                    onPressed: () => _onItemTapped(1),
+                    icon: Iconify(
+                      MaterialSymbols.history,
+                      color:
+                          _selectedIndex == 1 ? Colors.cyanAccent : Colors.grey,
+                      size: 25,
+                    ),
+                  ),
+                  const SizedBox(width: 40),
+                  IconButton(
+                    onPressed: () => _onItemTapped(2),
+                    icon: Iconify(
+                      MaterialSymbols.settings,
+                      color:
+                          _selectedIndex == 2 ? Colors.cyanAccent : Colors.grey,
+                      size: 25,
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => _onItemTapped(3),
+                    icon: Iconify(
+                      MaterialSymbols.menu,
+                      color:
+                          _selectedIndex == 3 ? Colors.cyanAccent : Colors.grey,
+                      size: 25,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      ),
-      bottomNavigationBar: BottomAppBar(
-        color: Colors.white.withOpacity(0.03),
-        shape: const CircularNotchedRectangle(),
-        notchMargin: 10.0,
-        child: SizedBox(
-          height: 40.0,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: <Widget>[
-              IconButton(
-                onPressed: () => _onItemTapped(0),
-                icon: Iconify(
-                  MaterialSymbols.candlestick_chart_outline_rounded,
-                  color: _selectedIndex == 0 ? Colors.cyanAccent : Colors.grey,
-                  size: 25,
-                ),
-              ),
-              IconButton(
-                onPressed: () => _onItemTapped(1),
-                icon: Iconify(
-                  MaterialSymbols.history,
-                  color: _selectedIndex == 1 ? Colors.cyanAccent : Colors.grey,
-                  size: 25,
-                ),
-              ),
-              const SizedBox(width: 40),
-              IconButton(
-                onPressed: () => _onItemTapped(2),
-                icon: Iconify(
-                  MaterialSymbols.settings,
-                  color: _selectedIndex == 2 ? Colors.cyanAccent : Colors.grey,
-                  size: 25,
-                ),
-              ),
-              IconButton(
-                onPressed: () => _onItemTapped(3),
-                icon: Iconify(
-                  MaterialSymbols.menu,
-                  color: _selectedIndex == 3 ? Colors.cyanAccent : Colors.grey,
-                  size: 25,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+        );
+      }),
     );
   }
 }

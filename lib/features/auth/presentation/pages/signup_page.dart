@@ -12,6 +12,7 @@ import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/core/utils/snackbar_helper.dart';
 import 'package:tradevigil/shared/presentation/widgets/public_scaffold.dart';
 import 'package:tradevigil/shared/presentation/widgets/social_login_section.dart';
+import 'package:tradevigil/features/auth/presentation/bloc/blocs/auth_bloc.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -50,20 +51,38 @@ class _SignUpPageState extends State<SignUpPage> {
                 end: Alignment.bottomRight,
               ),
             ),
-            child: BlocListener<SignupBloc, SignupState>(
-              listener: (context, state) {
-                if (state is SignupFailure) {
-                  SnackbarHelper.showErrorSnackbar(state.message);
-                } else if (state is SignupSuccess) {
-                  SnackbarHelper.showSuccessSnackbar(
-                      "Registration successful! Please log in.");
-                  // Acción al registrarse exitosamente
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (_) => const LoginPage()),
-                  );
-                }
-              },
+            child: MultiBlocListener(
+              listeners: [
+                BlocListener<SignupBloc, SignupState>(
+                  listener: (context, state) {
+                    if (state is SignupFailure) {
+                      SnackbarHelper.showErrorSnackbar(state.message);
+                    } else if (state is SignupSuccess) {
+                      SnackbarHelper.showSuccessSnackbar(
+                          "Registration successful! Please log in.");
+                      // Acción al registrarse exitosamente
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (_) => const LoginPage()),
+                      );
+                    }
+                  },
+                ),
+                BlocListener<LoginBloc, LoginState>(
+                  listener: (context, state) {
+                    if (state is LoginFailure) {
+                      SnackbarHelper.showErrorSnackbar(state.message);
+                    } else if (state is LoginSuccess) {
+                      // Cuando el login con Google es exitoso, actualizamos el estado general de Auth
+                      // y navegamos a la pantalla principal.
+                      context
+                          .read<AuthBloc>()
+                          .add(AuthLoggedIn(authResponse: state.authResponse));
+                      NavigatorService.pushNamedAndRemoveUntil(Routes.main);
+                    }
+                  },
+                ),
+              ],
               child: Center(
                 child: SingleChildScrollView(
                   child: Padding(
