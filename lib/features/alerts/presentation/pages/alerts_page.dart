@@ -21,6 +21,8 @@ import 'package:tradevigil/features/alerts/presentation/bloc/active_alerts_bloc/
 import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_bloc.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_event.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/alerts_bloc/alerts_state.dart';
+import 'package:iconify_flutter/iconify_flutter.dart';
+import 'package:iconify_flutter/icons/material_symbols.dart';
 
 class AlertsPage extends StatefulWidget {
   const AlertsPage({super.key});
@@ -223,6 +225,75 @@ class _AlertsPageState extends State<AlertsPage> {
                             style: const TextStyle(color: Colors.redAccent)));
                   } else if (st is ActiveAlertsLoaded) {
                     final alerts = st.alerts;
+
+                    if (alerts.isEmpty) {
+                      return Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(
+                                Icons.notifications_active_outlined,
+                                size: 80,
+                                color: Colors.white54,
+                              ),
+                              const SizedBox(height: 24),
+                              const Text(
+                                'No active alerts yet',
+                                style: TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 12),
+                              const Text(
+                                'Create an alert to get notified about market changes.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.white70,
+                                ),
+                              ),
+                              const SizedBox(height: 32),
+                              ElevatedButton.icon(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          CreateAlertPage.builder(context),
+                                    ),
+                                  ).then((_) => _loadAlerts());
+                                },
+                                icon: Iconify(
+                                  MaterialSymbols.alarm_add_outline_rounded,
+                                  color: Colors.black,
+                                  size: 24,
+                                ),
+                                label: const Text('Create New Alert'),
+                                style: ElevatedButton.styleFrom(
+                                  foregroundColor: Colors.black,
+                                  backgroundColor: const Color(0xFF18FFFF),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 24, vertical: 12),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(30),
+                                  ),
+                                  textStyle: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+
                     return RefreshIndicator(
                       onRefresh: _onRefresh,
                       // color: const Color(0xFF18FFFF),

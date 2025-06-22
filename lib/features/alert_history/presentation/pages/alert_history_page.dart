@@ -164,6 +164,44 @@ class _AlertHistoryPageState extends State<AlertHistoryPage> {
                             color: Color(0xFF18FFFF)));
                   } else if (state is AlertHistoryLoaded) {
                     final alerts = state.alerts;
+
+                    if (alerts.isEmpty) {
+                      return const Center(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 32.0),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.history_toggle_off_outlined,
+                                size: 80,
+                                color: Colors.white54,
+                              ),
+                              SizedBox(height: 24),
+                              Text(
+                                'No alert history yet',
+                                style: TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              SizedBox(height: 12),
+                              Text(
+                                'Triggered alerts will be shown here.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.white70,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+
                     return ListView.builder(
                       controller: _scrollController,
                       physics: const AlwaysScrollableScrollPhysics(),
