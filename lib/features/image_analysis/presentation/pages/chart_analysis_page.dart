@@ -6,6 +6,7 @@ import 'package:tradevigil/features/image_analysis/presentation/bloc/chart_analy
 import 'package:tradevigil/features/image_analysis/presentation/widgets/enhanced_image_picker_widget.dart';
 import 'package:tradevigil/features/image_analysis/presentation/widgets/image_preview_grid.dart';
 import 'package:tradevigil/features/image_analysis/presentation/widgets/upload_progress_indicator.dart';
+import 'package:tradevigil/features/image_analysis/presentation/pages/analysis_loading_page.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
 
 class ChartAnalysisPage extends StatefulWidget {
@@ -42,26 +43,27 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
 
   void _startAnalysis() {
     if (_selectedImages.isNotEmpty) {
-      context.read<ChartAnalysisBloc>().add(ImageUploadStartedEvent(_selectedImages));
-      setState(() {
-        _isUploading = true;
-      });
-
-      // Simulate upload completion after 3 seconds (replace with actual upload logic)
-      Future.delayed(const Duration(seconds: 3), () {
-        if (mounted) {
-          final imageUrls = _selectedImages.map((image) => 'uploaded_${image.path}').toList();
-          context.read<ChartAnalysisBloc>().add(ImageUploadCompletedEvent(imageUrls));
-
-          // Start the actual analysis
-          context.read<ChartAnalysisBloc>().add(StartAnalysisEvent(
-            title: 'Chart Analysis',
-            imageUrls: imageUrls,
+      // Navigate to the AnalysisLoadingPage
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => AnalysisLoadingPage(
+            selectedImages: _selectedImages,
             analysisType: 'technical',
-            notes: 'User uploaded ${_selectedImages.length} chart images',
-          ));
-        }
-      });
+            title: 'Chart Analysis',
+            onCancel: () {
+              Navigator.of(context).pop();
+            },
+          ),
+        ),
+      );
+
+      // Start the analysis process
+      context.read<ChartAnalysisBloc>().add(StartAnalysisEvent(
+        title: 'Chart Analysis',
+        imageUrls: _selectedImages.map((image) => image.path).toList(),
+        analysisType: 'technical',
+        notes: 'User uploaded ${_selectedImages.length} chart images',
+      ));
     }
   }
 

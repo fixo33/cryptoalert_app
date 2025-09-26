@@ -81,3 +81,57 @@ class ImageUploadErrorEvent extends ChartAnalysisEvent {
   @override
   List<Object> get props => [errorMessage];
 }
+
+// New events for analysis loading states
+class ChartAnalysisCancelRequested extends ChartAnalysisEvent {
+  const ChartAnalysisCancelRequested();
+}
+
+class ChartAnalysisProgressUpdated extends ChartAnalysisEvent {
+  final double progress;
+  final List<ImageProcessingStatus> imageStatuses;
+  final Duration? estimatedTimeRemaining;
+  final String? currentPhase;
+
+  const ChartAnalysisProgressUpdated({
+    required this.progress,
+    required this.imageStatuses,
+    this.estimatedTimeRemaining,
+    this.currentPhase,
+  });
+
+  @override
+  List<Object?> get props => [progress, imageStatuses, estimatedTimeRemaining, currentPhase];
+}
+
+class ChartAnalysisTimeoutEvent extends ChartAnalysisEvent {
+  final Duration timeoutDuration;
+  final String timeoutMessage;
+
+  const ChartAnalysisTimeoutEvent({
+    required this.timeoutDuration,
+    required this.timeoutMessage,
+  });
+
+  @override
+  List<Object> get props => [timeoutDuration, timeoutMessage];
+}
+
+class ChartAnalysisRetryEvent extends ChartAnalysisEvent {
+  final String title;
+  final List<String> imageUrls;
+  final String analysisType;
+  final String? notes;
+  final int retryAttempt;
+
+  const ChartAnalysisRetryEvent({
+    required this.title,
+    required this.imageUrls,
+    required this.analysisType,
+    this.notes,
+    this.retryAttempt = 1,
+  });
+
+  @override
+  List<Object?> get props => [title, imageUrls, analysisType, notes, retryAttempt];
+}

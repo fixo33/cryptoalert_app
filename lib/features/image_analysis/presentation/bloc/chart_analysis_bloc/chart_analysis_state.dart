@@ -86,3 +86,70 @@ class ChartAnalysisUploadCompleted extends ChartAnalysisState {
 class ChartAnalysisUploadCancelled extends ChartAnalysisState {
   const ChartAnalysisUploadCancelled();
 }
+
+// New states for analysis loading and progress tracking
+class ChartAnalysisAnalyzing extends ChartAnalysisState {
+  final double progress; // 0.0 to 1.0 overall progress
+  final List<ImageProcessingStatus> imageStatuses;
+  final Duration? estimatedTimeRemaining;
+  final bool isCancellable;
+  final String? currentPhase;
+
+  const ChartAnalysisAnalyzing({
+    required this.progress,
+    required this.imageStatuses,
+    this.estimatedTimeRemaining,
+    this.isCancellable = true,
+    this.currentPhase,
+  });
+
+  @override
+  List<Object?> get props => [progress, imageStatuses, estimatedTimeRemaining, isCancellable, currentPhase];
+}
+
+class ChartAnalysisProgress extends ChartAnalysisState {
+  final String currentImageId;
+  final int currentImageIndex;
+  final int totalImages;
+  final String processingPhase; // "uploading", "analyzing", "parsing"
+  final double overallProgress;
+
+  const ChartAnalysisProgress({
+    required this.currentImageId,
+    required this.currentImageIndex,
+    required this.totalImages,
+    required this.processingPhase,
+    required this.overallProgress,
+  });
+
+  @override
+  List<Object> get props => [currentImageId, currentImageIndex, totalImages, processingPhase, overallProgress];
+}
+
+class ChartAnalysisCancelled extends ChartAnalysisState {
+  final String reason;
+  final bool shouldReturnToUpload;
+
+  const ChartAnalysisCancelled({
+    required this.reason,
+    this.shouldReturnToUpload = true,
+  });
+
+  @override
+  List<Object> get props => [reason, shouldReturnToUpload];
+}
+
+class ChartAnalysisTimeout extends ChartAnalysisState {
+  final Duration timeoutDuration;
+  final bool canRetry;
+  final String timeoutMessage;
+
+  const ChartAnalysisTimeout({
+    required this.timeoutDuration,
+    required this.canRetry,
+    required this.timeoutMessage,
+  });
+
+  @override
+  List<Object> get props => [timeoutDuration, canRetry, timeoutMessage];
+}
