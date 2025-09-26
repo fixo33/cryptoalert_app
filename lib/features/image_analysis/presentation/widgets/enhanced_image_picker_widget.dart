@@ -182,13 +182,13 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppColors.primary.withOpacity(0.8),
-            AppColors.primary.withOpacity(0.6),
+            AppColors.primary.withValues(alpha: 0.8),
+            AppColors.primary.withValues(alpha: 0.6),
           ],
         ),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: AppColors.accent.withOpacity(0.3),
+          color: AppColors.accent.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -283,13 +283,13 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
         height: 48,
         decoration: BoxDecoration(
           color: isEnabled
-              ? AppColors.accent.withOpacity(0.1)
-              : Colors.grey.withOpacity(0.1),
+              ? AppColors.accent.withValues(alpha: 0.1)
+              : Colors.grey.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
             color: isEnabled
-                ? AppColors.accent.withOpacity(0.3)
-                : Colors.grey.withOpacity(0.3),
+                ? AppColors.accent.withValues(alpha: 0.3)
+                : Colors.grey.withValues(alpha: 0.3),
             width: 1,
           ),
         ),
@@ -369,10 +369,10 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.orange.withOpacity(0.1),
+        color: Colors.orange.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: Colors.orange.withOpacity(0.3),
+          color: Colors.orange.withValues(alpha: 0.3),
           width: 1,
         ),
       ),

@@ -1,8 +1,5 @@
 part of 'chart_analysis_bloc.dart';
 
-import 'dart:io';
-import 'package:tradevigil/features/image_analysis/presentation/widgets/upload_progress_indicator.dart';
-
 abstract class ChartAnalysisState extends Equatable {
   const ChartAnalysisState();
 

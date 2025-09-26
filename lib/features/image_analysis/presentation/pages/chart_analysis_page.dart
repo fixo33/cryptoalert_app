@@ -245,10 +245,10 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                               margin: const EdgeInsets.only(top: 16),
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withOpacity(0.6),
+                                color: AppColors.primary.withValues(alpha: 0.6),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
-                                  color: AppColors.accent.withOpacity(0.3),
+                                  color: AppColors.accent.withValues(alpha: 0.3),
                                   width: 1,
                                 ),
                               ),
@@ -262,7 +262,7 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      'You have ${state.quota.remainingAnalyses} analysis${state.quota.remainingAnalyses != 1 ? 'es' : ''} remaining today',
+                                      'You have ${state.quota.remainingQuota} analysis${state.quota.remainingQuota != 1 ? 'es' : ''} remaining today',
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 14,
@@ -279,10 +279,10 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                               margin: const EdgeInsets.only(top: 16),
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: Colors.red.withOpacity(0.1),
+                                color: Colors.red.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
-                                  color: Colors.red.withOpacity(0.3),
+                                  color: Colors.red.withValues(alpha: 0.3),
                                   width: 1,
                                 ),
                               ),

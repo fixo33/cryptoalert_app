@@ -137,13 +137,13 @@ class _ImagePreviewGridState extends State<ImagePreviewGrid>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppColors.primary.withOpacity(0.6),
-              AppColors.primary.withOpacity(0.4),
+              AppColors.primary.withValues(alpha: 0.6),
+              AppColors.primary.withValues(alpha: 0.4),
             ],
           ),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: AppColors.accent.withOpacity(0.2),
+            color: AppColors.accent.withValues(alpha: 0.2),
             width: 1,
           ),
         ),
@@ -189,10 +189,10 @@ class _ImagePreviewGridState extends State<ImagePreviewGrid>
               vertical: 4,
             ),
             decoration: BoxDecoration(
-              color: AppColors.accent.withOpacity(0.2),
+              color: AppColors.accent.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: AppColors.accent.withOpacity(0.3),
+                color: AppColors.accent.withValues(alpha: 0.3),
                 width: 1,
               ),
             ),
@@ -245,7 +245,7 @@ class _ImagePreviewGridState extends State<ImagePreviewGrid>
               borderRadius: BorderRadius.circular(8),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.3),
+                  color: Colors.black.withValues(alpha: 0.3),
                   blurRadius: 4,
                   offset: const Offset(0, 2),
                 ),
@@ -294,7 +294,7 @@ class _ImagePreviewGridState extends State<ImagePreviewGrid>
                           begin: Alignment.topRight,
                           end: Alignment.center,
                           colors: [
-                            Colors.black.withOpacity(0.3),
+                            Colors.black.withValues(alpha: 0.3),
                             Colors.transparent,
                           ],
                           stops: const [0.0, 0.5],
@@ -321,7 +321,7 @@ class _ImagePreviewGridState extends State<ImagePreviewGrid>
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.3),
+                      color: Colors.black.withValues(alpha: 0.3),
                       blurRadius: 2,
                       offset: const Offset(0, 1),
                     ),
@@ -345,7 +345,7 @@ class _ImagePreviewGridState extends State<ImagePreviewGrid>
                 width: 20,
                 height: 20,
                 decoration: BoxDecoration(
-                  color: AppColors.accent.withOpacity(0.8),
+                  color: AppColors.accent.withValues(alpha: 0.8),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: const Icon(
@@ -366,7 +366,7 @@ class _ImagePreviewGridState extends State<ImagePreviewGrid>
                 vertical: 2,
               ),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.6),
+                color: Colors.black.withValues(alpha: 0.6),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(

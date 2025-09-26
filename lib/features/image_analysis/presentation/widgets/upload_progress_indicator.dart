@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
@@ -149,18 +148,18 @@ class _UploadProgressIndicatorState extends State<UploadProgressIndicator>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              AppColors.primary.withOpacity(0.9),
-              AppColors.primary.withOpacity(0.7),
+              AppColors.primary.withValues(alpha: 0.9),
+              AppColors.primary.withValues(alpha: 0.7),
             ],
           ),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: AppColors.accent.withOpacity(0.3),
+            color: AppColors.accent.withValues(alpha: 0.3),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),
@@ -197,7 +196,7 @@ class _UploadProgressIndicatorState extends State<UploadProgressIndicator>
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.accent.withOpacity(0.3),
+                  color: AppColors.accent.withValues(alpha: 0.3),
                   blurRadius: 4,
                   spreadRadius: 1,
                 ),
@@ -227,7 +226,7 @@ class _UploadProgressIndicatorState extends State<UploadProgressIndicator>
                 Text(
                   _formatTime(widget.estimatedTimeRemaining!),
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                     fontSize: 12,
                   ),
                 ),
@@ -241,7 +240,7 @@ class _UploadProgressIndicatorState extends State<UploadProgressIndicator>
               vertical: 4,
             ),
             decoration: BoxDecoration(
-              color: AppColors.accent.withOpacity(0.2),
+              color: AppColors.accent.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -260,10 +259,10 @@ class _UploadProgressIndicatorState extends State<UploadProgressIndicator>
             child: Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.2),
+                color: Colors.red.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: Colors.red.withOpacity(0.3),
+                  color: Colors.red.withValues(alpha: 0.3),
                   width: 1,
                 ),
               ),
@@ -308,7 +307,7 @@ class _UploadProgressIndicatorState extends State<UploadProgressIndicator>
           borderRadius: BorderRadius.circular(4),
           child: LinearProgressIndicator(
             value: widget.overallProgress,
-            backgroundColor: Colors.white.withOpacity(0.2),
+            backgroundColor: Colors.white.withValues(alpha: 0.2),
             valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
             minHeight: 6,
           ),
@@ -370,10 +369,10 @@ class _UploadProgressIndicatorState extends State<UploadProgressIndicator>
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: statusColor.withOpacity(0.2),
+          color: statusColor.withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -404,7 +403,7 @@ class _UploadProgressIndicatorState extends State<UploadProgressIndicator>
                     borderRadius: BorderRadius.circular(2),
                     child: LinearProgressIndicator(
                       value: progress.progress,
-                      backgroundColor: Colors.white.withOpacity(0.1),
+                      backgroundColor: Colors.white.withValues(alpha: 0.1),
                       valueColor: AlwaysStoppedAnimation<Color>(statusColor),
                       minHeight: 3,
                     ),
@@ -415,7 +414,7 @@ class _UploadProgressIndicatorState extends State<UploadProgressIndicator>
                   Text(
                     progress.errorMessage!,
                     style: TextStyle(
-                      color: Colors.red.withOpacity(0.8),
+                      color: Colors.red.withValues(alpha: 0.8),
                       fontSize: 10,
                     ),
                   ),
@@ -442,10 +441,10 @@ class _UploadProgressIndicatorState extends State<UploadProgressIndicator>
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.red.withOpacity(0.1),
+        color: Colors.red.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: Colors.red.withOpacity(0.3),
+          color: Colors.red.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
