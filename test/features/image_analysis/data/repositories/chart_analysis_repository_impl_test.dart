@@ -13,7 +13,8 @@ import 'package:tradevigil/features/image_analysis/domain/entities/risk_assessme
 import 'package:tradevigil/features/image_analysis/domain/enums/analysis_status.dart';
 import 'package:tradevigil/features/image_analysis/domain/enums/chart_analysis_type.dart';
 
-class MockAbstractChartAnalysisApi extends Mock implements AbstractChartAnalysisApi {}
+class MockAbstractChartAnalysisApi extends Mock
+    implements AbstractChartAnalysisApi {}
 
 void main() {
   late ChartAnalysisRepositoryImpl repository;
@@ -50,10 +51,10 @@ void main() {
       test('should return ChartAnalysis when API call is successful', () async {
         // arrange
         when(mockApi.createChartAnalysis(
-          title: any,
-          imageUrls: any,
-          analysisType: any,
-          notes: any,
+          title: any as String,
+          imageUrls: any as List<String>,
+          analysisType: any as String,
+          notes: any as String,
         )).thenAnswer((_) async => testAnalysis);
 
         // act
@@ -74,13 +75,14 @@ void main() {
         ));
       });
 
-      test('should return ServerFailure when API throws ServerException', () async {
+      test('should return ServerFailure when API throws ServerException',
+          () async {
         // arrange
         when(mockApi.createChartAnalysis(
-          title: any,
-          imageUrls: any,
-          analysisType: any,
-          notes: any,
+          title: any as String,
+          imageUrls: any as List<String>,
+          analysisType: any as String,
+          notes: any as String,
         )).thenThrow(ServerException('Server error', 500));
 
         // act
@@ -96,17 +98,18 @@ void main() {
     });
 
     group('getAnalysisHistory', () {
-      test('should return list of ChartAnalysis when API call is successful', () async {
+      test('should return list of ChartAnalysis when API call is successful',
+          () async {
         // arrange
         final testList = [testAnalysis];
         when(mockApi.getAnalysisHistory(
-          page: any,
-          limit: any,
-          title: any,
-          dateFrom: any,
-          dateTo: any,
-          type: any,
-          status: any,
+          page: any as int,
+          limit: any as int,
+          title: any as String,
+          dateFrom: any as String,
+          dateTo: any as String,
+          type: any as String,
+          status: any as String,
         )).thenAnswer((_) async => testList);
 
         // act
@@ -129,7 +132,8 @@ void main() {
     group('getAnalysisById', () {
       test('should return ChartAnalysis when API call is successful', () async {
         // arrange
-        when(mockApi.getAnalysisById(any)).thenAnswer((_) async => testAnalysis);
+        when(mockApi.getAnalysisById(any as String))
+            .thenAnswer((_) async => testAnalysis);
 
         // act
         final result = await repository.getAnalysisById('1');
@@ -143,7 +147,8 @@ void main() {
     group('deleteAnalysis', () {
       test('should return success when API call is successful', () async {
         // arrange
-        when(mockApi.deleteAnalysis(any)).thenAnswer((_) async => Future.value());
+        when(mockApi.deleteAnalysis(any as String))
+            .thenAnswer((_) async => Future.value());
 
         // act
         final result = await repository.deleteAnalysis('1');
