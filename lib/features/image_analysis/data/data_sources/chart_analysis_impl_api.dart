@@ -38,6 +38,8 @@ class ChartAnalysisImplApi extends AbstractChartAnalysisApi {
         e.response?.statusCode,
         error: e.response?.data['error'],
       );
+    } on ServerException {
+      rethrow;
     } catch (e) {
       throw ServerException(e.toString(), 0);
     }

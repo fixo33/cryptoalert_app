@@ -120,11 +120,8 @@ void main() {
       });
 
       test('should throw error for suspicious URL patterns', () async {
+        // URLs that pass regex but get caught by suspicious pattern check
         final suspiciousUrls = [
-          'javascript:alert("test")',
-          'data:text/html,<script>alert("test")</script>',
-          'file:///etc/passwd',
-          'ftp://example.com/file',
           'http://localhost/image.jpg',
           'http://127.0.0.1/image.jpg',
           'http://0.0.0.0/image.jpg',
@@ -143,6 +140,32 @@ void main() {
               contains('Suspicious URL pattern detected'),
             )),
             reason: 'Should reject suspicious URL: $url',
+          );
+        }
+      });
+
+      test('should throw error for URLs with invalid schemes', () async {
+        // URLs that get caught by regex validation
+        final invalidSchemeUrls = [
+          'javascript:alert("test")',
+          'data:text/html,<script>alert("test")</script>',
+          'file:///etc/passwd',
+          'ftp://example.com/file',
+        ];
+
+        for (final url in invalidSchemeUrls) {
+          expect(
+            () => api.createChartAnalysis(
+              title: 'Test Analysis',
+              imageUrls: [url],
+              analysisType: 'TECHNICAL',
+            ),
+            throwsA(isA<ServerException>().having(
+              (e) => e.firstMessage,
+              'message',
+              contains('Invalid image URL format'),
+            )),
+            reason: 'Should reject invalid scheme URL: $url',
           );
         }
       });
