@@ -32,6 +32,10 @@ import 'package:tradevigil/features/alerts/presentation/bloc/active_alerts_bloc/
 import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_event.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
 import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_bloc/alert_limit_bloc.dart';
+import 'package:tradevigil/features/image_analysis/presentation/bloc/chart_analysis_bloc/chart_analysis_bloc.dart';
+import 'package:tradevigil/features/image_analysis/presentation/bloc/analysis_history_bloc/analysis_history_bloc.dart';
+import 'package:tradevigil/features/image_analysis/presentation/bloc/quota_bloc/quota_bloc.dart';
+import 'package:tradevigil/features/image_analysis/presentation/pages/chart_analysis_page.dart';
 import 'package:tradevigil/shared/presentation/widgets/main_scaffold.dart';
 
 void main() async {
@@ -95,6 +99,15 @@ class MyApp extends StatelessWidget {
         BlocProvider<PlansBloc>(
           create: (context) => sl<PlansBloc>(),
         ),
+        BlocProvider<ChartAnalysisBloc>(
+          create: (context) => sl<ChartAnalysisBloc>(),
+        ),
+        BlocProvider<AnalysisHistoryBloc>(
+          create: (context) => sl<AnalysisHistoryBloc>(),
+        ),
+        BlocProvider<QuotaBloc>(
+          create: (context) => sl<QuotaBloc>(),
+        ),
       ],
       child: MaterialApp(
         title: 'TradeVigil',
@@ -129,6 +142,7 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
   final List<Widget> _pages = const [
     AlertsPage(),
     AlertHistoryPage(),
+    ChartAnalysisPage(),
     SettingsPage(),
     MenuPage(),
   ];
@@ -158,7 +172,7 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
   }
 
   void _onItemTapped(int index) {
-    if (index == 2) {
+    if (index == 3) {
       showModalBottomSheet(
         useSafeArea: true,
         context: context,
@@ -168,7 +182,7 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
       );
       return;
     }
-    if (index == 3) {
+    if (index == 4) {
       showModalBottomSheet(
         useSafeArea: true,
         context: context,
@@ -285,7 +299,7 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
                   IconButton(
                     onPressed: () => _onItemTapped(2),
                     icon: Iconify(
-                      MaterialSymbols.settings,
+                      MaterialSymbols.analytics_outline_rounded,
                       color:
                           _selectedIndex == 2 ? Colors.cyanAccent : Colors.grey,
                       size: 25,
@@ -294,9 +308,18 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
                   IconButton(
                     onPressed: () => _onItemTapped(3),
                     icon: Iconify(
-                      MaterialSymbols.menu,
+                      MaterialSymbols.settings,
                       color:
                           _selectedIndex == 3 ? Colors.cyanAccent : Colors.grey,
+                      size: 25,
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => _onItemTapped(4),
+                    icon: Iconify(
+                      MaterialSymbols.menu,
+                      color:
+                          _selectedIndex == 4 ? Colors.cyanAccent : Colors.grey,
                       size: 25,
                     ),
                   ),

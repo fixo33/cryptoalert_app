@@ -13,6 +13,7 @@ import 'package:tradevigil/features/settings/settings_injections.dart';
 import 'package:tradevigil/features/subscriptions/subscriptions_injections.dart';
 import 'package:tradevigil/features/transaction/transaction_injections.dart';
 import 'package:tradevigil/features/user/user_injections.dart';
+import 'package:tradevigil/features/image_analysis/image_analysis_injections.dart';
 import 'package:tradevigil/shared/app_injections.dart';
 import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 import 'package:get_it/get_it.dart';
@@ -41,6 +42,7 @@ setupDependencies() async {
   initTransactionInjections();
   initContactInjections();
   initAlertHistoryInjections();
+  initImageAnalysisInjections();
 
   // Registrar el servicio de compras in-app
   sl.registerLazySingleton<InAppPurchaseService>(() => InAppPurchaseService());

@@ -10,6 +10,9 @@ import 'package:tradevigil/features/alerts/presentation/pages/alerts_page.dart';
 import 'package:tradevigil/features/settings/presentation/pages/settings_page.dart';
 import 'package:tradevigil/features/contact/presentation/pages/contact_us_page.dart';
 import 'package:tradevigil/features/alert_history/presentation/pages/alert_history_page.dart';
+import 'package:tradevigil/features/image_analysis/presentation/pages/chart_analysis_page.dart';
+import 'package:tradevigil/features/image_analysis/presentation/pages/analysis_result_page.dart';
+import 'package:tradevigil/features/image_analysis/presentation/pages/analysis_history_page.dart';
 // Importar las demás páginas según corresponda
 
 class Routes {
@@ -27,6 +30,9 @@ class Routes {
   // Agregar más rutas según se necesite
   static const String changePassword =
       '/change_password'; // Nueva ruta para Change Password
+  static const String chartAnalysis = '/chart_analysis';
+  static const String analysisResult = '/analysis_result';
+  static const String analysisHistory = '/analysis_history';
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -56,6 +62,12 @@ class Routes {
         return MaterialPageRoute(
           builder: (_) => const ChangePasswordPage(),
         );
+      case chartAnalysis:
+        return MaterialPageRoute(builder: (_) => const ChartAnalysisPage());
+      case analysisResult:
+        return MaterialPageRoute(builder: (_) => const AnalysisResultPage());
+      case Routes.analysisHistory:
+        return MaterialPageRoute(builder: (_) => const AnalysisHistoryPage());
       default:
         return MaterialPageRoute(
           builder: (_) => const Scaffold(

@@ -1,0 +1,56 @@
+part of 'chart_analysis_bloc.dart';
+
+abstract class ChartAnalysisState extends Equatable {
+  const ChartAnalysisState();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class ChartAnalysisInitial extends ChartAnalysisState {
+  const ChartAnalysisInitial();
+}
+
+class ChartAnalysisLoading extends ChartAnalysisState {
+  const ChartAnalysisLoading();
+}
+
+class ChartAnalysisCompleted extends ChartAnalysisState {
+  final ChartAnalysis analysis;
+
+  const ChartAnalysisCompleted(this.analysis);
+
+  @override
+  List<Object> get props => [analysis];
+}
+
+class ChartAnalysisError extends ChartAnalysisState {
+  final String message;
+
+  const ChartAnalysisError(this.message);
+
+  @override
+  List<Object> get props => [message];
+}
+
+class ChartAnalysisQuotaExceeded extends ChartAnalysisState {
+  final AnalysisQuota quota;
+
+  const ChartAnalysisQuotaExceeded(this.quota);
+
+  @override
+  List<Object> get props => [quota];
+}
+
+class ChartAnalysisAdShowing extends ChartAnalysisState {
+  const ChartAnalysisAdShowing();
+}
+
+class ChartAnalysisQuotaChecked extends ChartAnalysisState {
+  final AnalysisQuota quota;
+
+  const ChartAnalysisQuotaChecked(this.quota);
+
+  @override
+  List<Object> get props => [quota];
+}
