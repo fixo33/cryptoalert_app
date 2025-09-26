@@ -1,5 +1,8 @@
 part of 'chart_analysis_bloc.dart';
 
+import 'dart:io';
+import 'package:tradevigil/features/image_analysis/presentation/widgets/upload_progress_indicator.dart';
+
 abstract class ChartAnalysisState extends Equatable {
   const ChartAnalysisState();
 
@@ -53,4 +56,36 @@ class ChartAnalysisQuotaChecked extends ChartAnalysisState {
 
   @override
   List<Object> get props => [quota];
+}
+
+class ChartAnalysisImagesSelected extends ChartAnalysisState {
+  final List<File> images;
+
+  const ChartAnalysisImagesSelected(this.images);
+
+  @override
+  List<Object> get props => [images];
+}
+
+class ChartAnalysisUploading extends ChartAnalysisState {
+  final double overallProgress;
+  final List<UploadProgress> imageProgress;
+
+  const ChartAnalysisUploading(this.overallProgress, this.imageProgress);
+
+  @override
+  List<Object> get props => [overallProgress, imageProgress];
+}
+
+class ChartAnalysisUploadCompleted extends ChartAnalysisState {
+  final List<String> uploadedImageUrls;
+
+  const ChartAnalysisUploadCompleted(this.uploadedImageUrls);
+
+  @override
+  List<Object> get props => [uploadedImageUrls];
+}
+
+class ChartAnalysisUploadCancelled extends ChartAnalysisState {
+  const ChartAnalysisUploadCancelled();
 }
