@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tradevigil/core/theme/app_colors.dart';
+import 'package:tradevigil/shared/theme/app_colors.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/analysis_quota.dart';
 
 class QuotaLimitDialog extends StatelessWidget {
@@ -21,26 +21,32 @@ class QuotaLimitDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.transparent,
-      child: Container(
-        padding: EdgeInsets.all(24.w),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              AppColors.darkBlue.withOpacity(0.95),
-              AppColors.primaryDark.withOpacity(0.95),
-            ],
-          ),
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: AppColors.accent.withOpacity(0.3),
-            width: 1,
-          ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.8,
+          maxWidth: MediaQuery.of(context).size.width * 0.9,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        child: Container(
+          padding: EdgeInsets.all(24.w),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                AppColors.darkBlue.withOpacity( 0.95),
+                AppColors.primaryDark.withOpacity( 0.95),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(
+              color: AppColors.accent.withOpacity( 0.3),
+              width: 1,
+            ),
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
             Icon(
               Icons.warning_amber_rounded,
               color: AppColors.accent,
@@ -89,7 +95,9 @@ class QuotaLimitDialog extends StatelessWidget {
             _buildUpgradeButton(),
             SizedBox(height: 12.h),
             _buildCancelButton(),
-          ],
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -101,13 +109,13 @@ class QuotaLimitDialog extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.accent.withOpacity(0.1),
-            AppColors.accent.withOpacity(0.05),
+            AppColors.accent.withOpacity( 0.1),
+            AppColors.accent.withOpacity( 0.05),
           ],
         ),
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: AppColors.accent.withOpacity(0.3),
+          color: AppColors.accent.withOpacity( 0.3),
           width: 1,
         ),
       ),
@@ -166,7 +174,7 @@ class QuotaLimitDialog extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [AppColors.accent, AppColors.accent.withOpacity(0.8)],
+          colors: [AppColors.accent, AppColors.accent.withOpacity( 0.8)],
         ),
         borderRadius: BorderRadius.circular(12.r),
       ),
@@ -186,12 +194,14 @@ class QuotaLimitDialog extends StatelessWidget {
                   size: 20.sp,
                 ),
                 SizedBox(width: 8.w),
-                Text(
-                  'Upgrade a Premium',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
+                Flexible(
+                  child: Text(
+                    'Upgrade a Premium',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],

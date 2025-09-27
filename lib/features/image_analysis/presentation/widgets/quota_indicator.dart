@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tradevigil/core/theme/app_colors.dart';
+import 'package:tradevigil/shared/theme/app_colors.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/analysis_quota.dart';
 
 class QuotaIndicator extends StatelessWidget {
@@ -26,13 +26,13 @@ class QuotaIndicator extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              AppColors.darkBlue.withOpacity(0.8),
-              AppColors.primaryDark.withOpacity(0.8),
+              AppColors.darkBlue.withOpacity( 0.8),
+              AppColors.primaryDark.withOpacity( 0.8),
             ],
           ),
           borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
-            color: _getQuotaColor().withOpacity(0.3),
+            color: _getQuotaColor().withOpacity( 0.3),
             width: 1,
           ),
         ),
@@ -68,13 +68,13 @@ class QuotaIndicator extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.accent.withOpacity(0.2),
-            AppColors.accent.withOpacity(0.1),
+            AppColors.accent.withOpacity( 0.2),
+            AppColors.accent.withOpacity( 0.1),
           ],
         ),
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: AppColors.accent.withOpacity(0.3),
+          color: AppColors.accent.withOpacity( 0.3),
           width: 1,
         ),
       ),
@@ -119,7 +119,7 @@ class QuotaIndicator extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
-        color: _getQuotaColor().withOpacity(0.2),
+        color: _getQuotaColor().withOpacity( 0.2),
         borderRadius: BorderRadius.circular(8.r),
       ),
       child: Icon(
@@ -173,7 +173,7 @@ class QuotaIndicator extends StatelessWidget {
               child: Container(
                 height: 4.h,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withOpacity( 0.2),
                   borderRadius: BorderRadius.circular(2.r),
                 ),
                 child: FractionallySizedBox(

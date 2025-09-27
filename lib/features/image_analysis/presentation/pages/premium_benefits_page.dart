@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tradevigil/core/theme/app_colors.dart';
-import 'package:tradevigil/core/widgets/futuristic_background.dart';
+import 'package:tradevigil/shared/theme/app_colors.dart';
+import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
 import 'package:tradevigil/core/service/analytics_service.dart';
 import 'package:tradevigil/core/di/injector.dart';
 

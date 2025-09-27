@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tradevigil/core/theme/app_colors.dart';
+import 'package:tradevigil/shared/theme/app_colors.dart';
 
 class PremiumUpgradePrompt extends StatelessWidget {
   final VoidCallback onUpgrade;

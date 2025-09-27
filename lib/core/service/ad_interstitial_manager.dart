@@ -143,13 +143,11 @@ class AdInterstitialManager {
         }
       }
 
-      bool adWatchedSuccessfully = false;
       _interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
         onAdDismissedFullScreenContent: (ad) async {
           ad.dispose();
           await _incrementAdsShown();
           await _loadInterstitialAd();
-          adWatchedSuccessfully = true;
           await analytics.logAdCompletion('interstitial_quota_boost', planType, true);
           onAdWatched?.call();
         },

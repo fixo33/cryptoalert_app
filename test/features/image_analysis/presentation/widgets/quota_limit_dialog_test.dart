@@ -15,11 +15,14 @@ void main() {
       designSize: const Size(375, 812),
       builder: (context, child) => MaterialApp(
         home: Scaffold(
-          body: QuotaLimitDialog(
-            quota: quota,
-            onUpgrade: onUpgrade ?? () {},
-            onWatchAd: onWatchAd ?? () {},
-            onCancel: onCancel ?? () {},
+          body: Container(
+            height: 1200, // Make it taller to accommodate the dialog
+            child: QuotaLimitDialog(
+              quota: quota,
+              onUpgrade: onUpgrade ?? () {},
+              onWatchAd: onWatchAd ?? () {},
+              onCancel: onCancel ?? () {},
+            ),
           ),
         ),
       ),
@@ -81,6 +84,8 @@ void main() {
         onWatchAd: () => adCallbackCalled = true,
       ));
 
+      // Scroll to make the button visible if needed
+      await tester.scrollUntilVisible(find.text('Ver Anuncio'), 100);
       await tester.tap(find.text('Ver Anuncio'));
       await tester.pump();
 
@@ -95,6 +100,7 @@ void main() {
         onUpgrade: () => upgradeCallbackCalled = true,
       ));
 
+      await tester.scrollUntilVisible(find.text('Upgrade a Premium'), 100);
       await tester.tap(find.text('Upgrade a Premium'));
       await tester.pump();
 
@@ -109,6 +115,7 @@ void main() {
         onCancel: () => cancelCallbackCalled = true,
       ));
 
+      await tester.scrollUntilVisible(find.text('Cancelar'), 100);
       await tester.tap(find.text('Cancelar'));
       await tester.pump();
 
