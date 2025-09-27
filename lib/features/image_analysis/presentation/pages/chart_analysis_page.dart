@@ -98,6 +98,12 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+                    const Spacer(),
+                    IconButton(
+                      icon: const Icon(Icons.history, color: AppColors.accent),
+                      onPressed: () => Navigator.pushNamed(context, '/analysis_history'),
+                      tooltip: 'Analysis History',
+                    ),
                   ],
                 ),
               ),

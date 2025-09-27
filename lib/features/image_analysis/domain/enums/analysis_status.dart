@@ -22,6 +22,21 @@ extension AnalysisStatusExtension on AnalysisStatus {
     }
   }
 
+  String get displayName {
+    switch (this) {
+      case AnalysisStatus.pending:
+        return 'Pending';
+      case AnalysisStatus.processing:
+        return 'Processing';
+      case AnalysisStatus.completed:
+        return 'Completed';
+      case AnalysisStatus.failed:
+        return 'Failed';
+      case AnalysisStatus.cancelled:
+        return 'Cancelled';
+    }
+  }
+
   static AnalysisStatus fromString(String status) {
     switch (status.toUpperCase()) {
       case 'PENDING':

@@ -19,6 +19,19 @@ extension ChartAnalysisTypeExtension on ChartAnalysisType {
     }
   }
 
+  String get displayName {
+    switch (this) {
+      case ChartAnalysisType.technical:
+        return 'Technical';
+      case ChartAnalysisType.wyckoff:
+        return 'Wyckoff';
+      case ChartAnalysisType.smartMoney:
+        return 'Smart Money';
+      case ChartAnalysisType.comprehensive:
+        return 'Comprehensive';
+    }
+  }
+
   static ChartAnalysisType fromString(String type) {
     switch (type.toUpperCase()) {
       case 'TECHNICAL':
