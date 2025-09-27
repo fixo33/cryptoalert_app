@@ -111,7 +111,8 @@ class AnalysisHistoryCard extends StatelessWidget {
                                   size: 30,
                                 );
                               },
-                              loadingBuilder: (context, child, loadingProgress) {
+                              loadingBuilder:
+                                  (context, child, loadingProgress) {
                                 if (loadingProgress == null) return child;
                                 return const Center(
                                   child: CircularProgressIndicator(
@@ -159,7 +160,8 @@ class AnalysisHistoryCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          DateFormat('MMM dd, yyyy • HH:mm').format(analysis.createdAt),
+                          DateFormat('MMM dd, yyyy • HH:mm')
+                              .format(analysis.createdAt),
                           style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 12,
@@ -188,13 +190,11 @@ class AnalysisHistoryCard extends StatelessWidget {
                   ),
                 ],
               ),
-
               if (analysis.metadata != null) ...[
                 const SizedBox(height: 12),
                 _buildMetadataRow(),
               ],
-
-              if (analysis.analysisResult?.summary?.isNotEmpty == true) ...[
+              if (analysis.analysisResult?.summary.isNotEmpty == true) ...[
                 const SizedBox(height: 12),
                 Container(
                   padding: const EdgeInsets.all(8),
@@ -203,7 +203,7 @@ class AnalysisHistoryCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
-                    analysis.analysisResult!.summary!,
+                    analysis.analysisResult!.summary,
                     style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 12,
@@ -285,12 +285,12 @@ class AnalysisHistoryCard extends StatelessWidget {
       children: [
         _buildMetadataItem(
           icon: Icons.timer,
-          label: '${metadata.processingTime}s',
+          label: '${(metadata.processingTimeMs / 1000).toStringAsFixed(1)}s',
         ),
         const SizedBox(width: 16),
         _buildMetadataItem(
           icon: Icons.image,
-          label: '${metadata.imageCount}',
+          label: '${analysis.imageUrls.length}',
         ),
         const SizedBox(width: 16),
         _buildMetadataItem(
