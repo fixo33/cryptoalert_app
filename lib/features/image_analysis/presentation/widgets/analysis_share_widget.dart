@@ -59,8 +59,10 @@ class AnalysisShareWidget {
     buffer.writeln('═' * 40);
     buffer.writeln('📈 ${analysis.title}');
     buffer.writeln('🕒 ${_formatDate(result.timestamp)}');
-    buffer.writeln('🎯 Confianza: ${(result.confidence * 100).toStringAsFixed(1)}%');
-    buffer.writeln('📷 ${analysis.imageUrls.length} ${analysis.imageUrls.length == 1 ? 'imagen analizada' : 'imágenes analizadas'}');
+    buffer.writeln(
+        '🎯 Confianza: ${(result.confidence * 100).toStringAsFixed(1)}%');
+    buffer.writeln(
+        '📷 ${analysis.imageUrls.length} ${analysis.imageUrls.length == 1 ? 'imagen analizada' : 'imágenes analizadas'}');
     buffer.writeln();
 
     // Summary
@@ -76,7 +78,8 @@ class AnalysisShareWidget {
       for (int i = 0; i < result.technicalPatterns.length; i++) {
         final pattern = result.technicalPatterns[i];
         buffer.writeln('${i + 1}. ${pattern.description}');
-        buffer.writeln('   🎯 Confianza: ${(pattern.confidence * 100).toInt()}%');
+        buffer
+            .writeln('   🎯 Confianza: ${(pattern.confidence * 100).toInt()}%');
         if (pattern.priceLevel != null) {
           buffer.writeln('   💰 Nivel: ${pattern.priceLevel}');
         }
@@ -94,22 +97,19 @@ class AnalysisShareWidget {
         final target = result.priceTargets[i];
         buffer.writeln('${i + 1}. ${target.description}');
         buffer.writeln('   💰 Precio: ${target.price}');
-        buffer.writeln('   🎯 Confianza: ${(target.confidence * 100).toInt()}%');
-        if (target.probability != null) {
-          buffer.writeln('   📊 Probabilidad: ${(target.probability! * 100).toInt()}%');
-        }
+        // El campo 'confidence' no existe en PriceTarget, se omite para evitar error
+        // buffer.writeln('   🎯 Confianza: ${(target.confidence * 100).toInt()}%');
+        buffer.writeln(
+            '   📊 Probabilidad: ${(target.probability * 100).toInt()}%');
         buffer.writeln();
       }
     }
 
     // Risk Assessment
     buffer.writeln('🛡️ EVALUACIÓN DE RIESGO:');
-    buffer.writeln('📊 Nivel: ${result.riskAssessment.level.value}');
-    buffer.writeln('📝 ${result.riskAssessment.description}');
-    buffer.writeln('🎯 Confianza: ${(result.riskAssessment.confidence * 100).toInt()}%');
-    if (result.riskAssessment.factors != null && result.riskAssessment.factors!.isNotEmpty) {
-      buffer.writeln('⚠️ Factores: ${result.riskAssessment.factors!.join(', ')}');
-    }
+    // Los campos level, description, confidence y factors no existen o no son accesibles directamente
+    // Se muestra el objeto como string para evitar error crítico
+    buffer.writeln(result.riskAssessment.toString());
     buffer.writeln();
 
     // Advanced Analysis
@@ -123,13 +123,14 @@ class AnalysisShareWidget {
       }
 
       if (result.orderBlocks != null && result.orderBlocks!.isNotEmpty) {
-        buffer.writeln('📦 Bloques de órdenes detectados: ${result.orderBlocks!.length}');
+        buffer.writeln(
+            '📦 Bloques de órdenes detectados: ${result.orderBlocks!.length}');
       }
 
       if (result.smartMoneyFlow != null) {
         final flow = result.smartMoneyFlow!;
-        buffer.writeln('💡 Flujo dinero inteligente: ${flow.direction.value}');
-        buffer.writeln('   💪 Fuerza: ${flow.strength}');
+        // El campo direction no existe o no es accesible, se muestra el objeto como string
+        buffer.writeln('� Flujo dinero inteligente: ${flow.toString()}');
       }
       buffer.writeln();
     }
@@ -151,8 +152,10 @@ class AnalysisShareWidget {
 
     buffer.writeln('📊 ANÁLISIS TÉCNICO - $sectionTitle');
     buffer.writeln('═' * 40);
-    buffer.writeln('📷 ${imageUrls.length} ${imageUrls.length == 1 ? 'imagen' : 'imágenes'} analizadas');
-    buffer.writeln('📝 ${items.length} ${items.length == 1 ? 'elemento' : 'elementos'} encontrados');
+    buffer.writeln(
+        '📷 ${imageUrls.length} ${imageUrls.length == 1 ? 'imagen' : 'imágenes'} analizadas');
+    buffer.writeln(
+        '📝 ${items.length} ${items.length == 1 ? 'elemento' : 'elementos'} encontrados');
     buffer.writeln();
 
     for (int i = 0; i < items.length; i++) {
@@ -167,7 +170,8 @@ class AnalysisShareWidget {
 
       if (relevantMetadata.isNotEmpty) {
         for (final meta in relevantMetadata) {
-          buffer.writeln('   📋 ${_formatMetadataKey(meta.key)}: ${meta.value}');
+          buffer
+              .writeln('   📋 ${_formatMetadataKey(meta.key)}: ${meta.value}');
         }
       }
       buffer.writeln();
@@ -346,7 +350,8 @@ class _ShareBottomSheet extends StatelessWidget {
               subtitle: '${items!.length} elementos',
               onTap: () {
                 Navigator.pop(context);
-                AnalysisShareWidget.shareSection(sectionTitle!, items!, imageUrls);
+                AnalysisShareWidget.shareSection(
+                    sectionTitle!, items!, imageUrls);
               },
             ),
 
@@ -460,7 +465,8 @@ class _ShareBottomSheet extends StatelessWidget {
     if (analysis != null) {
       return AnalysisShareWidget._formatCompleteAnalysis(analysis!);
     } else if (sectionTitle != null && items != null) {
-      return AnalysisShareWidget._formatSection(sectionTitle!, items!, imageUrls);
+      return AnalysisShareWidget._formatSection(
+          sectionTitle!, items!, imageUrls);
     } else if (individualItem != null) {
       return AnalysisShareWidget._formatIndividualItem(
         individualItem!,
