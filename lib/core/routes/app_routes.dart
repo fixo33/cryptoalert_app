@@ -13,6 +13,7 @@ import 'package:tradevigil/features/alert_history/presentation/pages/alert_histo
 import 'package:tradevigil/features/image_analysis/presentation/pages/chart_analysis_page.dart';
 import 'package:tradevigil/features/image_analysis/presentation/pages/analysis_result_page.dart';
 import 'package:tradevigil/features/image_analysis/presentation/pages/analysis_history_page.dart';
+import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart';
 // Importar las demás páginas según corresponda
 
 class Routes {
@@ -65,7 +66,10 @@ class Routes {
       case chartAnalysis:
         return MaterialPageRoute(builder: (_) => const ChartAnalysisPage());
       case analysisResult:
-        return MaterialPageRoute(builder: (_) => const AnalysisResultPage());
+        final analysis = settings.arguments as ChartAnalysis?;
+        return MaterialPageRoute(
+          builder: (_) => AnalysisResultPage(analysis: analysis),
+        );
       case Routes.analysisHistory:
         return MaterialPageRoute(builder: (_) => const AnalysisHistoryPage());
       default:

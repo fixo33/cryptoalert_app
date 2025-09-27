@@ -12,6 +12,7 @@ import 'package:tradevigil/features/image_analysis/domain/usecases/delete_analys
 import 'package:tradevigil/features/image_analysis/presentation/bloc/chart_analysis_bloc/chart_analysis_bloc.dart';
 import 'package:tradevigil/features/image_analysis/presentation/bloc/analysis_history_bloc/analysis_history_bloc.dart';
 import 'package:tradevigil/features/image_analysis/presentation/bloc/quota_bloc/quota_bloc.dart';
+import 'package:tradevigil/features/image_analysis/presentation/bloc/favorites_bloc/favorites_bloc.dart';
 
 void initImageAnalysisInjections() {
   // Register Data Sources
@@ -61,5 +62,9 @@ void initImageAnalysisInjections() {
     () => QuotaBloc(
       getQuotaUseCase: sl<GetAnalysisQuotaUseCase>(),
     ),
+  );
+
+  sl.registerFactory<FavoritesBloc>(
+    () => FavoritesBloc(),
   );
 }

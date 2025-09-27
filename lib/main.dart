@@ -35,6 +35,7 @@ import 'package:tradevigil/features/subscriptions/presentation/bloc/alert_limit_
 import 'package:tradevigil/features/image_analysis/presentation/bloc/chart_analysis_bloc/chart_analysis_bloc.dart';
 import 'package:tradevigil/features/image_analysis/presentation/bloc/analysis_history_bloc/analysis_history_bloc.dart';
 import 'package:tradevigil/features/image_analysis/presentation/bloc/quota_bloc/quota_bloc.dart';
+import 'package:tradevigil/features/image_analysis/presentation/bloc/favorites_bloc/favorites_bloc.dart';
 import 'package:tradevigil/features/image_analysis/presentation/pages/chart_analysis_page.dart';
 import 'package:tradevigil/shared/presentation/widgets/main_scaffold.dart';
 
@@ -107,6 +108,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<QuotaBloc>(
           create: (context) => sl<QuotaBloc>(),
+        ),
+        BlocProvider<FavoritesBloc>(
+          create: (context) => sl<FavoritesBloc>()..add(const LoadFavorites()),
         ),
       ],
       child: MaterialApp(
