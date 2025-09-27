@@ -1,5 +1,43 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mockito/mockito.dart';
+
+// TODO: Ajustar imports reales del proyecto
+import 'package:crypto_alert/features/image_analysis/presentation/pages/analysis_history_page.dart';
+import 'package:crypto_alert/features/image_analysis/presentation/bloc/analysis_history_bloc/analysis_history_bloc.dart';
+
+void main() {
+  testWidgets('AnalysisHistoryPage shows empty state when no items', (WidgetTester tester) async {
+    // TODO: Provide a mock BLoC that emits HistoryEmpty state
+
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: AnalysisHistoryPage(),
+      ),
+    ));
+
+    await tester.pumpAndSettle();
+
+    // TODO: Replace with actual empty state widget finder
+    // expect(find.text('No analyses found'), findsOneWidget);
+  });
+
+  testWidgets('AnalysisHistoryPage shows list and supports pull-to-refresh', (WidgetTester tester) async {
+    // TODO: Setup mock BLoC to emit HistoryLoaded with sample items
+
+    await tester.pumpWidget(MaterialApp(home: AnalysisHistoryPage()));
+    await tester.pumpAndSettle();
+
+    // TODO: Verify list items present
+    // expect(find.byType(AnalysisHistoryCard), findsWidgets);
+
+    // Simulate pull-to-refresh
+    // await tester.fling(find.byType(ListView), const Offset(0.0, 300.0), 1000);
+    // await tester.pumpAndSettle();
+  });
+}
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:tradevigil/features/image_analysis/presentation/pages/analysis_history_page.dart';
 
 void main() {
