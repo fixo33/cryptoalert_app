@@ -3,6 +3,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/core/service/subscription_status_manager.dart';
+import 'package:tradevigil/core/service/analytics_service.dart';
 import 'package:tradevigil/environments/environment.dart';
 
 class AdInterstitialManager {
@@ -117,5 +118,55 @@ class AdInterstitialManager {
 
   void preload() {
     _loadInterstitialAd();
+  }
+
+  Future<bool> showForQuotaBoost(BuildContext context,
+      {VoidCallback? onAdWatched, VoidCallback? onAdFailed}) async {
+    final isHobby = await SubscriptionStatusManager().isHobbyPlan();
+    final planType = isHobby ? 'hobby' : 'premium';
+    final analytics = sl<AnalyticsService>();
+
+    if (!isHobby) {
+      onAdFailed?.call();
+      return false;
+    }
+
+    await analytics.logAdImpression('interstitial_quota_boost', planType);
+
+    if (await _canShowAd()) {
+      if (_interstitialAd == null) {
+        await _loadInterstitialAd();
+        if (_interstitialAd == null) {
+          await analytics.logAdCompletion('interstitial_quota_boost', planType, false);
+          onAdFailed?.call();
+          return false;
+        }
+      }
+
+      bool adWatchedSuccessfully = false;
+      _interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
+        onAdDismissedFullScreenContent: (ad) async {
+          ad.dispose();
+          await _incrementAdsShown();
+          await _loadInterstitialAd();
+          adWatchedSuccessfully = true;
+          await analytics.logAdCompletion('interstitial_quota_boost', planType, true);
+          onAdWatched?.call();
+        },
+        onAdFailedToShowFullScreenContent: (ad, error) async {
+          ad.dispose();
+          await _loadInterstitialAd();
+          await analytics.logAdCompletion('interstitial_quota_boost', planType, false);
+          onAdFailed?.call();
+        },
+      );
+      _interstitialAd!.show();
+      _interstitialAd = null;
+      return true;
+    } else {
+      await analytics.logAdCompletion('interstitial_quota_boost', planType, false);
+      onAdFailed?.call();
+      return false;
+    }
   }
 }

@@ -4,6 +4,8 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:tradevigil/core/service/ad_interstitial_manager.dart';
+import 'package:tradevigil/core/service/analytics_service.dart';
+import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/analysis_quota.dart';
 import 'package:tradevigil/features/image_analysis/domain/usecases/create_chart_analysis_usecase.dart';
@@ -32,6 +34,7 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
 
     on<CheckQuotaEvent>(_onCheckQuota);
     on<ShowInterstitialAdEvent>(_onShowInterstitialAd);
+    on<AdWatchedEvent>(_onAdWatched);
     on<StartAnalysisEvent>(_onStartAnalysis);
     on<ImagesSelectedEvent>(_onImagesSelected);
     on<ImageUploadStartedEvent>(_onImageUploadStarted);
@@ -63,8 +66,14 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
     final result = await getQuotaUseCase(NoParams());
     result.fold(
       (failure) => emit(ChartAnalysisError(failure.firstMessage)),
-      (quota) {
+      (quota) async {
         if (!quota.hasQuotaRemaining) {
+          final analytics = sl<AnalyticsService>();
+          await analytics.logQuotaLimitReached(
+            quota.planType,
+            quota.usedQuota,
+            quota.totalQuota
+          );
           emit(ChartAnalysisQuotaExceeded(quota));
         } else {
           emit(ChartAnalysisQuotaChecked(quota));
@@ -78,6 +87,41 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
     Emitter<ChartAnalysisState> emit,
   ) async {
     emit(const ChartAnalysisAdShowing());
+  }
+
+  Future<void> _onAdWatched(
+    AdWatchedEvent event,
+    Emitter<ChartAnalysisState> emit,
+  ) async {
+    if (event.adWatchedSuccessfully) {
+      final quotaResult = await getQuotaUseCase(NoParams());
+      quotaResult.fold(
+        (failure) => emit(ChartAnalysisError(failure.firstMessage)),
+        (quota) {
+          final updatedQuota = AnalysisQuota(
+            totalQuota: quota.totalQuota,
+            usedQuota: quota.usedQuota,
+            remainingQuota: quota.remainingQuota + 1,
+            resetDate: quota.resetDate,
+            planType: quota.planType,
+            isUnlimited: quota.isUnlimited,
+          );
+          emit(ChartAnalysisAdWatched(
+            adWatchedSuccessfully: true,
+            updatedQuota: updatedQuota,
+          ));
+        },
+      );
+    } else {
+      final quotaResult = await getQuotaUseCase(NoParams());
+      quotaResult.fold(
+        (failure) => emit(ChartAnalysisError(failure.firstMessage)),
+        (quota) => emit(ChartAnalysisAdWatched(
+          adWatchedSuccessfully: false,
+          updatedQuota: quota,
+        )),
+      );
+    }
   }
 
   Future<void> _onStartAnalysis(
@@ -113,6 +157,18 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
 
   void showAdIfAllowed(BuildContext context, {VoidCallback? onAdClosed}) {
     adManager.showIfAllowed(context, onAdClosed: onAdClosed);
+  }
+
+  Future<void> showAdForQuotaBoost(BuildContext context) async {
+    final success = await adManager.showForQuotaBoost(
+      context,
+      onAdWatched: () => add(const AdWatchedEvent(adWatchedSuccessfully: true)),
+      onAdFailed: () => add(const AdWatchedEvent(adWatchedSuccessfully: false)),
+    );
+
+    if (!success) {
+      add(const AdWatchedEvent(adWatchedSuccessfully: false));
+    }
   }
 
   void _onImagesSelected(

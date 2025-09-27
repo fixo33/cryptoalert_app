@@ -46,6 +46,19 @@ class ChartAnalysisAdShowing extends ChartAnalysisState {
   const ChartAnalysisAdShowing();
 }
 
+class ChartAnalysisAdWatched extends ChartAnalysisState {
+  final bool adWatchedSuccessfully;
+  final AnalysisQuota updatedQuota;
+
+  const ChartAnalysisAdWatched({
+    required this.adWatchedSuccessfully,
+    required this.updatedQuota,
+  });
+
+  @override
+  List<Object> get props => [adWatchedSuccessfully, updatedQuota];
+}
+
 class ChartAnalysisQuotaChecked extends ChartAnalysisState {
   final AnalysisQuota quota;
 

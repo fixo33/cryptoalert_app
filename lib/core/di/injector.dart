@@ -1,4 +1,5 @@
 import 'package:tradevigil/core/service/firebase_service.dart';
+import 'package:tradevigil/core/service/analytics_service.dart';
 import 'package:tradevigil/core/utils/notification_helper.dart';
 import 'package:tradevigil/features/alert_history/alert_history_injections.dart';
 import 'package:tradevigil/features/alerts/alerts_injections.dart';
@@ -52,6 +53,9 @@ setupDependencies() async {
 
   sl.registerLazySingleton<AdInterstitialManager>(
       () => AdInterstitialManager());
+
+  sl.registerLazySingleton<AnalyticsService>(
+      () => DefaultAnalyticsService());
 }
 
 initSharedPrefsInjections() async {

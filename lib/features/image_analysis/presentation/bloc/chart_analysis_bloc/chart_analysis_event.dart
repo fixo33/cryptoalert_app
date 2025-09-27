@@ -32,6 +32,15 @@ class ShowInterstitialAdEvent extends ChartAnalysisEvent {
   const ShowInterstitialAdEvent();
 }
 
+class AdWatchedEvent extends ChartAnalysisEvent {
+  final bool adWatchedSuccessfully;
+
+  const AdWatchedEvent({this.adWatchedSuccessfully = true});
+
+  @override
+  List<Object> get props => [adWatchedSuccessfully];
+}
+
 class ImagesSelectedEvent extends ChartAnalysisEvent {
   final List<File> images;
 
