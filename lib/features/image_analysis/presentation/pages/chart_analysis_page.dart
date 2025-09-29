@@ -59,11 +59,11 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
 
       // Start the analysis process
       context.read<ChartAnalysisBloc>().add(StartAnalysisEvent(
-        title: 'Chart Analysis',
-        imageUrls: _selectedImages.map((image) => image.path).toList(),
-        analysisType: 'technical',
-        notes: 'User uploaded ${_selectedImages.length} chart images',
-      ));
+            title: 'Chart Analysis',
+            imageUrls: _selectedImages.map((image) => image.path).toList(),
+            analysisType: 'technical',
+            notes: 'User uploaded ${_selectedImages.length} chart images',
+          ));
     }
   }
 
@@ -86,10 +86,6 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                 padding: const EdgeInsets.all(16.0),
                 child: Row(
                   children: [
-                    IconButton(
-                      icon: const Icon(Icons.arrow_back, color: Colors.white),
-                      onPressed: () => Navigator.pop(context),
-                    ),
                     const Text(
                       'Chart Analysis',
                       style: TextStyle(
@@ -101,7 +97,8 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                     const Spacer(),
                     IconButton(
                       icon: const Icon(Icons.history, color: AppColors.accent),
-                      onPressed: () => Navigator.pushNamed(context, '/analysis_history'),
+                      onPressed: () =>
+                          Navigator.pushNamed(context, '/analysis_history'),
                       tooltip: 'Analysis History',
                     ),
                   ],
@@ -232,7 +229,8 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                                 child: Column(
                                   children: [
                                     CircularProgressIndicator(
-                                      valueColor: AlwaysStoppedAnimation<Color>(AppColors.accent),
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                          AppColors.accent),
                                     ),
                                     SizedBox(height: 16),
                                     Text(
@@ -256,7 +254,8 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                                 color: AppColors.primary.withValues(alpha: 0.6),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
-                                  color: AppColors.accent.withValues(alpha: 0.3),
+                                  color:
+                                      AppColors.accent.withValues(alpha: 0.3),
                                   width: 1,
                                 ),
                               ),
@@ -316,7 +315,8 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                             ),
 
                           // Empty State
-                          if (_selectedImages.isEmpty && state is! ChartAnalysisLoading)
+                          if (_selectedImages.isEmpty &&
+                              state is! ChartAnalysisLoading)
                             const Center(
                               child: Padding(
                                 padding: EdgeInsets.all(32.0),
