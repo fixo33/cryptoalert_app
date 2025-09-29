@@ -47,5 +47,13 @@
 		<true/>
 		<key>UIStatusBarHidden</key>
 		<false/>
+
+		<!-- Camera and photo library permissions -->
+		<key>NSCameraUsageDescription</key>
+		<string>This app needs access to camera to capture chart images for analysis</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>This app needs access to photo library to select chart images for analysis</string>
+		<key>NSPhotoLibraryAddUsageDescription</key>
+		<string>This app needs access to save images to your photo library</string>
 	</dict>
 </plist>
