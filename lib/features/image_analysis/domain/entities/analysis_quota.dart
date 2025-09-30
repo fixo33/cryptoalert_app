@@ -28,13 +28,16 @@ class AnalysisQuota extends Equatable {
       ];
 
   factory AnalysisQuota.fromJson(Map<String, dynamic> json) {
+    // The backend wraps the quota data in a 'quota' field
+    final quotaData = json['quota'] ?? json;
+
     return AnalysisQuota(
-      totalQuota: json['totalQuota'] as int,
-      usedQuota: json['usedQuota'] as int,
-      remainingQuota: json['remainingQuota'] as int,
-      resetDate: DateTime.parse(json['resetDate'] as String),
-      planType: json['planType'] as String,
-      isUnlimited: json['isUnlimited'] as bool,
+      totalQuota: quotaData['quotaLimit'] as int,
+      usedQuota: quotaData['quotaUsed'] as int,
+      remainingQuota: quotaData['quotaRemaining'] as int,
+      resetDate: DateTime.parse(quotaData['resetDate'] as String),
+      planType: quotaData['planType'] as String,
+      isUnlimited: quotaData['isUnlimited'] as bool,
     );
   }
 

@@ -269,7 +269,9 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      'You have ${state.quota.remainingQuota} analysis${state.quota.remainingQuota != 1 ? 'es' : ''} remaining today',
+                                      state.quota.isUnlimited
+                                          ? 'You have unlimited analyses'
+                                          : 'You have ${state.quota.remainingQuota} ${state.quota.remainingQuota == 1 ? 'analysis' : 'analyses'} remaining today',
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 14,
