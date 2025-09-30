@@ -144,7 +144,9 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
         }
 
         // If quota is available, proceed with enhanced analysis tracking
-        _startAnalysisWithTracking(
+
+
+        await _startAnalysisWithTracking(
           event.imageUrls,
           event.title,
           event.analysisType,
@@ -278,19 +280,19 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
     ));
 
     analysisResult.fold(
-      (failure) => emit(ChartAnalysisError(failure.firstMessage)),
-      (analysis) => emit(ChartAnalysisCompleted(analysis)),
+      (failure) { if (!emit.isDone) emit(ChartAnalysisError(failure.firstMessage)); },
+        (analysis) { if (!emit.isDone) emit(ChartAnalysisCompleted(analysis)); },
     );
   }
 
   // Helper method to start analysis with timeout and progress tracking
-  void _startAnalysisWithTracking(
+  Future<void> _startAnalysisWithTracking(
     List<String> imageUrls,
     String title,
     String analysisType,
     String? notes,
     Emitter<ChartAnalysisState> emit,
-  ) {
+  ) async {
     // Initialize image statuses
     final imageStatuses = imageUrls.asMap().entries.map((entry) {
       return ImageProcessingStatus(
@@ -312,31 +314,35 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
 
     // Setup timeout timer
     _timeoutTimer = Timer(_defaultTimeout, () {
-      add(ChartAnalysisTimeoutEvent(
-        timeoutDuration: _defaultTimeout,
-        timeoutMessage: 'Analysis timed out after ${_defaultTimeout.inSeconds} seconds. This may be due to server load or large image files.',
-      ));
+      if (!emit.isDone) {
+        emit(ChartAnalysisTimeout(
+          timeoutDuration: _defaultTimeout,
+          canRetry: true,
+          timeoutMessage: 'Analysis timed out after ${_defaultTimeout.inSeconds} seconds. This may be due to server load or large image files.',
+        ));
+      }
     });
 
     // Simulate progress updates
-    _simulateProgressUpdates(imageStatuses, emit);
+    await _simulateProgressUpdates(imageStatuses, emit);
 
-    // Start actual analysis (this would be replaced with real API call)
-    _performActualAnalysis(title, imageUrls, analysisType, notes, emit);
+    // Start actual analysis
+    if (!emit.isDone) {
+      await _performActualAnalysis(title, imageUrls, analysisType, notes, emit);
+    }
   }
 
-  void _simulateProgressUpdates(
+  Future<void> _simulateProgressUpdates(
     List<ImageProcessingStatus> initialStatuses,
     Emitter<ChartAnalysisState> emit,
-  ) {
+  ) async {
     int progressStep = 0;
     final totalSteps = initialStatuses.length * 3; // 3 phases per image
 
-    _progressTimer = Timer.periodic(const Duration(seconds: 2), (timer) {
-      if (progressStep >= totalSteps) {
-        timer.cancel();
-        return;
-      }
+    while (progressStep < totalSteps && !emit.isDone) {
+      await Future.delayed(const Duration(seconds: 2));
+
+      if (emit.isDone) break;
 
       final imageIndex = progressStep ~/ 3;
       final phaseIndex = progressStep % 3;
@@ -354,16 +360,18 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
         final remainingSteps = totalSteps - progressStep - 1;
         final estimatedRemaining = Duration(seconds: remainingSteps * 2);
 
-        add(ChartAnalysisProgressUpdated(
-          progress: overallProgress,
-          imageStatuses: updatedStatuses,
-          estimatedTimeRemaining: estimatedRemaining,
-          currentPhase: 'Processing Image ${imageIndex + 1}: ${phaseNames[phaseIndex]}',
-        ));
+        if (!emit.isDone) {
+          emit(ChartAnalysisAnalyzing(
+            progress: overallProgress,
+            imageStatuses: updatedStatuses,
+            estimatedTimeRemaining: estimatedRemaining,
+            currentPhase: 'Processing Image ${imageIndex + 1}: ${phaseNames[phaseIndex]}',
+          ));
+        }
       }
 
       progressStep++;
-    });
+    }
   }
 
   Future<void> _performActualAnalysis(
@@ -388,8 +396,8 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
       ));
 
       analysisResult.fold(
-        (failure) => emit(ChartAnalysisError(failure.firstMessage)),
-        (analysis) => emit(ChartAnalysisCompleted(analysis)),
+        (failure) { if (!emit.isDone) emit(ChartAnalysisError(failure.firstMessage)); },
+        (analysis) { if (!emit.isDone) emit(ChartAnalysisCompleted(analysis)); },
       );
     } catch (e) {
       _timeoutTimer?.cancel();
