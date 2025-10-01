@@ -168,38 +168,26 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
           return;
         }
 
-        // Try to show the ad
-        final adShown = await adManager.showForAnalysis(
-          event.context!,
-          onAdClosed: () async {
-            // Ad was shown and closed successfully, proceed with analysis
-            if (!emit.isDone) {
-              final images = event.imageUrls.map((path) => File(path)).toList();
-              await _startAnalysisWithTracking(
-                images,
-                event.title,
-                event.analysisType,
-                event.notes,
-                emit,
-              );
-            }
-          },
-          onAdFailed: () {
-            // Ad failed to load or show, don't allow analysis
-            if (!emit.isDone) {
-              emit(const ChartAnalysisError(
-                'Unable to load ad. Please check your internet connection and try again.',
-              ));
-            }
-          },
-        );
+        // Try to show the ad and wait for it to complete
+        final adWatched = await adManager.showForAnalysis(event.context!);
 
-        // If ad couldn't be shown (returned false), emit error
-        if (!adShown && !emit.isDone) {
+        // If ad was not watched successfully, show error
+        if (!adWatched) {
           emit(const ChartAnalysisError(
             'Unable to load ad. Please check your internet connection and try again.',
           ));
+          return;
         }
+
+        // Ad was watched successfully, proceed with analysis
+        final images = event.imageUrls.map((path) => File(path)).toList();
+        await _startAnalysisWithTracking(
+          images,
+          event.title,
+          event.analysisType,
+          event.notes,
+          emit,
+        );
       },
     );
   }

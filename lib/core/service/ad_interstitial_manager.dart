@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -171,8 +172,10 @@ class AdInterstitialManager {
   /// Shows interstitial ad for analysis without time restrictions
   /// This method ALWAYS tries to load and show an ad for free plan users
   /// Used specifically for intelligent analysis to cover OpenAI API costs
+  /// Returns true if ad was shown successfully and user watched it
   Future<bool> showForAnalysis(BuildContext context,
       {VoidCallback? onAdClosed, VoidCallback? onAdFailed}) async {
+    final completer = Completer<bool>();
     final isHobby = await SubscriptionStatusManager().isHobbyPlan();
     final planType = isHobby ? 'hobby' : 'premium';
     final analytics = sl<AnalyticsService>();
@@ -204,17 +207,25 @@ class AdInterstitialManager {
         await _loadInterstitialAd(); // Preload next ad
         await analytics.logAdCompletion('interstitial_analysis', planType, true);
         onAdClosed?.call();
+        if (!completer.isCompleted) {
+          completer.complete(true);
+        }
       },
       onAdFailedToShowFullScreenContent: (ad, error) async {
         ad.dispose();
         await _loadInterstitialAd();
         await analytics.logAdCompletion('interstitial_analysis', planType, false);
         onAdFailed?.call();
+        if (!completer.isCompleted) {
+          completer.complete(false);
+        }
       },
     );
 
     _interstitialAd!.show();
     _interstitialAd = null;
-    return true;
+
+    // Wait for the ad to be dismissed before returning
+    return completer.future;
   }
 }
