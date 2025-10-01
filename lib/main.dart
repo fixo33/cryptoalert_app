@@ -24,8 +24,7 @@ import 'package:tradevigil/features/landing/presentation/pages/landing_page.dart
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:tradevigil/features/alerts/presentation/pages/alerts_page.dart';
-import 'package:tradevigil/features/settings/presentation/pages/settings_page.dart';
-import 'package:tradevigil/features/menu/presentation/pages/menu_page.dart';
+import 'package:tradevigil/features/more/presentation/pages/more_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tradevigil/features/alerts/domain/usecases/get_user_active_alerts_paginated_usecase.dart';
 import 'package:tradevigil/features/alerts/presentation/bloc/active_alerts_bloc/active_alerts_bloc.dart';
@@ -147,8 +146,7 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
     AlertsPage(),
     AlertHistoryPage(),
     ChartAnalysisPage(),
-    SettingsPage(),
-    MenuPage(),
+    MorePage(),
   ];
 
   @override
@@ -176,26 +174,6 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
   }
 
   void _onItemTapped(int index) {
-    if (index == 3) {
-      showModalBottomSheet(
-        useSafeArea: true,
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (context) => const SettingsPage(),
-      );
-      return;
-    }
-    if (index == 4) {
-      showModalBottomSheet(
-        useSafeArea: true,
-        context: context,
-        isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (context) => const MenuPage(),
-      );
-      return;
-    }
     setState(() {
       _selectedIndex = index;
     });
@@ -312,18 +290,9 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
                   IconButton(
                     onPressed: () => _onItemTapped(3),
                     icon: Iconify(
-                      MaterialSymbols.settings,
-                      color:
-                          _selectedIndex == 3 ? Colors.cyanAccent : Colors.grey,
-                      size: 25,
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: () => _onItemTapped(4),
-                    icon: Iconify(
                       MaterialSymbols.menu,
                       color:
-                          _selectedIndex == 4 ? Colors.cyanAccent : Colors.grey,
+                          _selectedIndex == 3 ? Colors.cyanAccent : Colors.grey,
                       size: 25,
                     ),
                   ),
