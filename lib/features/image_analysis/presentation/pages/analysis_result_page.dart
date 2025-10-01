@@ -288,9 +288,11 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
                 items: [
                   AnalysisItem(
                     content: result.riskAssessment.recommendation,
-                    confidence: result.riskAssessment.rewardRatio,
+                    confidence: _calculateRiskConfidence(result.riskAssessment.riskLevel),
                     metadata: {
                       'level': result.riskAssessment.riskLevel.value,
+                      'ratio': '${result.riskAssessment.rewardRatio.toStringAsFixed(1)}:1',
+                      'volatility': '${result.riskAssessment.volatilityIndex.toStringAsFixed(0)}%',
                       'factors': result.riskAssessment.riskFactors.join(', '),
                     },
                     category: 'riesgo',
@@ -403,6 +405,20 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
       case RiskLevel.high:
       case RiskLevel.extreme:
         return Colors.red;
+    }
+  }
+
+  double _calculateRiskConfidence(RiskLevel riskLevel) {
+    // Convert risk level to confidence percentage (inverted - lower risk = higher confidence)
+    switch (riskLevel) {
+      case RiskLevel.low:
+        return 0.9; // 90% confidence for low risk
+      case RiskLevel.medium:
+        return 0.7; // 70% confidence for medium risk
+      case RiskLevel.high:
+        return 0.5; // 50% confidence for high risk
+      case RiskLevel.extreme:
+        return 0.3; // 30% confidence for extreme risk
     }
   }
 
