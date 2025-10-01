@@ -158,17 +158,48 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
           return;
         }
 
-        // If quota is available, proceed with enhanced analysis tracking
-        // Convert image URLs (paths) to File objects
-        final images = event.imageUrls.map((path) => File(path)).toList();
+        // CRITICAL: For intelligent analysis, ALWAYS show ad before proceeding
+        // This covers OpenAI API costs for free plan users
+        emit(const ChartAnalysisAdShowing());
 
-        await _startAnalysisWithTracking(
-          images,
-          event.title,
-          event.analysisType,
-          event.notes,
-          emit,
+        // Store the context from the event
+        if (event.context == null) {
+          emit(const ChartAnalysisError('Unable to show ad: context not available'));
+          return;
+        }
+
+        // Try to show the ad
+        final adShown = await adManager.showForAnalysis(
+          event.context!,
+          onAdClosed: () async {
+            // Ad was shown and closed successfully, proceed with analysis
+            if (!emit.isDone) {
+              final images = event.imageUrls.map((path) => File(path)).toList();
+              await _startAnalysisWithTracking(
+                images,
+                event.title,
+                event.analysisType,
+                event.notes,
+                emit,
+              );
+            }
+          },
+          onAdFailed: () {
+            // Ad failed to load or show, don't allow analysis
+            if (!emit.isDone) {
+              emit(const ChartAnalysisError(
+                'Unable to load ad. Please check your internet connection and try again.',
+              ));
+            }
+          },
         );
+
+        // If ad couldn't be shown (returned false), emit error
+        if (!adShown && !emit.isDone) {
+          emit(const ChartAnalysisError(
+            'Unable to load ad. Please check your internet connection and try again.',
+          ));
+        }
       },
     );
   }

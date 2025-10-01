@@ -260,6 +260,35 @@ class _AnalysisLoadingPageState extends State<AnalysisLoadingPage>
         estimatedTimeRemaining: state.estimatedTimeRemaining,
         showIndividualProgress: true,
       );
+    } else if (state is ChartAnalysisAdShowing) {
+      // Show loading indicator while ad is being displayed
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const CircularProgressIndicator(
+              valueColor: AlwaysStoppedAnimation<Color>(Colors.cyanAccent),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              'Loading ad...',
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.8),
+                fontSize: 16,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Please watch the ad to continue with your analysis',
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.6),
+                fontSize: 14,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      );
     } else if (state is ChartAnalysisError) {
       return AnalysisErrorWidget(
         errorMessage: state.message,
@@ -268,6 +297,7 @@ class _AnalysisLoadingPageState extends State<AnalysisLoadingPage>
             title: widget.title,
             imageUrls: widget.selectedImages.map((file) => file.path).toList(),
             analysisType: widget.analysisType,
+            context: context,
           ));
         },
         onCancel: widget.onCancel,
@@ -283,6 +313,7 @@ class _AnalysisLoadingPageState extends State<AnalysisLoadingPage>
             title: widget.title,
             imageUrls: widget.selectedImages.map((file) => file.path).toList(),
             analysisType: widget.analysisType,
+            context: context,
           ));
         } : null,
         onCancel: widget.onCancel,

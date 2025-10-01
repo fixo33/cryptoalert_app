@@ -63,6 +63,7 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
             imageUrls: _selectedImages.map((image) => image.path).toList(),
             analysisType: 'technical',
             notes: 'User uploaded ${_selectedImages.length} chart images',
+            context: context,
           ));
     }
   }

@@ -12,12 +12,14 @@ class StartAnalysisEvent extends ChartAnalysisEvent {
   final List<String> imageUrls;
   final String analysisType;
   final String? notes;
+  final BuildContext? context; // Required for showing ads
 
   const StartAnalysisEvent({
     required this.title,
     required this.imageUrls,
     required this.analysisType,
     this.notes,
+    this.context,
   });
 
   @override

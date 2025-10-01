@@ -167,4 +167,54 @@ class AdInterstitialManager {
       return false;
     }
   }
+
+  /// Shows interstitial ad for analysis without time restrictions
+  /// This method ALWAYS tries to load and show an ad for free plan users
+  /// Used specifically for intelligent analysis to cover OpenAI API costs
+  Future<bool> showForAnalysis(BuildContext context,
+      {VoidCallback? onAdClosed, VoidCallback? onAdFailed}) async {
+    final isHobby = await SubscriptionStatusManager().isHobbyPlan();
+    final planType = isHobby ? 'hobby' : 'premium';
+    final analytics = sl<AnalyticsService>();
+
+    // Premium users don't see ads
+    if (!isHobby) {
+      onAdClosed?.call();
+      return true; // Return true because analysis can proceed
+    }
+
+    await analytics.logAdImpression('interstitial_analysis', planType);
+
+    // Load ad if not already loaded
+    if (_interstitialAd == null) {
+      await _loadInterstitialAd();
+      // Wait a bit for ad to load
+      await Future.delayed(const Duration(seconds: 2));
+
+      if (_interstitialAd == null) {
+        await analytics.logAdCompletion('interstitial_analysis', planType, false);
+        onAdFailed?.call();
+        return false;
+      }
+    }
+
+    _interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) async {
+        ad.dispose();
+        await _loadInterstitialAd(); // Preload next ad
+        await analytics.logAdCompletion('interstitial_analysis', planType, true);
+        onAdClosed?.call();
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) async {
+        ad.dispose();
+        await _loadInterstitialAd();
+        await analytics.logAdCompletion('interstitial_analysis', planType, false);
+        onAdFailed?.call();
+      },
+    );
+
+    _interstitialAd!.show();
+    _interstitialAd = null;
+    return true;
+  }
 }
