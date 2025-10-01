@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:http_parser/http_parser.dart';
 import 'package:tradevigil/core/network/dio_client.dart';
 import 'package:tradevigil/core/network/error/exceptions.dart';
 import 'package:tradevigil/features/image_analysis/data/data_sources/abstract_chart_analysis_api.dart';
@@ -35,6 +37,99 @@ class ChartAnalysisImplApi extends AbstractChartAnalysisApi {
     } on DioException catch (e) {
       throw ServerException(
         e.response?.data['message'] ?? 'Failed to create chart analysis',
+        e.response?.statusCode,
+        error: e.response?.data['error'],
+      );
+    } on ServerException {
+      rethrow;
+    } catch (e) {
+      throw ServerException(e.toString(), 0);
+    }
+  }
+
+  @override
+  Future<ChartAnalysis> uploadAndAnalyze({
+    required List<File> images,
+    required String analysisType,
+    String? title,
+    String? notes,
+  }) async {
+    try {
+      // Input validation for security
+      if (images.isEmpty) {
+        throw ServerException('At least one image is required', 400);
+      }
+
+      if (images.length > 5) {
+        throw ServerException('Maximum 5 images allowed', 400);
+      }
+
+      _validateAnalysisType(analysisType);
+      if (title != null) {
+        _validateTitle(title);
+      }
+
+      // Create multipart form data
+      final formData = FormData();
+
+      // Add images
+      for (int i = 0; i < images.length; i++) {
+        final file = images[i];
+        final fileName = file.path.split('/').last;
+
+        // Determine content type from file extension
+        String contentType = 'image/jpeg';
+        if (fileName.toLowerCase().endsWith('.png')) {
+          contentType = 'image/png';
+        } else if (fileName.toLowerCase().endsWith('.jpg') ||
+                   fileName.toLowerCase().endsWith('.jpeg')) {
+          contentType = 'image/jpeg';
+        }
+
+        formData.files.add(MapEntry(
+          'images',
+          await MultipartFile.fromFile(
+            file.path,
+            filename: fileName,
+            contentType: MediaType.parse(contentType),
+          ),
+        ));
+      }
+
+      // Add other fields
+      formData.fields.add(MapEntry('analysisType', analysisType.toUpperCase()));
+      if (title != null) {
+        formData.fields.add(MapEntry('title', title));
+      }
+      if (notes != null) {
+        formData.fields.add(MapEntry('notes', notes));
+      }
+
+      final response = await _dioClient.dio.post(
+        '/chart-analysis/upload-and-analyze',
+        data: formData,
+        options: Options(
+          contentType: 'multipart/form-data',
+        ),
+      );
+
+      // The backend returns a wrapper object with success, analysisId, etc.
+      // We need to fetch the full analysis using the analysisId
+      if (response.data['success'] == true && response.data['analysisId'] != null) {
+        final analysisId = response.data['analysisId'] as String;
+
+        // Fetch the full analysis details
+        final analysisResponse = await _dioClient.dio.get('/chart-analysis/$analysisId');
+
+        // Extract the analysis from the success wrapper if needed
+        final analysisData = analysisResponse.data['analysis'] ?? analysisResponse.data;
+        return ChartAnalysis.fromJson(analysisData);
+      }
+
+      throw ServerException('Invalid response from server', 500);
+    } on DioException catch (e) {
+      throw ServerException(
+        e.response?.data['message'] ?? e.response?.data['error'] ?? 'Failed to upload and analyze images',
         e.response?.statusCode,
         error: e.response?.data['error'],
       );

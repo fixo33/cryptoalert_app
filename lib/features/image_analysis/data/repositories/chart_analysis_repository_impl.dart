@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:tradevigil/core/network/error/exceptions.dart';
 import 'package:tradevigil/core/network/error/failures.dart';
@@ -23,6 +24,30 @@ class ChartAnalysisRepositoryImpl implements AbstractChartAnalysisRepository {
         title: title,
         imageUrls: imageUrls,
         analysisType: analysisType,
+        notes: notes,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, e.statusCode));
+    } on CancelTokenException catch (e) {
+      return Left(CancelTokenFailure(e.message, e.statusCode));
+    } catch (e) {
+      return Left(ServerFailure(e.toString(), null));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ChartAnalysis>> uploadAndAnalyze({
+    required List<File> images,
+    required String analysisType,
+    String? title,
+    String? notes,
+  }) async {
+    try {
+      final result = await _api.uploadAndAnalyze(
+        images: images,
+        analysisType: analysisType,
+        title: title,
         notes: notes,
       );
       return Right(result);

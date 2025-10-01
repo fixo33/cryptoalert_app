@@ -39,6 +39,7 @@ dependencies:
   firebase_messaging: ^15.1.6
   http: ^0.13.3
   dio: ^5.0.0 # Para llamadas HTTP avanzadas
+  http_parser: ^4.0.2 # Para procesamiento de tipos MIME en multipart
   shared_preferences: ^2.2.0 # Almacenamiento local
   flutter_secure_storage: ^8.0.0 # Opcional para datos sensibles
   provider: ^6.0.0 # Gestión de estado (o Bloc/Riverpod)

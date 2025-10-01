@@ -9,6 +9,7 @@ import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/analysis_quota.dart';
 import 'package:tradevigil/features/image_analysis/domain/usecases/create_chart_analysis_usecase.dart';
+import 'package:tradevigil/features/image_analysis/domain/usecases/upload_and_analyze_usecase.dart';
 import 'package:tradevigil/features/image_analysis/domain/usecases/get_analysis_quota_usecase.dart';
 import 'package:tradevigil/features/image_analysis/presentation/widgets/upload_progress_indicator.dart';
 import 'package:tradevigil/features/image_analysis/presentation/widgets/analysis_progress_tracker.dart';
@@ -19,6 +20,7 @@ part 'chart_analysis_state.dart';
 
 class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
   final CreateChartAnalysisUseCase createAnalysisUseCase;
+  final UploadAndAnalyzeUseCase uploadAndAnalyzeUseCase;
   final GetAnalysisQuotaUseCase getQuotaUseCase;
   final AdInterstitialManager adManager;
 
@@ -28,6 +30,7 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
 
   ChartAnalysisBloc({
     required this.createAnalysisUseCase,
+    required this.uploadAndAnalyzeUseCase,
     required this.getQuotaUseCase,
     required this.adManager,
   }) : super(const ChartAnalysisInitial()) {
@@ -144,10 +147,11 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
         }
 
         // If quota is available, proceed with enhanced analysis tracking
-
+        // Convert image URLs (paths) to File objects
+        final images = event.imageUrls.map((path) => File(path)).toList();
 
         await _startAnalysisWithTracking(
-          event.imageUrls,
+          images,
           event.title,
           event.analysisType,
           event.notes,
@@ -272,10 +276,13 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
     final backoffDelay = Duration(seconds: 2 * event.retryAttempt);
     await Future.delayed(backoffDelay);
 
-    final analysisResult = await createAnalysisUseCase(CreateAnalysisParams(
-      title: event.title,
-      imageUrls: event.imageUrls,
+    // Convert image URLs (paths) to File objects
+    final images = event.imageUrls.map((path) => File(path)).toList();
+
+    final analysisResult = await uploadAndAnalyzeUseCase(UploadAndAnalyzeParams(
+      images: images,
       analysisType: event.analysisType,
+      title: event.title,
       notes: event.notes,
     ));
 
@@ -287,14 +294,14 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
 
   // Helper method to start analysis with timeout and progress tracking
   Future<void> _startAnalysisWithTracking(
-    List<String> imageUrls,
+    List<File> images,
     String title,
     String analysisType,
     String? notes,
     Emitter<ChartAnalysisState> emit,
   ) async {
     // Initialize image statuses
-    final imageStatuses = imageUrls.asMap().entries.map((entry) {
+    final imageStatuses = images.asMap().entries.map((entry) {
       return ImageProcessingStatus(
         imageId: 'image_${entry.key}',
         imageName: 'Image ${entry.key + 1}',
@@ -308,7 +315,7 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
     emit(ChartAnalysisAnalyzing(
       progress: 0.0,
       imageStatuses: imageStatuses,
-      estimatedTimeRemaining: Duration(seconds: imageUrls.length * 20),
+      estimatedTimeRemaining: Duration(seconds: images.length * 20),
       currentPhase: 'Initializing analysis...',
     ));
 
@@ -328,7 +335,7 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
 
     // Start actual analysis
     if (!emit.isDone) {
-      await _performActualAnalysis(title, imageUrls, analysisType, notes, emit);
+      await _performActualAnalysis(title, images, analysisType, notes, emit);
     }
   }
 
@@ -376,22 +383,22 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
 
   Future<void> _performActualAnalysis(
     String title,
-    List<String> imageUrls,
+    List<File> images,
     String analysisType,
     String? notes,
     Emitter<ChartAnalysisState> emit,
   ) async {
     try {
       // Wait for simulated progress to complete
-      await Future.delayed(Duration(seconds: imageUrls.length * 6));
+      await Future.delayed(Duration(seconds: images.length * 6));
 
       _timeoutTimer?.cancel();
       _progressTimer?.cancel();
 
-      final analysisResult = await createAnalysisUseCase(CreateAnalysisParams(
-        title: title,
-        imageUrls: imageUrls,
+      final analysisResult = await uploadAndAnalyzeUseCase(UploadAndAnalyzeParams(
+        images: images,
         analysisType: analysisType,
+        title: title,
         notes: notes,
       ));
 

@@ -6,6 +6,7 @@ import 'package:tradevigil/features/image_analysis/data/data_sources/chart_analy
 import 'package:tradevigil/features/image_analysis/data/repositories/chart_analysis_repository_impl.dart';
 import 'package:tradevigil/features/image_analysis/domain/repositories/abstract_chart_analysis_repository.dart';
 import 'package:tradevigil/features/image_analysis/domain/usecases/create_chart_analysis_usecase.dart';
+import 'package:tradevigil/features/image_analysis/domain/usecases/upload_and_analyze_usecase.dart';
 import 'package:tradevigil/features/image_analysis/domain/usecases/get_analysis_history_usecase.dart';
 import 'package:tradevigil/features/image_analysis/domain/usecases/get_analysis_quota_usecase.dart';
 import 'package:tradevigil/features/image_analysis/domain/usecases/delete_analysis_usecase.dart';
@@ -30,6 +31,10 @@ void initImageAnalysisInjections() {
     CreateChartAnalysisUseCase(sl<AbstractChartAnalysisRepository>()),
   );
 
+  sl.registerSingleton<UploadAndAnalyzeUseCase>(
+    UploadAndAnalyzeUseCase(sl<AbstractChartAnalysisRepository>()),
+  );
+
   sl.registerSingleton<GetAnalysisHistoryUseCase>(
     GetAnalysisHistoryUseCase(sl<AbstractChartAnalysisRepository>()),
   );
@@ -46,6 +51,7 @@ void initImageAnalysisInjections() {
   sl.registerFactory<ChartAnalysisBloc>(
     () => ChartAnalysisBloc(
       createAnalysisUseCase: sl<CreateChartAnalysisUseCase>(),
+      uploadAndAnalyzeUseCase: sl<UploadAndAnalyzeUseCase>(),
       getQuotaUseCase: sl<GetAnalysisQuotaUseCase>(),
       adManager: sl<AdInterstitialManager>(),
     ),

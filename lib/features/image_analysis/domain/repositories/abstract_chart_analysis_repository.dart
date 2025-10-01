@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:tradevigil/core/network/error/failures.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart';
@@ -8,6 +9,13 @@ abstract class AbstractChartAnalysisRepository {
     required String title,
     required List<String> imageUrls,
     required String analysisType,
+    String? notes,
+  });
+
+  Future<Either<Failure, ChartAnalysis>> uploadAndAnalyze({
+    required List<File> images,
+    required String analysisType,
+    String? title,
     String? notes,
   });
 
