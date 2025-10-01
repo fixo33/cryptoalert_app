@@ -60,7 +60,7 @@ class PriceTarget extends Equatable {
       return PriceTarget(
         type: PriceTargetTypeExtension.fromString(json['type'] as String? ?? 'TARGET'),
         price: (json['price'] as num?)?.toDouble() ?? 0.0,
-        probability: (json['probability'] as num?)?.toDouble() ?? 0.0,
+        probability: _normalizeProbability(json['probability']),
         timeframe: json['timeframe'] as String?,
         description: json['description'] as String? ??
                     json['reasoning'] as String? ??
@@ -76,11 +76,19 @@ class PriceTarget extends Equatable {
     }
   }
 
+  // Helper to normalize probability from backend (0-100) to app format (0-1)
+  static double _normalizeProbability(dynamic value) {
+    if (value == null) return 0.0;
+    final probability = (value as num).toDouble();
+    // If value is > 1, assume it's in 0-100 format and normalize to 0-1
+    return probability > 1.0 ? probability / 100.0 : probability;
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'type': type.value,
       'price': price,
-      'probability': probability,
+      'probability': probability * 100, // Convert back to 0-100 for backend
       'timeframe': timeframe,
       'description': description,
     };

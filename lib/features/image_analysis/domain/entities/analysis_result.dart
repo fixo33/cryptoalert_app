@@ -67,7 +67,7 @@ class AnalysisResult extends Equatable {
         smartMoneyFlow: json['smartMoneyFlow'] != null
             ? SmartMoneyFlow.fromJson(json['smartMoneyFlow'] as Map<String, dynamic>)
             : null,
-        confidence: (json['confidence'] as num?)?.toDouble() ?? 0.0,
+        confidence: _normalizeConfidence(json['confidence']),
         timestamp: json['timestamp'] != null
             ? DateTime.parse(json['timestamp'] as String)
             : DateTime.now(),
@@ -85,6 +85,14 @@ class AnalysisResult extends Equatable {
     }
   }
 
+  // Helper to normalize confidence from backend (0-100) to app format (0-1)
+  static double _normalizeConfidence(dynamic value) {
+    if (value == null) return 0.0;
+    final confidence = (value as num).toDouble();
+    // If value is > 1, assume it's in 0-100 format and normalize to 0-1
+    return confidence > 1.0 ? confidence / 100.0 : confidence;
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'summary': summary,
@@ -94,7 +102,7 @@ class AnalysisResult extends Equatable {
       'wyckoffPhase': wyckoffPhase,
       'orderBlocks': orderBlocks?.map((e) => e.toJson()).toList(),
       'smartMoneyFlow': smartMoneyFlow?.toJson(),
-      'confidence': confidence,
+      'confidence': confidence * 100, // Convert back to 0-100 for backend
       'timestamp': timestamp.toIso8601String(),
     };
   }

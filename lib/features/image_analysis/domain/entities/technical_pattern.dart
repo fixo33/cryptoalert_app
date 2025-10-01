@@ -23,8 +23,7 @@ class TechnicalPattern extends Equatable {
     try {
       return TechnicalPattern(
         type: TechnicalPatternTypeExtension.fromString(json['type'] as String? ?? 'SUPPORT_RESISTANCE'),
-        confidence: (json['confidence'] as num?)?.toDouble() ??
-                   (json['probability'] as num?)?.toDouble() ?? 0.0,
+        confidence: _normalizeConfidence(json['confidence'] ?? json['probability']),
         description: json['description'] as String? ?? '',
         priceLevel: json['priceLevel'] != null ? (json['priceLevel'] as num).toDouble() : null,
         timeframe: json['timeframe'] as String?,
@@ -38,10 +37,18 @@ class TechnicalPattern extends Equatable {
     }
   }
 
+  // Helper to normalize confidence from backend (0-100) to app format (0-1)
+  static double _normalizeConfidence(dynamic value) {
+    if (value == null) return 0.0;
+    final confidence = (value as num).toDouble();
+    // If value is > 1, assume it's in 0-100 format and normalize to 0-1
+    return confidence > 1.0 ? confidence / 100.0 : confidence;
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'type': type.value,
-      'confidence': confidence,
+      'confidence': confidence * 100, // Convert back to 0-100 for backend
       'description': description,
       'priceLevel': priceLevel,
       'timeframe': timeframe,
