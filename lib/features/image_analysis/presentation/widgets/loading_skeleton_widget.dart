@@ -252,16 +252,17 @@ class _LoadingSkeletonWidgetState extends State<LoadingSkeletonWidget>
             borderRadius: BorderRadius.circular(4),
             child: Stack(
               children: [
-                Container(
-                  width: double.infinity,
-                  height: double.infinity,
-                  color: Colors.white.withValues(alpha: 0.05),
+                Positioned.fill(
+                  child: Container(
+                    color: Colors.white.withValues(alpha: 0.05),
+                  ),
                 ),
                 Positioned(
+                  top: 0,
+                  bottom: 0,
                   left: _shimmerAnimation.value * MediaQuery.of(context).size.width * 0.3,
                   child: Container(
                     width: 100,
-                    height: double.infinity,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
