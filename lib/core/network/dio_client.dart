@@ -13,6 +13,16 @@ class DioClient {
 
   DioClient(this._tokenRepository) {
     _dio.options.baseUrl = Environment.baseUrl;
+
+    // Add logging interceptor (only in debug mode)
+    _dio.interceptors.add(LogInterceptor(
+      requestBody: true,
+      responseBody: true,
+      requestHeader: true,
+      responseHeader: true,
+      error: true,
+    ));
+
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
@@ -20,9 +30,13 @@ class DioClient {
           if (token != null) {
             options.headers['Authorization'] = 'Bearer $token';
           }
+          // Debug: Print headers
+          print('[DioClient] Request headers: ${options.headers}');
+          print('[DioClient] Token present: ${token != null}');
           handler.next(options);
         },
         onError: (DioException error, handler) async {
+          print('[DioClient] Error: ${error.response?.statusCode} - ${error.response?.data}');
           if (error.response?.statusCode == 401) {
             // Limpiar el token y actualizar el estado de autenticación
             await _tokenRepository.clearToken();

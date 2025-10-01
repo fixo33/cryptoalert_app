@@ -14,6 +14,7 @@ import 'package:tradevigil/features/image_analysis/presentation/bloc/chart_analy
 import 'package:tradevigil/features/image_analysis/presentation/bloc/analysis_history_bloc/analysis_history_bloc.dart';
 import 'package:tradevigil/features/image_analysis/presentation/bloc/quota_bloc/quota_bloc.dart';
 import 'package:tradevigil/features/image_analysis/presentation/bloc/favorites_bloc/favorites_bloc.dart';
+import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 
 void initImageAnalysisInjections() {
   // Register Data Sources
@@ -54,6 +55,7 @@ void initImageAnalysisInjections() {
       uploadAndAnalyzeUseCase: sl<UploadAndAnalyzeUseCase>(),
       getQuotaUseCase: sl<GetAnalysisQuotaUseCase>(),
       adManager: sl<AdInterstitialManager>(),
+      tokenRepository: sl<TokenRepository>(),
     ),
   );
 

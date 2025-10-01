@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:tradevigil/core/service/ad_interstitial_manager.dart';
 import 'package:tradevigil/core/service/analytics_service.dart';
 import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/network/error/failures.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/analysis_quota.dart';
 import 'package:tradevigil/features/image_analysis/domain/usecases/create_chart_analysis_usecase.dart';
@@ -14,6 +15,7 @@ import 'package:tradevigil/features/image_analysis/domain/usecases/get_analysis_
 import 'package:tradevigil/features/image_analysis/presentation/widgets/upload_progress_indicator.dart';
 import 'package:tradevigil/features/image_analysis/presentation/widgets/analysis_progress_tracker.dart';
 import 'package:tradevigil/core/utils/usecases/usecase.dart';
+import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
 
 part 'chart_analysis_event.dart';
 part 'chart_analysis_state.dart';
@@ -23,6 +25,7 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
   final UploadAndAnalyzeUseCase uploadAndAnalyzeUseCase;
   final GetAnalysisQuotaUseCase getQuotaUseCase;
   final AdInterstitialManager adManager;
+  final TokenRepository _tokenRepository;
 
   Timer? _timeoutTimer;
   Timer? _progressTimer;
@@ -33,7 +36,9 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
     required this.uploadAndAnalyzeUseCase,
     required this.getQuotaUseCase,
     required this.adManager,
-  }) : super(const ChartAnalysisInitial()) {
+    required TokenRepository tokenRepository,
+  })  : _tokenRepository = tokenRepository,
+        super(const ChartAnalysisInitial()) {
 
     on<CheckQuotaEvent>(_onCheckQuota);
     on<ShowInterstitialAdEvent>(_onShowInterstitialAd);
@@ -133,7 +138,14 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
   ) async {
     emit(const ChartAnalysisLoading());
 
-    // First check quota
+    // First check if user is authenticated
+    final token = await _tokenRepository.fetchToken();
+    if (token == null || token.isEmpty) {
+      emit(const ChartAnalysisError('Please log in to continue. Your session may have expired.'));
+      return;
+    }
+
+    // Check quota
     final quotaResult = await getQuotaUseCase(NoParams());
     await quotaResult.fold(
       (failure) {
@@ -403,7 +415,16 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
       ));
 
       analysisResult.fold(
-        (failure) { if (!emit.isDone) emit(ChartAnalysisError(failure.firstMessage)); },
+        (failure) {
+          if (!emit.isDone) {
+            // Check if it's an authentication error
+            if (failure is ServerFailure && failure.statusCode == 401) {
+              emit(const ChartAnalysisError('Session expired. Please log in again to continue.'));
+            } else {
+              emit(ChartAnalysisError(failure.firstMessage));
+            }
+          }
+        },
         (analysis) { if (!emit.isDone) emit(ChartAnalysisCompleted(analysis)); },
       );
     } catch (e) {

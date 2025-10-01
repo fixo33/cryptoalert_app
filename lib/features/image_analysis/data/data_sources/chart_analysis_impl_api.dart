@@ -105,12 +105,10 @@ class ChartAnalysisImplApi extends AbstractChartAnalysisApi {
         formData.fields.add(MapEntry('notes', notes));
       }
 
+      // Dio automatically sets the content-type to multipart/form-data when using FormData
       final response = await _dioClient.dio.post(
         '/chart-analysis/upload-and-analyze',
         data: formData,
-        options: Options(
-          contentType: 'multipart/form-data',
-        ),
       );
 
       // The backend returns a wrapper object with success, analysisId, etc.
@@ -128,6 +126,15 @@ class ChartAnalysisImplApi extends AbstractChartAnalysisApi {
 
       throw ServerException('Invalid response from server', 500);
     } on DioException catch (e) {
+      // Check for 401 Unauthorized
+      if (e.response?.statusCode == 401) {
+        throw ServerException(
+          'User authentication required',
+          401,
+          error: 'UNAUTHORIZED',
+        );
+      }
+
       throw ServerException(
         e.response?.data['message'] ?? e.response?.data['error'] ?? 'Failed to upload and analyze images',
         e.response?.statusCode,
