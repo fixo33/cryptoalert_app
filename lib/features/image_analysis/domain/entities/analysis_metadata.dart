@@ -3,24 +3,42 @@ import 'package:equatable/equatable.dart';
 class AnalysisMetadata extends Equatable {
   final int processingTimeMs;
   final int quotaConsumed;
-  final String modelVersion;
+  final int imageCount;
+  final String? modelVersion;
+  final String? errorMessage;
+  final String? errorType;
   final Map<String, dynamic>? additionalData;
 
   const AnalysisMetadata({
     required this.processingTimeMs,
     required this.quotaConsumed,
-    required this.modelVersion,
+    required this.imageCount,
+    this.modelVersion,
+    this.errorMessage,
+    this.errorType,
     this.additionalData,
   });
 
   @override
-  List<Object?> get props => [processingTimeMs, quotaConsumed, modelVersion, additionalData];
+  List<Object?> get props => [
+        processingTimeMs,
+        quotaConsumed,
+        imageCount,
+        modelVersion,
+        errorMessage,
+        errorType,
+        additionalData,
+      ];
 
   factory AnalysisMetadata.fromJson(Map<String, dynamic> json) {
     return AnalysisMetadata(
-      processingTimeMs: json['processingTimeMs'] as int,
-      quotaConsumed: json['quotaConsumed'] as int,
-      modelVersion: json['modelVersion'] as String,
+      processingTimeMs:
+          (json['processingTimeMs'] ?? json['processingTime'] ?? 0) as int,
+      quotaConsumed: (json['quotaConsumed'] ?? 0) as int,
+      imageCount: (json['imageCount'] ?? 0) as int,
+      modelVersion: json['modelVersion'] as String?,
+      errorMessage: json['errorMessage'] as String?,
+      errorType: json['errorType'] as String?,
       additionalData: json['additionalData'] as Map<String, dynamic>?,
     );
   }
@@ -29,8 +47,11 @@ class AnalysisMetadata extends Equatable {
     return {
       'processingTimeMs': processingTimeMs,
       'quotaConsumed': quotaConsumed,
-      'modelVersion': modelVersion,
-      'additionalData': additionalData,
+      'imageCount': imageCount,
+      if (modelVersion != null) 'modelVersion': modelVersion,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (errorType != null) 'errorType': errorType,
+      if (additionalData != null) 'additionalData': additionalData,
     };
   }
 }

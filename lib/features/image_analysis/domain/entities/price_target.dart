@@ -56,13 +56,24 @@ class PriceTarget extends Equatable {
   List<Object?> get props => [type, price, probability, timeframe, description];
 
   factory PriceTarget.fromJson(Map<String, dynamic> json) {
-    return PriceTarget(
-      type: PriceTargetTypeExtension.fromString(json['type'] as String),
-      price: (json['price'] as num).toDouble(),
-      probability: (json['probability'] as num).toDouble(),
-      timeframe: json['timeframe'] as String?,
-      description: json['description'] as String,
-    );
+    try {
+      return PriceTarget(
+        type: PriceTargetTypeExtension.fromString(json['type'] as String? ?? 'TARGET'),
+        price: (json['price'] as num?)?.toDouble() ?? 0.0,
+        probability: (json['probability'] as num?)?.toDouble() ?? 0.0,
+        timeframe: json['timeframe'] as String?,
+        description: json['description'] as String? ??
+                    json['reasoning'] as String? ??
+                    '',
+      );
+    } catch (e) {
+      return const PriceTarget(
+        type: PriceTargetType.target,
+        price: 0.0,
+        probability: 0.0,
+        description: 'Target parsing failed',
+      );
+    }
   }
 
   Map<String, dynamic> toJson() {

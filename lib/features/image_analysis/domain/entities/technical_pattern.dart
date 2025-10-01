@@ -20,13 +20,22 @@ class TechnicalPattern extends Equatable {
   List<Object?> get props => [type, confidence, description, priceLevel, timeframe];
 
   factory TechnicalPattern.fromJson(Map<String, dynamic> json) {
-    return TechnicalPattern(
-      type: TechnicalPatternTypeExtension.fromString(json['type'] as String),
-      confidence: (json['confidence'] as num).toDouble(),
-      description: json['description'] as String,
-      priceLevel: json['priceLevel'] != null ? (json['priceLevel'] as num).toDouble() : null,
-      timeframe: json['timeframe'] as String?,
-    );
+    try {
+      return TechnicalPattern(
+        type: TechnicalPatternTypeExtension.fromString(json['type'] as String? ?? 'SUPPORT_RESISTANCE'),
+        confidence: (json['confidence'] as num?)?.toDouble() ??
+                   (json['probability'] as num?)?.toDouble() ?? 0.0,
+        description: json['description'] as String? ?? '',
+        priceLevel: json['priceLevel'] != null ? (json['priceLevel'] as num).toDouble() : null,
+        timeframe: json['timeframe'] as String?,
+      );
+    } catch (e) {
+      return const TechnicalPattern(
+        type: TechnicalPatternType.supportResistance,
+        confidence: 0.0,
+        description: 'Pattern parsing failed',
+      );
+    }
   }
 
   Map<String, dynamic> toJson() {

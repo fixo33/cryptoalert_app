@@ -55,14 +55,36 @@ class RiskAssessment extends Equatable {
   @override
   List<Object> get props => [riskLevel, rewardRatio, volatilityIndex, recommendation, riskFactors];
 
-  factory RiskAssessment.fromJson(Map<String, dynamic> json) {
-    return RiskAssessment(
-      riskLevel: RiskLevelExtension.fromString(json['riskLevel'] as String),
-      rewardRatio: (json['rewardRatio'] as num).toDouble(),
-      volatilityIndex: (json['volatilityIndex'] as num).toDouble(),
-      recommendation: json['recommendation'] as String,
-      riskFactors: List<String>.from(json['riskFactors'] as List),
+  factory RiskAssessment.empty() {
+    return const RiskAssessment(
+      riskLevel: RiskLevel.medium,
+      rewardRatio: 0.0,
+      volatilityIndex: 0.0,
+      recommendation: 'No assessment available',
+      riskFactors: [],
     );
+  }
+
+  factory RiskAssessment.fromJson(Map<String, dynamic> json) {
+    try {
+      return RiskAssessment(
+        riskLevel: json['riskLevel'] != null
+            ? RiskLevelExtension.fromString(json['riskLevel'] as String)
+            : RiskLevel.medium,
+        rewardRatio: (json['rewardRatio'] as num?)?.toDouble() ??
+                     (json['riskRewardRatio'] as num?)?.toDouble() ?? 0.0,
+        volatilityIndex: (json['volatilityIndex'] as num?)?.toDouble() ?? 0.0,
+        recommendation: json['recommendation'] as String? ??
+                       (json['recommendations'] is List && (json['recommendations'] as List).isNotEmpty
+                           ? (json['recommendations'] as List).first.toString()
+                           : 'No recommendation available'),
+        riskFactors: json['riskFactors'] != null
+            ? List<String>.from(json['riskFactors'] as List)
+            : [],
+      );
+    } catch (e) {
+      return RiskAssessment.empty();
+    }
   }
 
   Map<String, dynamic> toJson() {
