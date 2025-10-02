@@ -168,6 +168,7 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                           EnhancedImagePickerWidget(
                             onImagesSelected: _onImagesSelected,
                             isUploading: _isUploading,
+                            selectedImages: _selectedImages,
                           ),
 
                           const SizedBox(height: 16),

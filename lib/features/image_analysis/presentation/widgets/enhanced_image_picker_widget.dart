@@ -10,6 +10,7 @@ class EnhancedImagePickerWidget extends StatefulWidget {
   final int maxImages;
   final bool isUploading;
   final VoidCallback? onCancel;
+  final List<File> selectedImages;
 
   const EnhancedImagePickerWidget({
     super.key,
@@ -18,6 +19,7 @@ class EnhancedImagePickerWidget extends StatefulWidget {
     this.maxImages = 5,
     this.isUploading = false,
     this.onCancel,
+    this.selectedImages = const [],
   });
 
   @override
@@ -26,7 +28,6 @@ class EnhancedImagePickerWidget extends StatefulWidget {
 
 class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
   final ImagePicker _picker = ImagePicker();
-  List<File> _selectedImages = [];
   bool _isPermissionGranted = false;
 
   @override
@@ -63,7 +64,7 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
     }
 
     try {
-      final int remainingSlots = widget.maxImages - _selectedImages.length;
+      final int remainingSlots = widget.maxImages - widget.selectedImages.length;
       if (remainingSlots <= 0) {
         _showMaxImagesMessage();
         return;
@@ -81,11 +82,9 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
             .map((xFile) => File(xFile.path))
             .toList();
 
-        setState(() {
-          _selectedImages.addAll(newImages);
-        });
+        final List<File> updatedImages = List<File>.from(widget.selectedImages)..addAll(newImages);
 
-        widget.onImagesSelected(_selectedImages);
+        widget.onImagesSelected(updatedImages);
 
         if (pickedFiles.length > remainingSlots) {
           _showLimitExceededMessage(remainingSlots);
@@ -102,7 +101,7 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
       if (!_isPermissionGranted) return;
     }
 
-    if (_selectedImages.length >= widget.maxImages) {
+    if (widget.selectedImages.length >= widget.maxImages) {
       _showMaxImagesMessage();
       return;
     }
@@ -117,11 +116,9 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
 
       if (pickedFile != null) {
         final File newImage = File(pickedFile.path);
-        setState(() {
-          _selectedImages.add(newImage);
-        });
+        final List<File> updatedImages = List<File>.from(widget.selectedImages)..add(newImage);
 
-        widget.onImagesSelected(_selectedImages);
+        widget.onImagesSelected(updatedImages);
       }
     } catch (e) {
       _showErrorMessage('Error taking photo: ${e.toString()}');
@@ -207,7 +204,7 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
               ),
               const Spacer(),
               Text(
-                '${_selectedImages.length}/${widget.maxImages}',
+                '${widget.selectedImages.length}/${widget.maxImages}',
                 style: TextStyle(
                   color: AppColors.accent,
                   fontSize: 14,
