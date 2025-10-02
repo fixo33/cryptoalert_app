@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:image_picker/image_picker.dart';
 
 class ImageValidationHelper {
   static const int maxSizePerImage = 10 * 1024 * 1024; // 10MB

@@ -79,32 +79,33 @@ class _ImagePreviewGridState extends State<ImagePreviewGrid>
     }
   }
 
-  void _onReorderStart(int index) {
-    setState(() {
-      _draggedIndex = index;
-    });
-  }
+  // Removed: Reorder functionality not currently implemented
+  // void _onReorderStart(int index) {
+  //   setState(() {
+  //     _draggedIndex = index;
+  //   });
+  // }
 
-  void _onReorderEnd() {
-    setState(() {
-      _draggedIndex = null;
-    });
-  }
+  // void _onReorderEnd() {
+  //   setState(() {
+  //     _draggedIndex = null;
+  //   });
+  // }
 
-  void _onReorder(int oldIndex, int newIndex) {
-    if (oldIndex < newIndex) {
-      newIndex -= 1;
-    }
+  // void _onReorder(int oldIndex, int newIndex) {
+  //   if (oldIndex < newIndex) {
+  //     newIndex -= 1;
+  //   }
 
-    final updatedImages = List<File>.from(widget.images);
-    final File item = updatedImages.removeAt(oldIndex);
-    updatedImages.insert(newIndex, item);
+  //   final updatedImages = List<File>.from(widget.images);
+  //   final File item = updatedImages.removeAt(oldIndex);
+  //   updatedImages.insert(newIndex, item);
 
-    widget.onImagesChanged(updatedImages);
-    widget.onReorder?.call(oldIndex, newIndex);
+  //   widget.onImagesChanged(updatedImages);
+  //   widget.onReorder?.call(oldIndex, newIndex);
 
-    _onReorderEnd();
-  }
+  //   _onReorderEnd();
+  // }
 
   @override
   Widget build(BuildContext context) {

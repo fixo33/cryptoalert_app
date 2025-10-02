@@ -389,8 +389,9 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                                           arguments: analysis,
                                         );
                                       },
-                                      onDelete: () =>
-                                          _deleteAnalysis(analysis.id!),
+                                      onDelete: analysis.id != null
+                                          ? () => _deleteAnalysis(analysis.id!)
+                                          : null,
                                     ),
                                   );
                                 },

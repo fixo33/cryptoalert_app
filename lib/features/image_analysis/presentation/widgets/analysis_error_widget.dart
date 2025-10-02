@@ -162,7 +162,6 @@ class _AnalysisErrorWidgetState extends State<AnalysisErrorWidget>
           'priority': 'high',
         };
       case ErrorType.unknown:
-      default:
         return {
           'icon': Icons.help_outline,
           'color': Colors.grey,

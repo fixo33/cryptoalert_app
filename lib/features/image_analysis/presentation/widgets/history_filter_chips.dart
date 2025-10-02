@@ -125,39 +125,40 @@ class HistoryFilterChips extends StatelessWidget {
     );
   }
 
-  Widget _buildTypeChip(String label, ChartAnalysisType type) {
-    final isSelected = selectedType == type;
-
-    return GestureDetector(
-      onTap: () {
-        onFiltersChanged(
-          period: selectedPeriod,
-          type: isSelected ? null : type,
-        );
-      },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.accent : AppColors.blendedOverlay,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isSelected
-                ? AppColors.accent
-                : AppColors.accent.withOpacity(0.3),
-            width: 1,
-          ),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: isSelected ? AppColors.primary : Colors.white,
-            fontSize: 12,
-            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-          ),
-        ),
-      ),
-    );
-  }
+  // Removed: Not used currently, kept for potential future use
+  // Widget _buildTypeChip(String label, ChartAnalysisType type) {
+  //   final isSelected = selectedType == type;
+  //
+  //   return GestureDetector(
+  //     onTap: () {
+  //       onFiltersChanged(
+  //         period: selectedPeriod,
+  //         type: isSelected ? null : type,
+  //       );
+  //     },
+  //     child: Container(
+  //       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+  //       decoration: BoxDecoration(
+  //         color: isSelected ? AppColors.accent : AppColors.blendedOverlay,
+  //         borderRadius: BorderRadius.circular(16),
+  //         border: Border.all(
+  //           color: isSelected
+  //               ? AppColors.accent
+  //               : AppColors.accent.withOpacity(0.3),
+  //           width: 1,
+  //         ),
+  //       ),
+  //       child: Text(
+  //         label,
+  //         style: TextStyle(
+  //           color: isSelected ? AppColors.primary : Colors.white,
+  //           fontSize: 12,
+  //           fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildClearChip(String label, VoidCallback onTap) {
     return GestureDetector(
