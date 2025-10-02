@@ -20,9 +20,9 @@ class AnalysisHistoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final card = InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: AppColors.blendedOverlay,
@@ -167,8 +167,8 @@ class AnalysisHistoryCard extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
+      );
+    // NOTE: InkWell is now closed and assigned to 'card' variable
 
     // Only enable swipe-to-delete if onDelete callback is provided
     if (onDelete == null) {
