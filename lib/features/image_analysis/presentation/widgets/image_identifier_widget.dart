@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
+import 'package:tradevigil/shared/presentation/widgets/authenticated_image.dart';
 
 class ImageIdentifierWidget extends StatelessWidget {
   final String imageUrl;
@@ -50,13 +50,13 @@ class ImageIdentifierWidget extends StatelessWidget {
   }
 
   Widget _buildImageThumbnail() {
-    return CachedNetworkImage(
+    return AuthenticatedImage(
       imageUrl: imageUrl,
       fit: BoxFit.cover,
-      placeholder: (context, url) => _buildPlaceholder(),
-      errorWidget: (context, url, error) => _buildErrorWidget(),
-      memCacheWidth: (size * 2).toInt(), // Optimize memory usage
-      memCacheHeight: (size * 2).toInt(),
+      width: size,
+      height: size,
+      loadingWidget: _buildPlaceholder(),
+      errorWidget: _buildErrorWidget(),
     );
   }
 
@@ -200,10 +200,10 @@ class ImageIdentifierWithPreview extends StatelessWidget {
                       // Full size image
                       ClipRRect(
                         borderRadius: BorderRadius.circular(12),
-                        child: CachedNetworkImage(
+                        child: AuthenticatedImage(
                           imageUrl: imageUrl,
                           fit: BoxFit.contain,
-                          placeholder: (context, url) => Container(
+                          loadingWidget: Container(
                             width: 200,
                             height: 200,
                             color: AppColors.primary.withOpacity(0.3),
@@ -215,7 +215,7 @@ class ImageIdentifierWithPreview extends StatelessWidget {
                               ),
                             ),
                           ),
-                          errorWidget: (context, url, error) => Container(
+                          errorWidget: Container(
                             width: 200,
                             height: 200,
                             color: AppColors.primary.withOpacity(0.3),
