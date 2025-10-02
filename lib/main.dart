@@ -278,14 +278,48 @@ class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
                     ),
                   ),
                   const SizedBox(width: 40),
-                  IconButton(
-                    onPressed: () => _onItemTapped(2),
-                    icon: Iconify(
-                      MaterialSymbols.analytics_outline_rounded,
-                      color:
-                          _selectedIndex == 2 ? Colors.cyanAccent : Colors.grey,
-                      size: 25,
-                    ),
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      IconButton(
+                        onPressed: () => _onItemTapped(2),
+                        icon: Iconify(
+                          MaterialSymbols.analytics_outline_rounded,
+                          color: _selectedIndex == 2
+                              ? Colors.cyanAccent
+                              : Colors.grey,
+                          size: 25,
+                        ),
+                      ),
+                      Positioned(
+                        right: 8,
+                        top: 2,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 4, vertical: 1.5),
+                          decoration: BoxDecoration(
+                            color: Colors.red,
+                            borderRadius: BorderRadius.circular(8),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.red.withOpacity(0.3),
+                                blurRadius: 4,
+                                spreadRadius: 1,
+                              ),
+                            ],
+                          ),
+                          child: const Text(
+                            'New',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 8,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   IconButton(
                     onPressed: () => _onItemTapped(3),
