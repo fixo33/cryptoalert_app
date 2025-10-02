@@ -4,6 +4,7 @@ import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysi
 import 'package:tradevigil/features/image_analysis/domain/enums/chart_analysis_type.dart';
 import 'package:tradevigil/features/image_analysis/domain/enums/analysis_status.dart';
 import 'package:tradevigil/shared/presentation/widgets/authenticated_image.dart';
+import 'package:tradevigil/features/image_analysis/presentation/widgets/analysis_share_widget.dart';
 import 'package:intl/intl.dart';
 
 class AnalysisHistoryCard extends StatelessWidget {
@@ -332,7 +333,7 @@ class AnalysisHistoryCard extends StatelessWidget {
               ),
               onTap: () {
                 Navigator.pop(context);
-                // TODO: Implement share functionality
+                _shareAnalysis(context);
               },
             ),
             if (onDelete != null)
@@ -350,6 +351,28 @@ class AnalysisHistoryCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  void _shareAnalysis(BuildContext context) {
+    // Only share if analysis has results and is completed
+    if (analysis.analysisResult == null ||
+        analysis.status != AnalysisStatus.completed) {
+      // Show message that analysis cannot be shared yet
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Cannot share incomplete analysis'),
+          backgroundColor: Colors.orange,
+          duration: Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
+
+    // Use the same share widget used in other parts of the app
+    AnalysisShareWidget.showShareDialog(
+      context,
+      analysis: analysis,
     );
   }
 }
