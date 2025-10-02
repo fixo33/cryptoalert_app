@@ -6,6 +6,7 @@ import 'package:tradevigil/core/network/error/exceptions.dart';
 import 'package:tradevigil/features/image_analysis/data/data_sources/abstract_chart_analysis_api.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/analysis_quota.dart';
+import 'package:tradevigil/features/image_analysis/domain/enums/analysis_status.dart';
 
 class ChartAnalysisImplApi extends AbstractChartAnalysisApi {
   final DioClient _dioClient;
@@ -116,12 +117,8 @@ class ChartAnalysisImplApi extends AbstractChartAnalysisApi {
       if (response.data['success'] == true && response.data['analysisId'] != null) {
         final analysisId = response.data['analysisId'] as String;
 
-        // Fetch the full analysis details
-        final analysisResponse = await _dioClient.dio.get('/chart-analysis/$analysisId');
-
-        // Extract the analysis from the success wrapper if needed
-        final analysisData = analysisResponse.data['analysis'] ?? analysisResponse.data;
-        return ChartAnalysis.fromJson(analysisData);
+        // Poll for analysis completion
+        return await _pollForAnalysisCompletion(analysisId);
       }
 
       throw ServerException('Invalid response from server', 500);
@@ -233,6 +230,63 @@ class ChartAnalysisImplApi extends AbstractChartAnalysisApi {
     } catch (e) {
       throw ServerException(e.toString(), 0);
     }
+  }
+
+  /// Polls the backend until the analysis is completed or timeout occurs
+  /// Backend status values: pending, in_progress, completed, failed
+  Future<ChartAnalysis> _pollForAnalysisCompletion(String analysisId) async {
+    const maxAttempts = 30; // 30 attempts * 2 seconds = 60 seconds max
+    const pollInterval = Duration(seconds: 2);
+
+    for (int attempt = 0; attempt < maxAttempts; attempt++) {
+      try {
+        // Wait before polling (except first attempt)
+        if (attempt > 0) {
+          await Future.delayed(pollInterval);
+        }
+
+        // Fetch the analysis status
+        final analysisResponse = await _dioClient.dio.get('/chart-analysis/$analysisId');
+
+        // Extract the analysis from the success wrapper if needed
+        final analysisData = analysisResponse.data['analysis'] ?? analysisResponse.data;
+        final analysis = ChartAnalysis.fromJson(analysisData);
+
+        // Check if analysis is completed with results
+        if (analysis.status == AnalysisStatus.completed && analysis.analysisResult != null) {
+          return analysis;
+        }
+
+        // Check if analysis failed
+        if (analysis.status == AnalysisStatus.failed) {
+          throw ServerException(
+            'Analysis failed: ${analysis.notes ?? "Unknown error"}',
+            500,
+          );
+        }
+
+        // Continue polling if status is 'inProgress' or 'pending'
+        // No action needed, loop continues
+      } on ServerException {
+        rethrow;
+      } on DioException catch (e) {
+        // If it's the last attempt, throw the error
+        if (attempt == maxAttempts - 1) {
+          throw ServerException(
+            e.response?.data['message'] ?? 'Failed to fetch analysis status',
+            e.response?.statusCode,
+            error: e.response?.data['error'],
+          );
+        }
+        // Otherwise, continue polling (network error, retry)
+      }
+    }
+
+    // Timeout: Analysis took too long
+    throw ServerException(
+      'Analysis timeout: The analysis is taking longer than expected. Please check the history later.',
+      408, // Request Timeout
+    );
   }
 
   void _validateImageUrls(List<String> imageUrls) {

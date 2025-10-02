@@ -248,14 +248,13 @@ class AnalysisHistoryCard extends StatelessWidget {
       case AnalysisStatus.completed:
         color = Colors.green;
         break;
-      case AnalysisStatus.processing:
+      case AnalysisStatus.inProgress:
+      case AnalysisStatus.pending:
         color = Colors.orange;
         break;
       case AnalysisStatus.failed:
         color = Colors.red;
         break;
-      default:
-        color = Colors.grey;
     }
 
     return Container(
