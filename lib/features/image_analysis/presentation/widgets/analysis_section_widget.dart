@@ -216,7 +216,7 @@ class _AnalysisSectionWidgetState extends State<AnalysisSectionWidget>
         final index = entry.key;
         final imageUrl = entry.value;
 
-        return ImageIdentifierWidget(
+        return ImageIdentifierWithPreview(
           imageUrl: imageUrl,
           imageIndex: index + 1,
           size: 40,
