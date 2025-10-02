@@ -87,7 +87,7 @@ class QuotaIndicator extends StatelessWidget {
           ),
           SizedBox(width: 12.w),
           Text(
-            'Análisis Ilimitados',
+            'Unlimited Analyses',
             style: TextStyle(
               color: Colors.white,
               fontSize: 14.sp,
@@ -143,7 +143,7 @@ class QuotaIndicator extends StatelessWidget {
         ),
         SizedBox(width: 4.w),
         Text(
-          'análisis',
+          'analyses',
           style: TextStyle(
             color: Colors.white70,
             fontSize: 12.sp,
@@ -237,11 +237,11 @@ class QuotaIndicator extends StatelessWidget {
 
   String _getQuotaStatusText() {
     if (quota.remainingQuota == 0) {
-      return 'Límite alcanzado';
+      return 'Limit reached';
     } else if (_isLowQuota()) {
-      return 'Cuota baja';
+      return 'Low quota';
     } else {
-      return 'Disponible';
+      return 'Available';
     }
   }
 
@@ -260,7 +260,7 @@ class QuotaIndicator extends StatelessWidget {
     } else if (difference.inMinutes > 0) {
       return '${difference.inMinutes}m';
     } else {
-      return 'Pronto';
+      return 'Soon';
     }
   }
 }

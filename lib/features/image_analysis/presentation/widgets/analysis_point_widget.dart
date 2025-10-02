@@ -234,7 +234,7 @@ class _AnalysisPointWidgetState extends State<AnalysisPointWidget>
           const SizedBox(height: 8),
 
           Text(
-            'Detalles técnicos:',
+            'Technical details:',
             style: TextStyle(
               color: Colors.white.withOpacity(0.8),
               fontSize: 12,
@@ -284,13 +284,13 @@ class _AnalysisPointWidgetState extends State<AnalysisPointWidget>
 
   Color _getCategoryColor(String category) {
     switch (category.toLowerCase()) {
-      case 'patrones':
+      case 'patterns':
         return Colors.green;
-      case 'objetivos':
+      case 'targets':
         return Colors.orange;
-      case 'riesgo':
+      case 'risk':
         return Colors.red;
-      case 'avanzado':
+      case 'advanced':
         return Colors.purple;
       default:
         return AppColors.accent;
@@ -299,14 +299,14 @@ class _AnalysisPointWidgetState extends State<AnalysisPointWidget>
 
   String _getCategoryDisplayName(String category) {
     switch (category.toLowerCase()) {
-      case 'patrones':
-        return 'Patrón';
-      case 'objetivos':
-        return 'Objetivo';
-      case 'riesgo':
-        return 'Riesgo';
-      case 'avanzado':
-        return 'Avanzado';
+      case 'patterns':
+        return 'Pattern';
+      case 'targets':
+        return 'Target';
+      case 'risk':
+        return 'Risk';
+      case 'advanced':
+        return 'Advanced';
       default:
         return category;
     }
@@ -315,23 +315,23 @@ class _AnalysisPointWidgetState extends State<AnalysisPointWidget>
   String _formatMetadataKey(String key) {
     switch (key.toLowerCase()) {
       case 'type':
-        return 'Tipo';
+        return 'Type';
       case 'pricelevel':
-        return 'Nivel precio';
+        return 'Price level';
       case 'timeframe':
-        return 'Marco temporal';
+        return 'Timeframe';
       case 'price':
-        return 'Precio';
+        return 'Price';
       case 'probability':
-        return 'Probabilidad';
+        return 'Probability';
       case 'level':
-        return 'Nivel';
+        return 'Level';
       case 'factors':
-        return 'Factores';
+        return 'Factors';
       case 'direction':
-        return 'Dirección';
+        return 'Direction';
       case 'strength':
-        return 'Fuerza';
+        return 'Strength';
       default:
         return key;
     }

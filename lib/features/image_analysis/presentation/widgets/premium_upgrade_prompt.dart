@@ -65,7 +65,7 @@ class PremiumUpgradePrompt extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      customMessage ?? 'Desbloquea análisis ilimitados',
+                      customMessage ?? 'Unlock unlimited analyses',
                       style: TextStyle(
                         color: Colors.white70,
                         fontSize: 12.sp,
@@ -99,7 +99,7 @@ class PremiumUpgradePrompt extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    'Ahora no',
+                    'Not now',
                     style: TextStyle(
                       color: Colors.white70,
                       fontSize: 14.sp,
@@ -119,7 +119,7 @@ class PremiumUpgradePrompt extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    'Ver Planes',
+                    'View Plans',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 14.sp,
@@ -137,10 +137,10 @@ class PremiumUpgradePrompt extends StatelessWidget {
 
   Widget _buildBenefitsList() {
     final benefits = [
-      'Análisis ilimitados',
-      'Sin anuncios',
-      'Prioridad en procesamiento',
-      'Historial extendido',
+      'Unlimited analyses',
+      'No ads',
+      'Processing priority',
+      'Extended history',
     ];
 
     return Column(

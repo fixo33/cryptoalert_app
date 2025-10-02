@@ -8,7 +8,7 @@ import 'package:tradevigil/features/image_analysis/presentation/pages/analysis_r
 class AnalysisShareWidget {
   static void shareCompleteAnalysis(ChartAnalysis analysis) {
     final content = _formatCompleteAnalysis(analysis);
-    _performShare(content, 'Análisis Técnico Completo');
+    _performShare(content, 'Complete Technical Analysis');
   }
 
   static void shareSection(
@@ -17,7 +17,7 @@ class AnalysisShareWidget {
     List<String> imageUrls,
   ) {
     final content = _formatSection(sectionTitle, items, imageUrls);
-    _performShare(content, 'Análisis Técnico - $sectionTitle');
+    _performShare(content, 'Technical Analysis - $sectionTitle');
   }
 
   static void shareIndividualItem(
@@ -26,7 +26,7 @@ class AnalysisShareWidget {
     int? imageIndex,
   ) {
     final content = _formatIndividualItem(item, sectionTitle, imageIndex);
-    _performShare(content, 'Análisis Técnico - Elemento');
+    _performShare(content, 'Technical Analysis - Element');
   }
 
   static void showShareDialog(
@@ -55,36 +55,36 @@ class AnalysisShareWidget {
     final buffer = StringBuffer();
 
     // Header
-    buffer.writeln('📊 ANÁLISIS TÉCNICO COMPLETO');
+    buffer.writeln('📊 COMPLETE TECHNICAL ANALYSIS');
     buffer.writeln('═' * 40);
     buffer.writeln('📈 ${analysis.title}');
     buffer.writeln('🕒 ${_formatDate(result.timestamp)}');
     buffer.writeln(
-        '🎯 Confianza: ${(result.confidence * 100).toStringAsFixed(1)}%');
+        '🎯 Confidence: ${(result.confidence * 100).toStringAsFixed(1)}%');
     buffer.writeln(
-        '📷 ${analysis.imageUrls.length} ${analysis.imageUrls.length == 1 ? 'imagen analizada' : 'imágenes analizadas'}');
+        '📷 ${analysis.imageUrls.length} ${analysis.imageUrls.length == 1 ? 'image analyzed' : 'images analyzed'}');
     buffer.writeln();
 
     // Summary
     if (result.summary.isNotEmpty) {
-      buffer.writeln('📋 RESUMEN:');
+      buffer.writeln('📋 SUMMARY:');
       buffer.writeln(result.summary);
       buffer.writeln();
     }
 
     // Technical Patterns
     if (result.technicalPatterns.isNotEmpty) {
-      buffer.writeln('📈 PATRONES TÉCNICOS:');
+      buffer.writeln('📈 TECHNICAL PATTERNS:');
       for (int i = 0; i < result.technicalPatterns.length; i++) {
         final pattern = result.technicalPatterns[i];
         buffer.writeln('${i + 1}. ${pattern.description}');
         buffer
-            .writeln('   🎯 Confianza: ${(pattern.confidence * 100).toInt()}%');
+            .writeln('   🎯 Confidence: ${(pattern.confidence * 100).toInt()}%');
         if (pattern.priceLevel != null) {
-          buffer.writeln('   💰 Nivel: ${pattern.priceLevel}');
+          buffer.writeln('   💰 Level: ${pattern.priceLevel}');
         }
         if (pattern.timeframe != null) {
-          buffer.writeln('   ⏰ Marco: ${pattern.timeframe}');
+          buffer.writeln('   ⏰ Timeframe: ${pattern.timeframe}');
         }
         buffer.writeln();
       }
@@ -92,23 +92,23 @@ class AnalysisShareWidget {
 
     // Price Targets
     if (result.priceTargets.isNotEmpty) {
-      buffer.writeln('🎯 OBJETIVOS DE PRECIO:');
+      buffer.writeln('🎯 PRICE TARGETS:');
       for (int i = 0; i < result.priceTargets.length; i++) {
         final target = result.priceTargets[i];
         buffer.writeln('${i + 1}. ${target.description}');
-        buffer.writeln('   💰 Precio: ${target.price}');
-        // El campo 'confidence' no existe en PriceTarget, se omite para evitar error
-        // buffer.writeln('   🎯 Confianza: ${(target.confidence * 100).toInt()}%');
+        buffer.writeln('   💰 Price: ${target.price}');
+        // The 'confidence' field doesn't exist in PriceTarget, omitted to avoid error
+        // buffer.writeln('   🎯 Confidence: ${(target.confidence * 100).toInt()}%');
         buffer.writeln(
-            '   📊 Probabilidad: ${(target.probability * 100).toInt()}%');
+            '   📊 Probability: ${(target.probability * 100).toInt()}%');
         buffer.writeln();
       }
     }
 
     // Risk Assessment
-    buffer.writeln('🛡️ EVALUACIÓN DE RIESGO:');
-    // Los campos level, description, confidence y factors no existen o no son accesibles directamente
-    // Se muestra el objeto como string para evitar error crítico
+    buffer.writeln('🛡️ RISK ASSESSMENT:');
+    // The fields level, description, confidence and factors don't exist or are not directly accessible
+    // Display the object as string to avoid critical error
     buffer.writeln(result.riskAssessment.toString());
     buffer.writeln();
 
@@ -116,28 +116,28 @@ class AnalysisShareWidget {
     if (result.wyckoffPhase != null ||
         result.orderBlocks != null ||
         result.smartMoneyFlow != null) {
-      buffer.writeln('🧠 ANÁLISIS AVANZADO:');
+      buffer.writeln('🧠 ADVANCED ANALYSIS:');
 
       if (result.wyckoffPhase != null) {
-        buffer.writeln('🔄 Fase Wyckoff: ${result.wyckoffPhase}');
+        buffer.writeln('🔄 Wyckoff Phase: ${result.wyckoffPhase}');
       }
 
       if (result.orderBlocks != null && result.orderBlocks!.isNotEmpty) {
         buffer.writeln(
-            '📦 Bloques de órdenes detectados: ${result.orderBlocks!.length}');
+            '📦 Order blocks detected: ${result.orderBlocks!.length}');
       }
 
       if (result.smartMoneyFlow != null) {
         final flow = result.smartMoneyFlow!;
-        // El campo direction no existe o no es accesible, se muestra el objeto como string
-        buffer.writeln('� Flujo dinero inteligente: ${flow.toString()}');
+        // The direction field doesn't exist or is not accessible, display the object as string
+        buffer.writeln('� Smart money flow: ${flow.toString()}');
       }
       buffer.writeln();
     }
 
     // Footer
     buffer.writeln('─' * 40);
-    buffer.writeln('📱 Generado con TradeVigil');
+    buffer.writeln('📱 Generated with TradeVigil');
     buffer.writeln('🕒 ${_formatDate(DateTime.now())}');
 
     return buffer.toString();
@@ -150,18 +150,18 @@ class AnalysisShareWidget {
   ) {
     final buffer = StringBuffer();
 
-    buffer.writeln('📊 ANÁLISIS TÉCNICO - $sectionTitle');
+    buffer.writeln('📊 TECHNICAL ANALYSIS - $sectionTitle');
     buffer.writeln('═' * 40);
     buffer.writeln(
-        '📷 ${imageUrls.length} ${imageUrls.length == 1 ? 'imagen' : 'imágenes'} analizadas');
+        '📷 ${imageUrls.length} ${imageUrls.length == 1 ? 'image' : 'images'} analyzed');
     buffer.writeln(
-        '📝 ${items.length} ${items.length == 1 ? 'elemento' : 'elementos'} encontrados');
+        '📝 ${items.length} ${items.length == 1 ? 'element' : 'elements'} found');
     buffer.writeln();
 
     for (int i = 0; i < items.length; i++) {
       final item = items[i];
       buffer.writeln('${i + 1}. ${item.content}');
-      buffer.writeln('   🎯 Confianza: ${(item.confidence * 100).toInt()}%');
+      buffer.writeln('   🎯 Confidence: ${(item.confidence * 100).toInt()}%');
 
       // Add metadata if available
       final relevantMetadata = item.metadata.entries
@@ -178,7 +178,7 @@ class AnalysisShareWidget {
     }
 
     buffer.writeln('─' * 40);
-    buffer.writeln('📱 Generado con TradeVigil');
+    buffer.writeln('📱 Generated with TradeVigil');
     buffer.writeln('🕒 ${_formatDate(DateTime.now())}');
 
     return buffer.toString();
@@ -191,15 +191,15 @@ class AnalysisShareWidget {
   ) {
     final buffer = StringBuffer();
 
-    buffer.writeln('📊 ANÁLISIS TÉCNICO - $sectionTitle');
+    buffer.writeln('📊 TECHNICAL ANALYSIS - $sectionTitle');
     buffer.writeln('═' * 30);
     if (imageIndex != null && imageIndex > 0) {
-      buffer.writeln('📷 Imagen $imageIndex');
+      buffer.writeln('📷 Image $imageIndex');
     }
-    buffer.writeln('🎯 Confianza: ${(item.confidence * 100).toInt()}%');
+    buffer.writeln('🎯 Confidence: ${(item.confidence * 100).toInt()}%');
     buffer.writeln();
 
-    buffer.writeln('📝 DETALLE:');
+    buffer.writeln('📝 DETAIL:');
     buffer.writeln(item.content);
     buffer.writeln();
 
@@ -209,7 +209,7 @@ class AnalysisShareWidget {
         .toList();
 
     if (relevantMetadata.isNotEmpty) {
-      buffer.writeln('📋 INFORMACIÓN TÉCNICA:');
+      buffer.writeln('📋 TECHNICAL INFORMATION:');
       for (final meta in relevantMetadata) {
         buffer.writeln('• ${_formatMetadataKey(meta.key)}: ${meta.value}');
       }
@@ -217,7 +217,7 @@ class AnalysisShareWidget {
     }
 
     buffer.writeln('─' * 30);
-    buffer.writeln('📱 Generado con TradeVigil');
+    buffer.writeln('📱 Generated with TradeVigil');
     buffer.writeln('🕒 ${_formatDate(DateTime.now())}');
 
     return buffer.toString();
@@ -226,23 +226,23 @@ class AnalysisShareWidget {
   static String _formatMetadataKey(String key) {
     switch (key.toLowerCase()) {
       case 'type':
-        return 'Tipo';
+        return 'Type';
       case 'pricelevel':
-        return 'Nivel precio';
+        return 'Price level';
       case 'timeframe':
-        return 'Marco temporal';
+        return 'Timeframe';
       case 'price':
-        return 'Precio';
+        return 'Price';
       case 'probability':
-        return 'Probabilidad';
+        return 'Probability';
       case 'level':
-        return 'Nivel';
+        return 'Level';
       case 'factors':
-        return 'Factores';
+        return 'Factors';
       case 'direction':
-        return 'Dirección';
+        return 'Direction';
       case 'strength':
-        return 'Fuerza';
+        return 'Strength';
       default:
         return key;
     }
@@ -304,7 +304,7 @@ class _ShareBottomSheet extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(20),
               child: Text(
-                'Compartir Análisis',
+                'Share Analysis',
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 18,
@@ -333,8 +333,8 @@ class _ShareBottomSheet extends StatelessWidget {
             _buildShareOption(
               context,
               icon: Icons.analytics_outlined,
-              title: 'Análisis Completo',
-              subtitle: 'Compartir todo el análisis',
+              title: 'Complete Analysis',
+              subtitle: 'Share complete analysis',
               onTap: () {
                 Navigator.pop(context);
                 AnalysisShareWidget.shareCompleteAnalysis(analysis!);
@@ -346,8 +346,8 @@ class _ShareBottomSheet extends StatelessWidget {
             _buildShareOption(
               context,
               icon: Icons.folder_outlined,
-              title: 'Sección: $sectionTitle',
-              subtitle: '${items!.length} elementos',
+              title: 'Section: $sectionTitle',
+              subtitle: '${items!.length} elements',
               onTap: () {
                 Navigator.pop(context);
                 AnalysisShareWidget.shareSection(
@@ -360,13 +360,13 @@ class _ShareBottomSheet extends StatelessWidget {
             _buildShareOption(
               context,
               icon: Icons.article_outlined,
-              title: 'Elemento Individual',
-              subtitle: 'Compartir este elemento',
+              title: 'Individual Element',
+              subtitle: 'Share this element',
               onTap: () {
                 Navigator.pop(context);
                 AnalysisShareWidget.shareIndividualItem(
                   individualItem!,
-                  sectionTitle ?? 'Análisis',
+                  sectionTitle ?? 'Analysis',
                   null,
                 );
               },
@@ -376,8 +376,8 @@ class _ShareBottomSheet extends StatelessWidget {
           _buildShareOption(
             context,
             icon: Icons.copy,
-            title: 'Copiar al Portapapeles',
-            subtitle: 'Copiar texto formateado',
+            title: 'Copy to Clipboard',
+            subtitle: 'Copy formatted text',
             onTap: () {
               Navigator.pop(context);
               final content = _getContentForCopy();
@@ -470,17 +470,17 @@ class _ShareBottomSheet extends StatelessWidget {
     } else if (individualItem != null) {
       return AnalysisShareWidget._formatIndividualItem(
         individualItem!,
-        sectionTitle ?? 'Análisis',
+        sectionTitle ?? 'Analysis',
         null,
       );
     }
-    return 'Contenido de análisis';
+    return 'Analysis content';
   }
 
   void _showCopiedMessage(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('✓ Copiado al portapapeles'),
+        content: Text('✓ Copied to clipboard'),
         backgroundColor: AppColors.accent,
         duration: Duration(seconds: 2),
       ),

@@ -54,7 +54,7 @@ class QuotaLimitDialog extends StatelessWidget {
             ),
             SizedBox(height: 16.h),
             Text(
-              'Análisis Limitado',
+              'Analysis Limit',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 20.sp,
@@ -63,7 +63,7 @@ class QuotaLimitDialog extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             Text(
-              'Has alcanzado tu límite de ${quota.totalQuota} análisis.',
+              'You have reached your limit of ${quota.totalQuota} analyses.',
               style: TextStyle(
                 color: Colors.white70,
                 fontSize: 14.sp,
@@ -72,7 +72,7 @@ class QuotaLimitDialog extends StatelessWidget {
             ),
             SizedBox(height: 4.h),
             Text(
-              'Siguiente reset: ${_formatResetDate(quota.resetDate)}',
+              'Next reset: ${_formatResetDate(quota.resetDate)}',
               style: TextStyle(
                 color: AppColors.accent,
                 fontSize: 12.sp,
@@ -84,7 +84,7 @@ class QuotaLimitDialog extends StatelessWidget {
               _buildAdOption(),
               SizedBox(height: 12.h),
               Text(
-                'o',
+                'or',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 14.sp,
@@ -139,7 +139,7 @@ class QuotaLimitDialog extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Ver Anuncio',
+                        'Watch Ad',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16.sp,
@@ -147,7 +147,7 @@ class QuotaLimitDialog extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'Obtén 1 análisis adicional',
+                        'Get 1 additional analysis',
                         style: TextStyle(
                           color: AppColors.accent,
                           fontSize: 12.sp,
@@ -223,7 +223,7 @@ class QuotaLimitDialog extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 24.w),
             child: Text(
-              'Cancelar',
+              'Cancel',
               style: TextStyle(
                 color: Colors.white70,
                 fontSize: 14.sp,
@@ -241,13 +241,13 @@ class QuotaLimitDialog extends StatelessWidget {
     final difference = resetDate.difference(now);
 
     if (difference.inDays > 0) {
-      return '${difference.inDays} días';
+      return '${difference.inDays} days';
     } else if (difference.inHours > 0) {
-      return '${difference.inHours} horas';
+      return '${difference.inHours} hours';
     } else if (difference.inMinutes > 0) {
-      return '${difference.inMinutes} minutos';
+      return '${difference.inMinutes} minutes';
     } else {
-      return 'Pronto';
+      return 'Soon';
     }
   }
 }

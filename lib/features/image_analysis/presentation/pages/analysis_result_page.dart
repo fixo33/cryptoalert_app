@@ -83,7 +83,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
           const SizedBox(height: 32),
           const Expanded(
             child: AnalysisErrorWidget(
-              errorMessage: 'No se encontraron resultados de análisis',
+              errorMessage: 'No analysis results found',
             ),
           ),
         ],
@@ -117,7 +117,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
           ),
           const Expanded(
             child: Text(
-              'Resultados de Análisis',
+              'Analysis Results',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 22,
@@ -158,7 +158,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  '$imageCount ${imageCount == 1 ? 'Imagen' : 'Imágenes'}',
+                  '$imageCount ${imageCount == 1 ? 'Image' : 'Images'}',
                   style: const TextStyle(
                     color: AppColors.accent,
                     fontSize: 12,
@@ -174,7 +174,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  'Confianza: ${(result.confidence * 100).toStringAsFixed(1)}%',
+                  'Confidence: ${(result.confidence * 100).toStringAsFixed(1)}%',
                   style: TextStyle(
                     color: _getConfidenceColor(result.confidence),
                     fontSize: 12,
@@ -220,10 +220,10 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
             children: [
               const SizedBox(height: 16),
 
-              // Patrones Técnicos
+              // Technical Patterns
               if (result.technicalPatterns.isNotEmpty)
                 AnalysisSectionWidget(
-                  title: 'Patrones Técnicos',
+                  title: 'Technical Patterns',
                   icon: Icons.trending_up,
                   iconColor: Colors.green,
                   items: result.technicalPatterns
@@ -235,7 +235,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
                               'priceLevel': pattern.priceLevel?.toString(),
                               'timeframe': pattern.timeframe,
                             },
-                            category: 'patrones',
+                            category: 'patterns',
                             isFavorite: _isItemFavorite(
                               favoritesState,
                               analysis.id,
@@ -250,10 +250,10 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
 
               const SizedBox(height: 16),
 
-              // Objetivos de Precio
+              // Price Targets
               if (result.priceTargets.isNotEmpty)
                 AnalysisSectionWidget(
-                  title: 'Objetivos de Precio',
+                  title: 'Price Targets',
                   icon: Icons.my_location,
                   iconColor: Colors.orange,
                   items: result.priceTargets
@@ -265,7 +265,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
                               'price': target.price.toString(),
                               'probability': target.probability.toString(),
                             },
-                            category: 'objetivos',
+                            category: 'targets',
                             isFavorite: _isItemFavorite(
                               favoritesState,
                               analysis.id,
@@ -280,9 +280,9 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
 
               const SizedBox(height: 16),
 
-              // Evaluación de Riesgo
+              // Risk Assessment
               AnalysisSectionWidget(
-                title: 'Evaluación de Riesgo',
+                title: 'Risk Assessment',
                 icon: Icons.shield,
                 iconColor: _getRiskColor(result.riskAssessment.riskLevel),
                 items: [
@@ -295,7 +295,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
                       'volatility': '${result.riskAssessment.volatilityIndex.toStringAsFixed(0)}%',
                       'factors': result.riskAssessment.riskFactors.join(', '),
                     },
-                    category: 'riesgo',
+                    category: 'risk',
                     isFavorite: _isItemFavorite(
                       favoritesState,
                       analysis.id,
@@ -308,7 +308,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
                 onToggleFavorite: _toggleFavorite,
               ),
 
-              // Análisis Avanzado (si existe)
+              // Advanced Analysis (if exists)
               if (result.wyckoffPhase != null ||
                   result.orderBlocks != null ||
                   result.smartMoneyFlow != null) ...[
@@ -337,19 +337,19 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
     final items = <AnalysisItem>[];
 
     if (result.wyckoffPhase != null) {
-      final content = 'Fase Wyckoff: ${result.wyckoffPhase}';
+      final content = 'Wyckoff Phase: ${result.wyckoffPhase}';
       items.add(AnalysisItem(
         content: content,
         confidence: 0.8,
         metadata: {'type': 'wyckoff'},
-        category: 'avanzado',
+        category: 'advanced',
         isFavorite: _isItemFavorite(favoritesState, analysisData?.id, content),
       ));
     }
 
     if (result.orderBlocks != null && result.orderBlocks!.isNotEmpty) {
       for (final block in result.orderBlocks!) {
-        final content = block.description ?? 'Bloque de órdenes detectado';
+        final content = block.description ?? 'Order block detected';
         items.add(AnalysisItem(
           content: content,
           confidence: block.strength,
@@ -357,7 +357,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
             'type': 'order_block',
             'priceLevel': block.priceLevel.toString(),
           },
-          category: 'avanzado',
+          category: 'advanced',
           isFavorite: _isItemFavorite(favoritesState, analysisData?.id, content),
         ));
       }
@@ -365,7 +365,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
 
     if (result.smartMoneyFlow != null) {
       final flow = result.smartMoneyFlow!;
-      final content = flow.description ?? 'Flujo de dinero inteligente detectado';
+      final content = flow.description ?? 'Smart money flow detected';
       items.add(AnalysisItem(
         content: content,
         confidence: flow.confidence,
@@ -374,13 +374,13 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
           'direction': flow.direction.value,
           'strength': flow.strength.toString(),
         },
-        category: 'avanzado',
+        category: 'advanced',
         isFavorite: _isItemFavorite(favoritesState, analysisData?.id, content),
       ));
     }
 
     return AnalysisSectionWidget(
-      title: 'Análisis Avanzado',
+      title: 'Advanced Analysis',
       icon: Icons.psychology,
       iconColor: Colors.purple,
       items: items,
