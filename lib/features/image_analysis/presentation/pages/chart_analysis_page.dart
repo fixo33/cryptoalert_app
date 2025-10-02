@@ -86,11 +86,6 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                 padding: const EdgeInsets.all(16.0),
                 child: Row(
                   children: [
-                    IconButton(
-                      icon: const Icon(Icons.arrow_back, color: Colors.white),
-                      onPressed: () => NavigatorService.goBack(),
-                      tooltip: 'Back',
-                    ),
                     const Text(
                       'Chart Analysis',
                       style: TextStyle(

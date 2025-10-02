@@ -3,6 +3,7 @@ import 'package:tradevigil/shared/theme/app_colors.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart';
 import 'package:tradevigil/features/image_analysis/domain/enums/chart_analysis_type.dart';
 import 'package:tradevigil/features/image_analysis/domain/enums/analysis_status.dart';
+import 'package:tradevigil/shared/presentation/widgets/authenticated_image.dart';
 import 'package:intl/intl.dart';
 
 class AnalysisHistoryCard extends StatelessWidget {
@@ -50,27 +51,22 @@ class AnalysisHistoryCard extends StatelessWidget {
                     ),
                   ),
                   child: analysis.imageUrls.isNotEmpty
-                      ? ClipRRect(
+                      ? AuthenticatedImage(
+                          imageUrl: analysis.imageUrls.first,
+                          width: 60,
+                          height: 60,
+                          fit: BoxFit.cover,
                           borderRadius: BorderRadius.circular(8),
-                          child: Image.network(
-                            analysis.imageUrls.first,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) {
-                              return const Icon(
-                                Icons.image,
-                                color: AppColors.accent,
-                                size: 30,
-                              );
-                            },
-                            loadingBuilder: (context, child, loadingProgress) {
-                              if (loadingProgress == null) return child;
-                              return const Center(
-                                child: CircularProgressIndicator(
-                                  color: AppColors.accent,
-                                  strokeWidth: 2,
-                                ),
-                              );
-                            },
+                          errorWidget: const Icon(
+                            Icons.image,
+                            color: AppColors.accent,
+                            size: 30,
+                          ),
+                          loadingWidget: const Center(
+                            child: CircularProgressIndicator(
+                              color: AppColors.accent,
+                              strokeWidth: 2,
+                            ),
                           ),
                         )
                       : const Icon(
