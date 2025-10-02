@@ -235,7 +235,8 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                             ),
 
                           // Quota Information
-                          if (state is ChartAnalysisQuotaChecked)
+                          if (state is ChartAnalysisQuotaChecked &&
+                              !state.quota.isUnlimited)
                             Container(
                               margin: const EdgeInsets.only(top: 16),
                               padding: const EdgeInsets.all(16),
