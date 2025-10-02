@@ -128,13 +128,6 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
     }
   }
 
-  void _removeImage(int index) {
-    setState(() {
-      _selectedImages.removeAt(index);
-    });
-    widget.onImagesSelected(_selectedImages);
-  }
-
   void _showMaxImagesMessage() {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -246,20 +239,6 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
             ],
           ),
 
-          if (_selectedImages.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Text(
-              'Selected Images',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 8),
-            _buildImagePreviewGrid(),
-          ],
-
           if (!_isPermissionGranted) ...[
             const SizedBox(height: 16),
             _buildPermissionPrompt(),
@@ -313,55 +292,6 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildImagePreviewGrid() {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 8,
-        mainAxisSpacing: 8,
-        childAspectRatio: 1.5,
-      ),
-      itemCount: _selectedImages.length,
-      itemBuilder: (context, index) {
-        return Stack(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.file(
-                _selectedImages[index],
-                fit: BoxFit.cover,
-                width: double.infinity,
-                height: double.infinity,
-              ),
-            ),
-            Positioned(
-              top: 4,
-              right: 4,
-              child: GestureDetector(
-                onTap: () => _removeImage(index),
-                child: Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: Colors.red,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.close,
-                    color: Colors.white,
-                    size: 16,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
     );
   }
 

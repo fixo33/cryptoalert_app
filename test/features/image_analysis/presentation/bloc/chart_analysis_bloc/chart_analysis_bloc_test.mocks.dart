@@ -154,4 +154,36 @@ class MockAdInterstitialManager extends _i1.Mock
     Invocation.method(#preload, []),
     returnValueForMissingStub: null,
   );
+
+  @override
+  _i5.Future<bool> showForQuotaBoost(
+    _i12.BuildContext? context, {
+    _i13.VoidCallback? onAdWatched,
+    _i13.VoidCallback? onAdFailed,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(
+              #showForQuotaBoost,
+              [context],
+              {#onAdWatched: onAdWatched, #onAdFailed: onAdFailed},
+            ),
+            returnValue: _i5.Future<bool>.value(false),
+          )
+          as _i5.Future<bool>);
+
+  @override
+  _i5.Future<bool> showForAnalysis(
+    _i12.BuildContext? context, {
+    _i13.VoidCallback? onAdClosed,
+    _i13.VoidCallback? onAdFailed,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(
+              #showForAnalysis,
+              [context],
+              {#onAdClosed: onAdClosed, #onAdFailed: onAdFailed},
+            ),
+            returnValue: _i5.Future<bool>.value(false),
+          )
+          as _i5.Future<bool>);
 }

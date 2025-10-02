@@ -4,6 +4,7 @@ import 'package:tradevigil/shared/theme/app_colors.dart';
 import 'package:tradevigil/shared/presentation/widgets/futuristic_background.dart';
 import 'package:tradevigil/core/service/analytics_service.dart';
 import 'package:tradevigil/core/di/injector.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
 
 class PremiumBenefitsPage extends StatefulWidget {
   final VoidCallback? onUpgrade;
@@ -67,7 +68,7 @@ class _PremiumBenefitsPageState extends State<PremiumBenefitsPage> {
       child: Row(
         children: [
           IconButton(
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => NavigatorService.goBack(),
             icon: Icon(
               Icons.arrow_back_ios,
               color: Colors.white,

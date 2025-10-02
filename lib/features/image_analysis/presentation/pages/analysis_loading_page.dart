@@ -8,6 +8,7 @@ import 'package:tradevigil/features/image_analysis/presentation/widgets/loading_
 import 'package:tradevigil/features/image_analysis/presentation/widgets/analysis_error_widget.dart';
 import 'package:tradevigil/features/image_analysis/presentation/widgets/cancellation_dialog.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
 
 class AnalysisLoadingPage extends StatefulWidget {
   final List<File> selectedImages;
@@ -130,7 +131,7 @@ class _AnalysisLoadingPageState extends State<AnalysisLoadingPage>
                             } else if (state is ChartAnalysisError) {
                               // Error will be handled by the UI builder
                             } else if (state is ChartAnalysisCancelled) {
-                              Navigator.pop(context);
+                              NavigatorService.goBack();
                             }
                           },
                           builder: (context, state) {

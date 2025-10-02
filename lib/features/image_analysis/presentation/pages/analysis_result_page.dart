@@ -12,6 +12,7 @@ import 'package:tradevigil/features/image_analysis/presentation/widgets/analysis
 import 'package:tradevigil/features/image_analysis/domain/entities/risk_assessment.dart';
 import 'package:tradevigil/features/image_analysis/domain/enums/technical_pattern_type.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/price_target.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
 
 class AnalysisResultPage extends StatefulWidget {
   final ChartAnalysis? analysis;
@@ -113,7 +114,7 @@ class _AnalysisResultPageState extends State<AnalysisResultPage>
         children: [
           IconButton(
             icon: const Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => NavigatorService.goBack(),
           ),
           const Expanded(
             child: Text(

@@ -8,6 +8,7 @@ import 'package:tradevigil/features/image_analysis/presentation/widgets/image_pr
 import 'package:tradevigil/features/image_analysis/presentation/widgets/upload_progress_indicator.dart';
 import 'package:tradevigil/features/image_analysis/presentation/pages/analysis_loading_page.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
 
 class ChartAnalysisPage extends StatefulWidget {
   const ChartAnalysisPage({super.key});
@@ -51,7 +52,7 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
             analysisType: 'technical',
             title: 'Chart Analysis',
             onCancel: () {
-              Navigator.of(context).pop();
+              NavigatorService.goBack();
             },
           ),
         ),
@@ -87,6 +88,11 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                 padding: const EdgeInsets.all(16.0),
                 child: Row(
                   children: [
+                    IconButton(
+                      icon: const Icon(Icons.arrow_back, color: Colors.white),
+                      onPressed: () => NavigatorService.goBack(),
+                      tooltip: 'Back',
+                    ),
                     const Text(
                       'Chart Analysis',
                       style: TextStyle(

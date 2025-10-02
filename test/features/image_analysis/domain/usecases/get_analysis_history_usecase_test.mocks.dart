@@ -4,12 +4,13 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _i4;
+import 'dart:io' as _i7;
 
 import 'package:dartz/dartz.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:tradevigil/core/network/error/failures.dart' as _i5;
 import 'package:tradevigil/features/image_analysis/domain/entities/analysis_quota.dart'
-    as _i7;
+    as _i8;
 import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart'
     as _i6;
 import 'package:tradevigil/features/image_analysis/domain/repositories/abstract_chart_analysis_repository.dart'
@@ -65,6 +66,35 @@ class MockAbstractChartAnalysisRepository extends _i1.Mock
                       #title: title,
                       #imageUrls: imageUrls,
                       #analysisType: analysisType,
+                      #notes: notes,
+                    }),
+                  ),
+                ),
+          )
+          as _i4.Future<_i2.Either<_i5.Failure, _i6.ChartAnalysis>>);
+
+  @override
+  _i4.Future<_i2.Either<_i5.Failure, _i6.ChartAnalysis>> uploadAndAnalyze({
+    required List<_i7.File>? images,
+    required String? analysisType,
+    String? title,
+    String? notes,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(#uploadAndAnalyze, [], {
+              #images: images,
+              #analysisType: analysisType,
+              #title: title,
+              #notes: notes,
+            }),
+            returnValue:
+                _i4.Future<_i2.Either<_i5.Failure, _i6.ChartAnalysis>>.value(
+                  _FakeEither_0<_i5.Failure, _i6.ChartAnalysis>(
+                    this,
+                    Invocation.method(#uploadAndAnalyze, [], {
+                      #images: images,
+                      #analysisType: analysisType,
+                      #title: title,
                       #notes: notes,
                     }),
                   ),
@@ -142,16 +172,16 @@ class MockAbstractChartAnalysisRepository extends _i1.Mock
           as _i4.Future<_i2.Either<_i5.Failure, void>>);
 
   @override
-  _i4.Future<_i2.Either<_i5.Failure, _i7.AnalysisQuota>> getAnalysisQuota() =>
+  _i4.Future<_i2.Either<_i5.Failure, _i8.AnalysisQuota>> getAnalysisQuota() =>
       (super.noSuchMethod(
             Invocation.method(#getAnalysisQuota, []),
             returnValue:
-                _i4.Future<_i2.Either<_i5.Failure, _i7.AnalysisQuota>>.value(
-                  _FakeEither_0<_i5.Failure, _i7.AnalysisQuota>(
+                _i4.Future<_i2.Either<_i5.Failure, _i8.AnalysisQuota>>.value(
+                  _FakeEither_0<_i5.Failure, _i8.AnalysisQuota>(
                     this,
                     Invocation.method(#getAnalysisQuota, []),
                   ),
                 ),
           )
-          as _i4.Future<_i2.Either<_i5.Failure, _i7.AnalysisQuota>>);
+          as _i4.Future<_i2.Either<_i5.Failure, _i8.AnalysisQuota>>);
 }

@@ -9,6 +9,7 @@ import 'package:tradevigil/features/image_analysis/presentation/widgets/history_
 import 'package:tradevigil/features/image_analysis/presentation/widgets/history_statistics_header.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart';
 import 'package:tradevigil/features/image_analysis/domain/enums/chart_analysis_type.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
 
 class AnalysisHistoryPage extends StatefulWidget {
   const AnalysisHistoryPage({super.key});
@@ -45,14 +46,16 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
       final state = context.read<AnalysisHistoryBloc>().state;
       if (state is AnalysisHistoryLoaded) {
         context.read<AnalysisHistoryBloc>().add(
-          LoadAnalysisHistoryEvent(
-            page: state.currentPage + 1,
-            title: _searchController.text.isNotEmpty ? _searchController.text : null,
-            dateFrom: _dateFrom?.toIso8601String(),
-            dateTo: _dateTo?.toIso8601String(),
-            type: _selectedType?.value,
-          ),
-        );
+              LoadAnalysisHistoryEvent(
+                page: state.currentPage + 1,
+                title: _searchController.text.isNotEmpty
+                    ? _searchController.text
+                    : null,
+                dateFrom: _dateFrom?.toIso8601String(),
+                dateTo: _dateTo?.toIso8601String(),
+                type: _selectedType?.value,
+              ),
+            );
       }
     }
   }
@@ -71,14 +74,14 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
 
   void _performSearch(String query) {
     context.read<AnalysisHistoryBloc>().add(
-      LoadAnalysisHistoryEvent(
-        title: query.isNotEmpty ? query : null,
-        dateFrom: _dateFrom?.toIso8601String(),
-        dateTo: _dateTo?.toIso8601String(),
-        type: _selectedType?.value,
-        refresh: true,
-      ),
-    );
+          LoadAnalysisHistoryEvent(
+            title: query.isNotEmpty ? query : null,
+            dateFrom: _dateFrom?.toIso8601String(),
+            dateTo: _dateTo?.toIso8601String(),
+            type: _selectedType?.value,
+            refresh: true,
+          ),
+        );
   }
 
   void _applyFilters({
@@ -95,14 +98,16 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
     });
 
     context.read<AnalysisHistoryBloc>().add(
-      LoadAnalysisHistoryEvent(
-        title: _searchController.text.isNotEmpty ? _searchController.text : null,
-        dateFrom: _dateFrom?.toIso8601String(),
-        dateTo: _dateTo?.toIso8601String(),
-        type: _selectedType?.value,
-        refresh: true,
-      ),
-    );
+          LoadAnalysisHistoryEvent(
+            title: _searchController.text.isNotEmpty
+                ? _searchController.text
+                : null,
+            dateFrom: _dateFrom?.toIso8601String(),
+            dateTo: _dateTo?.toIso8601String(),
+            type: _selectedType?.value,
+            refresh: true,
+          ),
+        );
   }
 
   void _deleteAnalysis(String id) {
@@ -120,7 +125,7 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => NavigatorService.goBack(),
             child: const Text(
               'Cancel',
               style: TextStyle(color: Colors.white70),
@@ -128,7 +133,7 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
           ),
           TextButton(
             onPressed: () {
-              Navigator.pop(context);
+              NavigatorService.goBack();
               context.read<AnalysisHistoryBloc>().add(DeleteAnalysisEvent(id));
             },
             child: const Text(
@@ -155,7 +160,7 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                   children: [
                     IconButton(
                       icon: const Icon(Icons.arrow_back, color: Colors.white),
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () => NavigatorService.goBack(),
                     ),
                     const Text(
                       'Analysis History',
@@ -230,8 +235,9 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                             ElevatedButton(
                               onPressed: () {
                                 context.read<AnalysisHistoryBloc>().add(
-                                  const LoadAnalysisHistoryEvent(refresh: true),
-                                );
+                                      const LoadAnalysisHistoryEvent(
+                                          refresh: true),
+                                    );
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: AppColors.accent,
@@ -244,17 +250,20 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                       );
                     }
 
-                    if (state is AnalysisHistoryLoaded || state is AnalysisHistoryRefreshing) {
+                    if (state is AnalysisHistoryLoaded ||
+                        state is AnalysisHistoryRefreshing) {
                       final analyses = state is AnalysisHistoryLoaded
                           ? state.analyses
-                          : (state as AnalysisHistoryRefreshing).currentAnalyses;
+                          : (state as AnalysisHistoryRefreshing)
+                              .currentAnalyses;
 
                       if (analyses.isEmpty) {
                         return Column(
                           children: [
                             // Search and filters even when empty
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 16.0),
                               child: Column(
                                 children: [
                                   HistorySearchBar(
@@ -312,8 +321,8 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                         backgroundColor: AppColors.primary,
                         onRefresh: () async {
                           context.read<AnalysisHistoryBloc>().add(
-                            const RefreshAnalysisHistoryEvent(),
-                          );
+                                const RefreshAnalysisHistoryEvent(),
+                              );
                         },
                         child: CustomScrollView(
                           controller: _scrollController,
@@ -321,8 +330,10 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                             // Statistics Header
                             SliverToBoxAdapter(
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                                child: HistoryStatisticsHeader(analyses: analyses),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0),
+                                child:
+                                    HistoryStatisticsHeader(analyses: analyses),
                               ),
                             ),
 
@@ -340,7 +351,8 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                             // Filter Chips
                             SliverToBoxAdapter(
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0),
                                 child: HistoryFilterChips(
                                   selectedPeriod: _selectedPeriod,
                                   selectedType: _selectedType,
@@ -349,7 +361,8 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                               ),
                             ),
 
-                            const SliverToBoxAdapter(child: SizedBox(height: 16)),
+                            const SliverToBoxAdapter(
+                                child: SizedBox(height: 16)),
 
                             // Analysis List
                             SliverList(
@@ -384,11 +397,13 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                                           arguments: analysis,
                                         );
                                       },
-                                      onDelete: () => _deleteAnalysis(analysis.id!),
+                                      onDelete: () =>
+                                          _deleteAnalysis(analysis.id!),
                                     ),
                                   );
                                 },
-                                childCount: analyses.length + (_hasMoreItems ? 1 : 0),
+                                childCount:
+                                    analyses.length + (_hasMoreItems ? 1 : 0),
                               ),
                             ),
                           ],
