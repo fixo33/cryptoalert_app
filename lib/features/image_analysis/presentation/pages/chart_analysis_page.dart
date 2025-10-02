@@ -51,9 +51,6 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
             selectedImages: _selectedImages,
             analysisType: 'technical',
             title: 'Chart Analysis',
-            onCancel: () {
-              NavigatorService.goBack();
-            },
           ),
         ),
       );

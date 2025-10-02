@@ -6,7 +6,6 @@ import 'package:tradevigil/features/image_analysis/presentation/bloc/chart_analy
 import 'package:tradevigil/features/image_analysis/presentation/widgets/analysis_progress_tracker.dart';
 import 'package:tradevigil/features/image_analysis/presentation/widgets/loading_skeleton_widget.dart';
 import 'package:tradevigil/features/image_analysis/presentation/widgets/analysis_error_widget.dart';
-import 'package:tradevigil/features/image_analysis/presentation/widgets/cancellation_dialog.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
 
@@ -14,14 +13,12 @@ class AnalysisLoadingPage extends StatefulWidget {
   final List<File> selectedImages;
   final String analysisType;
   final String title;
-  final VoidCallback onCancel;
 
   const AnalysisLoadingPage({
     super.key,
     required this.selectedImages,
     required this.analysisType,
     required this.title,
-    required this.onCancel,
   });
 
   @override
@@ -91,18 +88,6 @@ class _AnalysisLoadingPageState extends State<AnalysisLoadingPage>
     super.dispose();
   }
 
-  Future<void> _showCancelDialog() async {
-    final shouldCancel = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => const CancellationDialog(),
-    );
-
-    if (shouldCancel == true) {
-      context.read<ChartAnalysisBloc>().add(const ChartAnalysisCancelRequested());
-      widget.onCancel();
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -130,8 +115,6 @@ class _AnalysisLoadingPageState extends State<AnalysisLoadingPage>
                               );
                             } else if (state is ChartAnalysisError) {
                               // Error will be handled by the UI builder
-                            } else if (state is ChartAnalysisCancelled) {
-                              NavigatorService.goBack();
                             }
                           },
                           builder: (context, state) {
@@ -167,10 +150,6 @@ class _AnalysisLoadingPageState extends State<AnalysisLoadingPage>
       padding: const EdgeInsets.all(16.0),
       child: Row(
         children: [
-          IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: _showCancelDialog,
-          ),
           Expanded(
             child: Text(
               widget.title,
@@ -301,7 +280,7 @@ class _AnalysisLoadingPageState extends State<AnalysisLoadingPage>
             context: context,
           ));
         },
-        onCancel: widget.onCancel,
+        onCancel: () => NavigatorService.goBack(),
       );
     } else if (state is ChartAnalysisTimeout) {
       return AnalysisErrorWidget(
@@ -317,7 +296,7 @@ class _AnalysisLoadingPageState extends State<AnalysisLoadingPage>
             context: context,
           ));
         } : null,
-        onCancel: widget.onCancel,
+        onCancel: () => NavigatorService.goBack(),
       );
     } else {
       // Default loading state with skeleton
@@ -328,42 +307,7 @@ class _AnalysisLoadingPageState extends State<AnalysisLoadingPage>
   }
 
   Widget _buildActionButtons(ChartAnalysisState state) {
-    if (state is ChartAnalysisError || state is ChartAnalysisTimeout) {
-      return const SizedBox.shrink(); // Error widget handles its own buttons
-    }
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: ElevatedButton(
-        onPressed: _showCancelDialog,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.red.withValues(alpha: 0.1),
-          foregroundColor: Colors.red,
-          side: BorderSide(
-            color: Colors.red.withValues(alpha: 0.3),
-            width: 1,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 16),
-        ),
-        child: const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.cancel_outlined, size: 20),
-            SizedBox(width: 8),
-            Text(
-              'Cancel Analysis',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+    // No action buttons needed - analysis cannot be cancelled once started
+    return const SizedBox.shrink();
   }
 }
