@@ -23,151 +23,150 @@ class AnalysisHistoryCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.blendedOverlay,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: AppColors.accent.withOpacity(0.3),
-              width: 1,
-            ),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.blendedOverlay,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: AppColors.accent.withOpacity(0.3),
+            width: 1,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  // Analysis thumbnail
-                  Container(
-                    width: 60,
-                    height: 60,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: AppColors.accent.withOpacity(0.5),
-                        width: 1,
-                      ),
-                    ),
-                    child: analysis.imageUrls.isNotEmpty
-                        ? ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.network(
-                              analysis.imageUrls.first,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return const Icon(
-                                  Icons.image,
-                                  color: AppColors.accent,
-                                  size: 30,
-                                );
-                              },
-                              loadingBuilder:
-                                  (context, child, loadingProgress) {
-                                if (loadingProgress == null) return child;
-                                return const Center(
-                                  child: CircularProgressIndicator(
-                                    color: AppColors.accent,
-                                    strokeWidth: 2,
-                                  ),
-                                );
-                              },
-                            ),
-                          )
-                        : const Icon(
-                            Icons.image,
-                            color: AppColors.accent,
-                            size: 30,
-                          ),
-                  ),
-                  const SizedBox(width: 12),
-
-                  // Analysis info
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                analysis.title,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            if (analysis.isFavorite)
-                              const Icon(
-                                Icons.favorite,
-                                color: AppColors.accent,
-                                size: 16,
-                              ),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          DateFormat('MMM dd, yyyy • HH:mm')
-                              .format(analysis.createdAt),
-                          style: const TextStyle(
-                            color: Colors.white70,
-                            fontSize: 12,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            _buildTypeChip(analysis.analysisType),
-                            const SizedBox(width: 8),
-                            _buildStatusChip(analysis.status),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // More options
-                  IconButton(
-                    onPressed: () => _showOptionsMenu(context),
-                    icon: const Icon(
-                      Icons.more_vert,
-                      color: Colors.white70,
-                      size: 20,
-                    ),
-                  ),
-                ],
-              ),
-              if (analysis.metadata != null) ...[
-                const SizedBox(height: 12),
-                _buildMetadataRow(),
-              ],
-              if (analysis.analysisResult?.summary.isNotEmpty == true) ...[
-                const SizedBox(height: 12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                // Analysis thumbnail
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  width: 60,
+                  height: 60,
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.5),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    analysis.analysisResult!.summary,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: AppColors.accent.withOpacity(0.5),
+                      width: 1,
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                  ),
+                  child: analysis.imageUrls.isNotEmpty
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Image.network(
+                            analysis.imageUrls.first,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return const Icon(
+                                Icons.image,
+                                color: AppColors.accent,
+                                size: 30,
+                              );
+                            },
+                            loadingBuilder: (context, child, loadingProgress) {
+                              if (loadingProgress == null) return child;
+                              return const Center(
+                                child: CircularProgressIndicator(
+                                  color: AppColors.accent,
+                                  strokeWidth: 2,
+                                ),
+                              );
+                            },
+                          ),
+                        )
+                      : const Icon(
+                          Icons.image,
+                          color: AppColors.accent,
+                          size: 30,
+                        ),
+                ),
+                const SizedBox(width: 12),
+
+                // Analysis info
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              analysis.title,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          if (analysis.isFavorite)
+                            const Icon(
+                              Icons.favorite,
+                              color: AppColors.accent,
+                              size: 16,
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        DateFormat('MMM dd, yyyy • HH:mm')
+                            .format(analysis.createdAt),
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          _buildTypeChip(analysis.analysisType),
+                          const SizedBox(width: 8),
+                          _buildStatusChip(analysis.status),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                // More options
+                IconButton(
+                  onPressed: () => _showOptionsMenu(context),
+                  icon: const Icon(
+                    Icons.more_vert,
+                    color: Colors.white70,
+                    size: 20,
                   ),
                 ),
               ],
+            ),
+            if (analysis.metadata != null) ...[
+              const SizedBox(height: 12),
+              _buildMetadataRow(),
             ],
-          ),
+            if (analysis.analysisResult?.summary.isNotEmpty == true) ...[
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  analysis.analysisResult!.summary,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 12,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ],
         ),
-      );
+      ),
+    );
     // NOTE: InkWell is now closed and assigned to 'card' variable
 
     // Only enable swipe-to-delete if onDelete callback is provided
@@ -192,36 +191,10 @@ class AnalysisHistoryCard extends StatelessWidget {
         ),
       ),
       confirmDismiss: (direction) async {
-        return await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            backgroundColor: AppColors.primary,
-            title: const Text(
-              'Delete Analysis',
-              style: TextStyle(color: Colors.white),
-            ),
-            content: const Text(
-              'Are you sure you want to delete this analysis?',
-              style: TextStyle(color: Colors.white70),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: const Text(
-                  'Cancel',
-                  style: TextStyle(color: Colors.white70),
-                ),
-              ),
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                child: const Text(
-                  'Delete',
-                  style: TextStyle(color: Colors.red),
-                ),
-              ),
-            ],
-          ),
-        );
+        if (analysis.id == null) return false;
+        // Confirm deletion with the user
+        onDelete!();
+        return false; // Prevent automatic dismissal
       },
       onDismissed: (direction) => onDelete!(),
       child: card,

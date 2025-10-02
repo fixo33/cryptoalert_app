@@ -51,14 +51,16 @@ class ChartAnalysis extends Equatable {
 
   factory ChartAnalysis.fromJson(Map<String, dynamic> json) {
     return ChartAnalysis(
-      id: json['id'] as String?,
+      id: json['_id'] as String?,
       userId: json['userId'] as String,
       title: json['title'] as String,
       imageUrls: List<String>.from(json['imageUrls'] as List),
       analysisResult: json['analysisResult'] != null
-          ? AnalysisResult.fromJson(json['analysisResult'] as Map<String, dynamic>)
+          ? AnalysisResult.fromJson(
+              json['analysisResult'] as Map<String, dynamic>)
           : null,
-      analysisType: ChartAnalysisTypeExtension.fromString(json['analysisType'] as String),
+      analysisType:
+          ChartAnalysisTypeExtension.fromString(json['analysisType'] as String),
       status: AnalysisStatusExtension.fromString(json['status'] as String),
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: DateTime.parse(json['updatedAt'] as String),

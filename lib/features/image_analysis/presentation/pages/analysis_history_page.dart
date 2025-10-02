@@ -32,6 +32,10 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    _loadAnalysisHistory();
+  }
+
+  _loadAnalysisHistory() {
     context.read<AnalysisHistoryBloc>().add(const LoadAnalysisHistoryEvent());
   }
 
@@ -126,7 +130,7 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
         ),
         actions: [
           TextButton(
-            onPressed: () => NavigatorService.goBack(),
+            onPressed: () => Navigator.of(context).pop(),
             child: const Text(
               'Cancel',
               style: TextStyle(color: Colors.white70),
@@ -134,7 +138,7 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
           ),
           TextButton(
             onPressed: () {
-              NavigatorService.goBack();
+              Navigator.of(context).pop();
               context.read<AnalysisHistoryBloc>().add(DeleteAnalysisEvent(id));
             },
             child: const Text(
@@ -184,6 +188,7 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                     } else if (state is AnalysisDeletedSuccess) {
                       SnackbarHelper.showSuccessSnackbar(
                           'Analysis deleted successfully');
+                      _loadAnalysisHistory();
                     }
                   },
                   builder: (context, state) {
