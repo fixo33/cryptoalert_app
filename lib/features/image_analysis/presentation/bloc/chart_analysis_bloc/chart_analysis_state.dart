@@ -139,18 +139,20 @@ class ChartAnalysisProgress extends ChartAnalysisState {
   List<Object> get props => [currentImageId, currentImageIndex, totalImages, processingPhase, overallProgress];
 }
 
-class ChartAnalysisCancelled extends ChartAnalysisState {
-  final String reason;
-  final bool shouldReturnToUpload;
-
-  const ChartAnalysisCancelled({
-    required this.reason,
-    this.shouldReturnToUpload = true,
-  });
-
-  @override
-  List<Object> get props => [reason, shouldReturnToUpload];
-}
+// REMOVED: Cancel is not supported - once analysis starts, it runs to completion
+// Backend cannot abort an analysis once the HTTP request is sent
+// class ChartAnalysisCancelled extends ChartAnalysisState {
+//   final String reason;
+//   final bool shouldReturnToUpload;
+//
+//   const ChartAnalysisCancelled({
+//     required this.reason,
+//     this.shouldReturnToUpload = true,
+//   });
+//
+//   @override
+//   List<Object> get props => [reason, shouldReturnToUpload];
+// }
 
 class ChartAnalysisTimeout extends ChartAnalysisState {
   final Duration timeoutDuration;

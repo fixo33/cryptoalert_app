@@ -52,7 +52,8 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
     on<ImageUploadErrorEvent>(_onImageUploadError);
 
     // New event handlers
-    on<ChartAnalysisCancelRequested>(_onCancelRequested);
+    // REMOVED: Cancel is not supported
+    // on<ChartAnalysisCancelRequested>(_onCancelRequested);
     on<ChartAnalysisProgressUpdated>(_onProgressUpdated);
     on<ChartAnalysisTimeoutEvent>(_onTimeout);
     on<ChartAnalysisRetryEvent>(_onRetry);
@@ -259,18 +260,19 @@ class ChartAnalysisBloc extends Bloc<ChartAnalysisEvent, ChartAnalysisState> {
     emit(ChartAnalysisError(event.errorMessage));
   }
 
-  // New event handlers for analysis loading states
-  void _onCancelRequested(
-    ChartAnalysisCancelRequested event,
-    Emitter<ChartAnalysisState> emit,
-  ) {
-    _timeoutTimer?.cancel();
-    _progressTimer?.cancel();
-    emit(const ChartAnalysisCancelled(
-      reason: 'User requested cancellation',
-      shouldReturnToUpload: true,
-    ));
-  }
+  // REMOVED: Cancel is not supported - once analysis starts, it runs to completion
+  // Backend cannot abort an analysis once the HTTP request is sent
+  // void _onCancelRequested(
+  //   ChartAnalysisCancelRequested event,
+  //   Emitter<ChartAnalysisState> emit,
+  // ) {
+  //   _timeoutTimer?.cancel();
+  //   _progressTimer?.cancel();
+  //   emit(const ChartAnalysisCancelled(
+  //     reason: 'User requested cancellation',
+  //     shouldReturnToUpload: true,
+  //   ));
+  // }
 
   void _onProgressUpdated(
     ChartAnalysisProgressUpdated event,

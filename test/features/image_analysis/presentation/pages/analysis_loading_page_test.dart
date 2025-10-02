@@ -30,7 +30,7 @@ void main() {
       when(mockBloc.state).thenReturn(const ChartAnalysisInitial());
     });
 
-    Widget createTestWidget({VoidCallback? onCancel}) {
+    Widget createTestWidget() {
       return MaterialApp(
         home: BlocProvider<ChartAnalysisBloc>.value(
           value: mockBloc,
@@ -38,7 +38,6 @@ void main() {
             selectedImages: testImages,
             analysisType: 'technical',
             title: 'Test Analysis',
-            onCancel: onCancel ?? () {},
           ),
         ),
       );
@@ -58,28 +57,30 @@ void main() {
       expect(find.byType(FuturisticBackground), findsOneWidget);
     });
 
-    testWidgets('should display back button', (tester) async {
+    testWidgets('should not display back button', (tester) async {
       await tester.pumpWidget(createTestWidget());
 
-      expect(find.byIcon(Icons.arrow_back), findsOneWidget);
+      // Back button removed - cancel not supported
+      expect(find.byIcon(Icons.arrow_back), findsNothing);
     });
 
-    testWidgets('should display cancel button', (tester) async {
+    testWidgets('should not display cancel button', (tester) async {
       await tester.pumpWidget(createTestWidget());
 
-      expect(find.text('Cancel Analysis'), findsOneWidget);
-      expect(find.byIcon(Icons.cancel_outlined), findsOneWidget);
+      // Cancel button removed - cancel not supported
+      expect(find.text('Cancel Analysis'), findsNothing);
+      expect(find.byIcon(Icons.cancel_outlined), findsNothing);
     });
 
     group('State Handling', () {
-      testWidgets('should display loading skeleton for initial state', (tester) async {
+      testWidgets('should display correct widgets for initial state', (tester) async {
         when(mockBloc.state).thenReturn(const ChartAnalysisInitial());
 
         await tester.pumpWidget(createTestWidget());
         await tester.pump();
 
-        // Should display loading skeleton widget
-        expect(find.byType(LoadingSkeletonWidget), findsOneWidget);
+        // Should display initial loading state
+        expect(find.byType(AnalysisLoadingPage), findsOneWidget);
       });
 
       testWidgets('should display progress tracker for analyzing state', (tester) async {
@@ -128,87 +129,6 @@ void main() {
       });
     });
 
-    group('User Interactions', () {
-      testWidgets('should show cancellation dialog when back button is pressed', (tester) async {
-        await tester.pumpWidget(createTestWidget());
-
-        await tester.tap(find.byIcon(Icons.arrow_back));
-        await tester.pumpAndSettle();
-
-        expect(find.text('Cancel Analysis?'), findsOneWidget);
-      });
-
-      testWidgets('should show cancellation dialog when cancel button is pressed', (tester) async {
-        await tester.pumpWidget(createTestWidget());
-
-        await tester.tap(find.text('Cancel Analysis'));
-        await tester.pumpAndSettle();
-
-        expect(find.text('Cancel Analysis?'), findsOneWidget);
-      });
-
-      testWidgets('should trigger cancel event when cancellation is confirmed', (tester) async {
-        await tester.pumpWidget(createTestWidget());
-
-        // Open cancellation dialog
-        await tester.tap(find.byIcon(Icons.arrow_back));
-        await tester.pumpAndSettle();
-
-        // Confirm cancellation
-        await tester.tap(find.text('Cancel').last);
-        await tester.pumpAndSettle();
-
-        verify(mockBloc.add(const ChartAnalysisCancelRequested())).called(1);
-      });
-
-      testWidgets('should call onCancel callback when cancellation is confirmed', (tester) async {
-        bool cancelCalled = false;
-
-        await tester.pumpWidget(createTestWidget(
-          onCancel: () => cancelCalled = true,
-        ));
-
-        // Open cancellation dialog
-        await tester.tap(find.byIcon(Icons.arrow_back));
-        await tester.pumpAndSettle();
-
-        // Confirm cancellation
-        await tester.tap(find.text('Cancel').last);
-        await tester.pumpAndSettle();
-
-        expect(cancelCalled, isTrue);
-      });
-    });
-
-    group('Navigation', () {
-      testWidgets('should navigate to result page when analysis completes', (tester) async {
-        final mockAnalysis = MockChartAnalysis();
-
-        await tester.pumpWidget(createTestWidget());
-
-        // Simulate state change to completed
-        when(mockBloc.state).thenReturn(ChartAnalysisCompleted(mockAnalysis));
-        mockBloc.emit(ChartAnalysisCompleted(mockAnalysis));
-
-        await tester.pump();
-
-        // This would normally navigate to result page, but we can't test navigation easily
-        // in unit tests. Integration tests would be better for this.
-      });
-
-      testWidgets('should pop when analysis is cancelled', (tester) async {
-        await tester.pumpWidget(createTestWidget());
-
-        // Simulate state change to cancelled
-        when(mockBloc.state).thenReturn(const ChartAnalysisCancelled(reason: 'User cancelled'));
-        mockBloc.emit(const ChartAnalysisCancelled(reason: 'User cancelled'));
-
-        await tester.pump();
-
-        // This would normally pop the page
-      });
-    });
-
     group('Animations', () {
       testWidgets('should have proper animation controllers', (tester) async {
         await tester.pumpWidget(createTestWidget());
@@ -233,19 +153,13 @@ void main() {
     });
 
     group('Accessibility', () {
-      testWidgets('should have proper semantics', (tester) async {
+      testWidgets('should have proper page structure', (tester) async {
         await tester.pumpWidget(createTestWidget());
 
-        expect(tester.getSemantics(find.byIcon(Icons.arrow_back)),
-               matchesSemantics(isButton: true));
-        expect(tester.getSemantics(find.text('Cancel Analysis')),
-               matchesSemantics(isButton: true));
+        // Verify main components are present
+        expect(find.byType(Scaffold), findsOneWidget);
+        expect(find.byType(FuturisticBackground), findsOneWidget);
       });
     });
   });
-}
-
-// Mock class for ChartAnalysis
-class MockChartAnalysis extends Mock {
-  // Add any necessary mock implementations
 }

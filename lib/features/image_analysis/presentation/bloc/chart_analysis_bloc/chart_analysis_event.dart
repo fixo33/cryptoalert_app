@@ -94,9 +94,11 @@ class ImageUploadErrorEvent extends ChartAnalysisEvent {
 }
 
 // New events for analysis loading states
-class ChartAnalysisCancelRequested extends ChartAnalysisEvent {
-  const ChartAnalysisCancelRequested();
-}
+// REMOVED: Cancel is not supported - once analysis starts, it runs to completion
+// Backend cannot abort an analysis once the HTTP request is sent
+// class ChartAnalysisCancelRequested extends ChartAnalysisEvent {
+//   const ChartAnalysisCancelRequested();
+// }
 
 class ChartAnalysisProgressUpdated extends ChartAnalysisEvent {
   final double progress;
