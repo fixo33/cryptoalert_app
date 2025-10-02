@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:tradevigil/core/di/injector.dart';
 import 'package:tradevigil/shared/domain/repositories/token_repository.dart';
+import 'package:tradevigil/environments/environment.dart';
 
 class AuthenticatedImage extends StatefulWidget {
   final String imageUrl;
@@ -47,6 +48,27 @@ class _AuthenticatedImageState extends State<AuthenticatedImage> {
     }
   }
 
+  String _processImageUrl(String originalUrl) {
+    // Si la URL ya es completa (contiene http:// o https://), verificar si usa localhost
+    if (originalUrl.startsWith('http://') ||
+        originalUrl.startsWith('https://')) {
+      // Reemplazar localhost o 127.0.0.1 con la baseUrl del environment
+      if (originalUrl.contains('localhost') ||
+          originalUrl.contains('127.0.0.1')) {
+        final uri = Uri.parse(originalUrl);
+        final pathWithQuery =
+            uri.hasQuery ? '${uri.path}?${uri.query}' : uri.path;
+        return '${Environment.baseUrl}$pathWithQuery';
+      }
+      return originalUrl;
+    }
+
+    // Si es una ruta relativa, agregarle la baseUrl
+    final cleanUrl =
+        originalUrl.startsWith('/') ? originalUrl : '/$originalUrl';
+    return '${Environment.baseUrl}$cleanUrl';
+  }
+
   Future<Uint8List> _loadImage() async {
     try {
       final token = await _tokenRepository.fetchToken();
@@ -56,8 +78,9 @@ class _AuthenticatedImageState extends State<AuthenticatedImage> {
         headers['Authorization'] = 'Bearer $token';
       }
 
+      final processedUrl = _processImageUrl(widget.imageUrl);
       final response = await http.get(
-        Uri.parse(widget.imageUrl),
+        Uri.parse(processedUrl),
         headers: headers,
       );
 
