@@ -9,6 +9,7 @@ import 'package:tradevigil/features/image_analysis/presentation/widgets/upload_p
 import 'package:tradevigil/features/image_analysis/presentation/pages/analysis_loading_page.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 
 class ChartAnalysisPage extends StatefulWidget {
   const ChartAnalysisPage({super.key});
@@ -117,42 +118,25 @@ class _ChartAnalysisPageState extends State<ChartAnalysisPage> {
                       setState(() {
                         _isUploading = false;
                       });
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Images uploaded successfully!'),
-                          backgroundColor: Colors.green,
-                        ),
-                      );
+                      SnackbarHelper.showSuccessSnackbar(
+                          'Images uploaded successfully!');
                     } else if (state is ChartAnalysisError) {
                       setState(() {
                         _isUploading = false;
                       });
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Error: ${state.message}'),
-                          backgroundColor: Colors.red,
-                        ),
-                      );
+                      SnackbarHelper.showErrorSnackbar(
+                          'Error: ${state.message}');
                     } else if (state is ChartAnalysisUploadCancelled) {
                       setState(() {
                         _isUploading = false;
                       });
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Upload cancelled'),
-                          backgroundColor: Colors.orange,
-                        ),
-                      );
+                      SnackbarHelper.showWarningSnackbar('Upload cancelled');
                     } else if (state is ChartAnalysisCompleted) {
                       setState(() {
                         _isUploading = false;
                       });
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Analysis completed successfully!'),
-                          backgroundColor: Colors.green,
-                        ),
-                      );
+                      SnackbarHelper.showSuccessSnackbar(
+                          'Analysis completed successfully!');
                     }
                   },
                   builder: (context, state) {

@@ -1,5 +1,8 @@
-/*import 'package:flutter/material.dart';
-import '../../../alerts/presentation/widgets/history_list_item.dart';
+import 'package:flutter/material.dart';
+// TODO: Update the import path below to the correct location of history_list_item.dart
+// Example: import '../../widgets/history_list_item.dart';
+// import '../../../alerts/presentation/widgets/history_list_item.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 
 class HistoryAlertPage extends StatefulWidget {
   const HistoryAlertPage({super.key});
@@ -41,14 +44,12 @@ class _HistoryAlertPageState extends State<HistoryAlertPage> {
           itemCount: historyAlerts.length,
           itemBuilder: (context, index) {
             final alert = historyAlerts[index];
-            return HistoryListItem(
-              title: alert,
-              onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Seleccionaste: $alert')),
-                );
-              },
-            );
+            // return HistoryListItem(
+            //   title: alert,
+            //   onTap: () {
+            //     SnackbarHelper.showSimpleSnackbar('Seleccionaste: $alert');
+            //   },
+            // );
           },
         ),
       ),
@@ -64,4 +65,3 @@ class _HistoryAlertPageState extends State<HistoryAlertPage> {
     );
   }
 }
-*/

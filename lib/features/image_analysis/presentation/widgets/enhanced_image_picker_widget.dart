@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 
 class EnhancedImagePickerWidget extends StatefulWidget {
   final Function(List<File>) onImagesSelected;
@@ -23,7 +24,8 @@ class EnhancedImagePickerWidget extends StatefulWidget {
   });
 
   @override
-  State<EnhancedImagePickerWidget> createState() => _EnhancedImagePickerWidgetState();
+  State<EnhancedImagePickerWidget> createState() =>
+      _EnhancedImagePickerWidgetState();
 }
 
 class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
@@ -41,7 +43,8 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
     final photosPermission = await Permission.photos.status;
 
     setState(() {
-      _isPermissionGranted = cameraPermission.isGranted || photosPermission.isGranted;
+      _isPermissionGranted =
+          cameraPermission.isGranted || photosPermission.isGranted;
     });
   }
 
@@ -64,7 +67,8 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
     }
 
     try {
-      final int remainingSlots = widget.maxImages - widget.selectedImages.length;
+      final int remainingSlots =
+          widget.maxImages - widget.selectedImages.length;
       if (remainingSlots <= 0) {
         _showMaxImagesMessage();
         return;
@@ -82,7 +86,8 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
             .map((xFile) => File(xFile.path))
             .toList();
 
-        final List<File> updatedImages = List<File>.from(widget.selectedImages)..addAll(newImages);
+        final List<File> updatedImages = List<File>.from(widget.selectedImages)
+          ..addAll(newImages);
 
         widget.onImagesSelected(updatedImages);
 
@@ -116,7 +121,8 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
 
       if (pickedFile != null) {
         final File newImage = File(pickedFile.path);
-        final List<File> updatedImages = List<File>.from(widget.selectedImages)..add(newImage);
+        final List<File> updatedImages = List<File>.from(widget.selectedImages)
+          ..add(newImage);
 
         widget.onImagesSelected(updatedImages);
       }
@@ -126,42 +132,17 @@ class _EnhancedImagePickerWidgetState extends State<EnhancedImagePickerWidget> {
   }
 
   void _showMaxImagesMessage() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Maximum ${widget.maxImages} images allowed',
-          style: const TextStyle(color: Colors.white),
-        ),
-        backgroundColor: Colors.orange,
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    SnackbarHelper.showWarningSnackbar(
+        'Maximum ${widget.maxImages} images allowed');
   }
 
   void _showLimitExceededMessage(int selectedCount) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Only $selectedCount images were selected due to limit',
-          style: const TextStyle(color: Colors.white),
-        ),
-        backgroundColor: Colors.orange,
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    SnackbarHelper.showWarningSnackbar(
+        'Only $selectedCount images were selected due to limit');
   }
 
   void _showErrorMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          message,
-          style: const TextStyle(color: Colors.white),
-        ),
-        backgroundColor: Colors.red,
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    SnackbarHelper.showErrorSnackbar(message);
   }
 
   @override

@@ -4,6 +4,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
 import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart';
 import 'package:tradevigil/features/image_analysis/presentation/pages/analysis_result_page.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 
 class AnalysisShareWidget {
   static void shareCompleteAnalysis(ChartAnalysis analysis) {
@@ -78,8 +79,8 @@ class AnalysisShareWidget {
       for (int i = 0; i < result.technicalPatterns.length; i++) {
         final pattern = result.technicalPatterns[i];
         buffer.writeln('${i + 1}. ${pattern.description}');
-        buffer
-            .writeln('   🎯 Confidence: ${(pattern.confidence * 100).toInt()}%');
+        buffer.writeln(
+            '   🎯 Confidence: ${(pattern.confidence * 100).toInt()}%');
         if (pattern.priceLevel != null) {
           buffer.writeln('   💰 Level: ${pattern.priceLevel}');
         }
@@ -123,8 +124,8 @@ class AnalysisShareWidget {
       }
 
       if (result.orderBlocks != null && result.orderBlocks!.isNotEmpty) {
-        buffer.writeln(
-            '📦 Order blocks detected: ${result.orderBlocks!.length}');
+        buffer
+            .writeln('📦 Order blocks detected: ${result.orderBlocks!.length}');
       }
 
       if (result.smartMoneyFlow != null) {
@@ -478,12 +479,6 @@ class _ShareBottomSheet extends StatelessWidget {
   }
 
   void _showCopiedMessage(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('✓ Copied to clipboard'),
-        backgroundColor: AppColors.accent,
-        duration: Duration(seconds: 2),
-      ),
-    );
+    SnackbarHelper.showSimpleSnackbar('✓ Copied to clipboard');
   }
 }

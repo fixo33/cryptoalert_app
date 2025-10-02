@@ -7,9 +7,10 @@ import 'package:tradevigil/features/image_analysis/presentation/widgets/analysis
 import 'package:tradevigil/features/image_analysis/presentation/widgets/history_search_bar.dart';
 import 'package:tradevigil/features/image_analysis/presentation/widgets/history_filter_chips.dart';
 import 'package:tradevigil/features/image_analysis/presentation/widgets/history_statistics_header.dart';
-import 'package:tradevigil/features/image_analysis/domain/entities/chart_analysis.dart';
+
 import 'package:tradevigil/features/image_analysis/domain/enums/chart_analysis_type.dart';
 import 'package:tradevigil/core/utils/navigator_service.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 
 class AnalysisHistoryPage extends StatefulWidget {
   const AnalysisHistoryPage({super.key});
@@ -179,19 +180,10 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                 child: BlocConsumer<AnalysisHistoryBloc, AnalysisHistoryState>(
                   listener: (context, state) {
                     if (state is AnalysisHistoryError) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(state.message),
-                          backgroundColor: Colors.red,
-                        ),
-                      );
+                      SnackbarHelper.showErrorSnackbar(state.message);
                     } else if (state is AnalysisDeletedSuccess) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Analysis deleted successfully'),
-                          backgroundColor: AppColors.accent,
-                        ),
-                      );
+                      SnackbarHelper.showSuccessSnackbar(
+                          'Analysis deleted successfully');
                     }
                   },
                   builder: (context, state) {

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
+import 'package:tradevigil/core/utils/snackbar_helper.dart';
 
 class ImagePreviewGrid extends StatefulWidget {
   final List<File> images;
@@ -74,24 +75,7 @@ class _ImagePreviewGridState extends State<ImagePreviewGrid>
       updatedImages.removeAt(index);
       widget.onImagesChanged(updatedImages);
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text(
-            'Image removed',
-            style: TextStyle(color: Colors.white),
-          ),
-          backgroundColor: AppColors.accent,
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 2),
-          action: SnackBarAction(
-            label: 'Undo',
-            textColor: Colors.white,
-            onPressed: () {
-              // Implement undo functionality if needed
-            },
-          ),
-        ),
-      );
+      SnackbarHelper.showInfoSnackbar('Image removed');
     }
   }
 
