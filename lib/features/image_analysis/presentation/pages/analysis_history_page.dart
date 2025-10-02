@@ -338,15 +338,15 @@ class _AnalysisHistoryPageState extends State<AnalysisHistoryPage> {
                             ),
 
                             // Search Bar
-                            SliverToBoxAdapter(
-                              child: Padding(
-                                padding: const EdgeInsets.all(16.0),
-                                child: HistorySearchBar(
-                                  controller: _searchController,
-                                  onSearch: _performSearch,
-                                ),
-                              ),
-                            ),
+                            // SliverToBoxAdapter(
+                            //   child: Padding(
+                            //     padding: const EdgeInsets.all(16.0),
+                            //     child: HistorySearchBar(
+                            //       controller: _searchController,
+                            //       onSearch: _performSearch,
+                            //     ),
+                            //   ),
+                            // ),
 
                             // Filter Chips
                             SliverToBoxAdapter(

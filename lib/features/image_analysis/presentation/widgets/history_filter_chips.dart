@@ -55,31 +55,31 @@ class HistoryFilterChips extends StatelessWidget {
         const SizedBox(height: 16),
 
         // Analysis type filters
-        const Text(
-          'Analysis Type',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            ...ChartAnalysisType.values.map(
-              (type) => _buildTypeChip(type.displayName, type),
-            ),
-            if (selectedType != null)
-              _buildClearChip('Clear Type', () {
-                onFiltersChanged(
-                  period: selectedPeriod,
-                  type: null,
-                );
-              }),
-          ],
-        ),
+        // const Text(
+        //   'Analysis Type',
+        //   style: TextStyle(
+        //     color: Colors.white,
+        //     fontSize: 14,
+        //     fontWeight: FontWeight.w500,
+        //   ),
+        // ),
+        // const SizedBox(height: 8),
+        // Wrap(
+        //   spacing: 8,
+        //   runSpacing: 8,
+        //   children: [
+        //     ...ChartAnalysisType.values.map(
+        //       (type) => _buildTypeChip(type.displayName, type),
+        //     ),
+        //     if (selectedType != null)
+        //       _buildClearChip('Clear Type', () {
+        //         onFiltersChanged(
+        //           period: selectedPeriod,
+        //           type: null,
+        //         );
+        //       }),
+        //   ],
+        // ),
       ],
     );
   }
@@ -107,7 +107,9 @@ class HistoryFilterChips extends StatelessWidget {
           color: isSelected ? AppColors.accent : AppColors.blendedOverlay,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppColors.accent : AppColors.accent.withOpacity(0.3),
+            color: isSelected
+                ? AppColors.accent
+                : AppColors.accent.withOpacity(0.3),
             width: 1,
           ),
         ),
@@ -139,7 +141,9 @@ class HistoryFilterChips extends StatelessWidget {
           color: isSelected ? AppColors.accent : AppColors.blendedOverlay,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? AppColors.accent : AppColors.accent.withOpacity(0.3),
+            color: isSelected
+                ? AppColors.accent
+                : AppColors.accent.withOpacity(0.3),
             width: 1,
           ),
         ),
