@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tradevigil/core/utils/navigator_service.dart';
 import 'package:tradevigil/shared/theme/app_colors.dart';
 
 class CancellationDialog extends StatefulWidget {
@@ -88,7 +89,8 @@ class _CancellationDialogState extends State<CancellationDialog>
     }
 
     if (mounted) {
-      Navigator.of(context).pop(true);
+      // Navigator.of(context).pop(true);
+      NavigatorService.goBack();
     }
   }
 
@@ -202,7 +204,7 @@ class _CancellationDialogState extends State<CancellationDialog>
       children: [
         Text(
           widget.message ??
-          'Are you sure you want to cancel the current analysis? This action cannot be undone and you\'ll need to start over.',
+              'Are you sure you want to cancel the current analysis? This action cannot be undone and you\'ll need to start over.',
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.9),
             fontSize: 16,
