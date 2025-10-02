@@ -138,7 +138,8 @@ class AdInterstitialManager {
       if (_interstitialAd == null) {
         await _loadInterstitialAd();
         if (_interstitialAd == null) {
-          await analytics.logAdCompletion('interstitial_quota_boost', planType, false);
+          await analytics.logAdCompletion(
+              'interstitial_quota_boost', planType, false);
           onAdFailed?.call();
           return false;
         }
@@ -149,13 +150,15 @@ class AdInterstitialManager {
           ad.dispose();
           await _incrementAdsShown();
           await _loadInterstitialAd();
-          await analytics.logAdCompletion('interstitial_quota_boost', planType, true);
+          await analytics.logAdCompletion(
+              'interstitial_quota_boost', planType, true);
           onAdWatched?.call();
         },
         onAdFailedToShowFullScreenContent: (ad, error) async {
           ad.dispose();
           await _loadInterstitialAd();
-          await analytics.logAdCompletion('interstitial_quota_boost', planType, false);
+          await analytics.logAdCompletion(
+              'interstitial_quota_boost', planType, false);
           onAdFailed?.call();
         },
       );
@@ -163,7 +166,8 @@ class AdInterstitialManager {
       _interstitialAd = null;
       return true;
     } else {
-      await analytics.logAdCompletion('interstitial_quota_boost', planType, false);
+      await analytics.logAdCompletion(
+          'interstitial_quota_boost', planType, false);
       onAdFailed?.call();
       return false;
     }
@@ -192,10 +196,11 @@ class AdInterstitialManager {
     if (_interstitialAd == null) {
       await _loadInterstitialAd();
       // Wait a bit for ad to load
-      await Future.delayed(const Duration(seconds: 2));
+      await Future.delayed(const Duration(seconds: 3));
 
       if (_interstitialAd == null) {
-        await analytics.logAdCompletion('interstitial_analysis', planType, false);
+        await analytics.logAdCompletion(
+            'interstitial_analysis', planType, false);
         onAdFailed?.call();
         return false;
       }
@@ -205,7 +210,8 @@ class AdInterstitialManager {
       onAdDismissedFullScreenContent: (ad) async {
         ad.dispose();
         await _loadInterstitialAd(); // Preload next ad
-        await analytics.logAdCompletion('interstitial_analysis', planType, true);
+        await analytics.logAdCompletion(
+            'interstitial_analysis', planType, true);
         onAdClosed?.call();
         if (!completer.isCompleted) {
           completer.complete(true);
@@ -214,7 +220,8 @@ class AdInterstitialManager {
       onAdFailedToShowFullScreenContent: (ad, error) async {
         ad.dispose();
         await _loadInterstitialAd();
-        await analytics.logAdCompletion('interstitial_analysis', planType, false);
+        await analytics.logAdCompletion(
+            'interstitial_analysis', planType, false);
         onAdFailed?.call();
         if (!completer.isCompleted) {
           completer.complete(false);
